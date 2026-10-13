@@ -1,0 +1,40 @@
+{
+  "name": "wk-duplicate-member-spelled-with-an-escape",
+  "category": "domain-binding",
+  "description": "The names `agents` and `\\u0061gents` (the same name once the escape is read) both appear: a repeated name, invalid.",
+  "cbor_file": "wk-duplicate-member-spelled-with-an-escape.cbor",
+  "cbor_sha256": "a03f5bd315359d71b0eb1ae4ebe1918ab1240dc28cd3e98fb806aa022b24f3e4",
+  "inputs": {
+    "check": "domain-binding",
+    "fixture": {
+      "domain": "example.com",
+      "agent_id": "atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a",
+      "options": {
+        "require_both": false,
+        "require_dnssec": false
+      },
+      "well_known": {
+        "example.com": {
+          "status": 200,
+          "final_url": "https://example.com/.well-known/atep.json",
+          "content_type": "application/json",
+          "body": "{\"version\":1,\"agents\":[\"atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a\"],\"\\u0061gents\":[]}"
+        }
+      },
+      "txt": {}
+    }
+  },
+  "expected": {
+    "well_known": "invalid",
+    "dns": "absent",
+    "outcome": "not-bound",
+    "queried": {
+      "well_known": [
+        "example.com"
+      ],
+      "txt": [
+        "_atep.example.com"
+      ]
+    }
+  }
+}

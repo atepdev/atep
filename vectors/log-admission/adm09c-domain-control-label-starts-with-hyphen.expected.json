@@ -1,0 +1,17 @@
+{
+  "name": "adm09c-domain-control-label-starts-with-hyphen",
+  "category": "log-admission",
+  "description": "A `domain-control` attestation whose `data.domain` is `-a.example.com`: a label may not begin with a hyphen. Refused schema_invalid.",
+  "cbor_file": "adm09c-domain-control-label-starts-with-hyphen.cbor",
+  "cbor_sha256": "2d787961c27f86eb3c62b16d47a78d65c82ba5bb0c5d28700c45dafc6cf946d4",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "schema_invalid"
+  }
+}

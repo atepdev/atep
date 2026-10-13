@@ -1,0 +1,17 @@
+{
+  "name": "reject-url-unclosed-bracketed-host",
+  "category": "registry-endpoint",
+  "description": "`url` is `https://[`: a bracketed host that is not closed.",
+  "cbor_file": "reject-url-unclosed-bracketed-host.cbor",
+  "cbor_sha256": "eac14674a3c5eb6e2a8bb216cc172975556816455f9874cf7cef87b85d9f524e",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "schema_invalid"
+  }
+}

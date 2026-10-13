@@ -1,0 +1,17 @@
+{
+  "name": "valid-kind-extension-trailing-hyphen",
+  "category": "registry-endpoint",
+  "description": "`kind` is `x-a-`: after `x-` the name may contain a hyphen anywhere, also at the end (looser than the `chain-id` extension rule, on purpose).",
+  "cbor_file": "valid-kind-extension-trailing-hyphen.cbor",
+  "cbor_sha256": "4291166230df4af2dd782b7cd10eb5c7493d6ff5a84c5c78bd8236b185295f08",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": true,
+    "document": "attestation"
+  }
+}

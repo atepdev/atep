@@ -1,0 +1,17 @@
+{
+  "name": "reject-url-line-separator",
+  "category": "registry-endpoint",
+  "description": "`url` has U+2028 (LINE SEPARATOR) in the path.",
+  "cbor_file": "reject-url-line-separator.cbor",
+  "cbor_sha256": "140a2b55fe61a615efb750a8a64667b8d8893c7136e8618f4c76e366a5025137",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "schema_invalid"
+  }
+}

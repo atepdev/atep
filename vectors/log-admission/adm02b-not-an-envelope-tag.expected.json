@@ -1,0 +1,17 @@
+{
+  "name": "adm02b-not-an-envelope-tag",
+  "category": "log-admission",
+  "description": "A strict CBOR array of two integers: well-formed CBOR but neither tag 98 nor tag 96. Refused malformed.",
+  "cbor_file": "adm02b-not-an-envelope-tag.cbor",
+  "cbor_sha256": "94f3e3eb591c6fbe01668206677a28adc2c950a15a69f508e320af788f9a3629",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "malformed"
+  }
+}

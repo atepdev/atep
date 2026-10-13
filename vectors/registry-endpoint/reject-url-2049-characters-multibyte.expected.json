@@ -1,0 +1,17 @@
+{
+  "name": "reject-url-2049-characters-multibyte",
+  "category": "registry-endpoint",
+  "description": "As the previous vector with 2049 characters: one over the limit. Refused.",
+  "cbor_file": "reject-url-2049-characters-multibyte.cbor",
+  "cbor_sha256": "ba78da4039b821cb2eaf0d5250ff9e4dbed99d66ef5ab817acf73675c677e8e2",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "schema_invalid"
+  }
+}

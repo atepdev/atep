@@ -1,0 +1,19 @@
+{
+  "name": "policy-invalid-root-not-text",
+  "category": "require-anchor",
+  "description": "`roots` holds the integer 7.",
+  "cbor_file": "policy-invalid-root-not-text.cbor",
+  "cbor_sha256": "497fbbae268285879b7fafeac5a57f53d358344340f1f2b2bc77affaadc3f6fc",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "roots": [
+        7
+      ]
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

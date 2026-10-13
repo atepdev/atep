@@ -1,0 +1,40 @@
+{
+  "name": "switch-off-no-check",
+  "category": "atep-n-positive",
+  "description": "Mallory holds no grant, and the policy does not switch `atep_n` on. The core verifies the creation message alone: accepted, with no `unimatrix` member and no claim check. A receiving agent must ignore it (profile section 5, rule 5).",
+  "cbor_file": "switch-off-no-check.cbor",
+  "cbor_sha256": "9076cd4b95e31c7a573f85d897d5090ffe0cb5405330a5b28ede8823f9e8ea80",
+  "inputs": {
+    "policy": {
+      "now": 1800000000,
+      "max_skew_secs": 300,
+      "recipient_seeds": {
+        "ed25519": "584dccc1cb54f194f1bdabae847af51d768c1ffa0a104443743e458e290c1c78",
+        "mldsa65": "48578462ed6c983658a6038a7d84ad28b55d848b673f2c93c163a1a8d7731fc9",
+        "x25519": "0e55aaaeb35622a10c3eb47829674cd61a50c51b6d4c0a2446e3142192119fb9",
+        "mlkem768": "b046824ad4b70ac9cd3c4cb349b39f005452fbf6e55fa2d2be2a52f737913abef307f23aaa0243442d80621a31709e921e6c749ea1ed9410ea25d5d026be1228"
+      },
+      "known_bundles": [],
+      "seen_nonces": [],
+      "revocations": [],
+      "trust": {
+        "roots": [
+          "atep:z23jg6x3cf5mtnwviafltquvaap7524sxbqw3niywqdpxssza37q"
+        ],
+        "rules": []
+      }
+    }
+  },
+  "expected": {
+    "ok": true,
+    "signer": "atep:3y46msif62jfsyhzsok5dmlrf6xdrrsknr45o4lguo5g2p3l7izq",
+    "content_type": "application/atep-unimatrix-create+cbor",
+    "issued_at": 1799999940,
+    "expires_at": 1800003600,
+    "nonce_hex": "44164ce4c3012b3f50502ee287a3c472",
+    "encrypted": true,
+    "claims": [],
+    "checkpoint": null,
+    "payload_hex": "a264626f6479566b6579732c2070726f66696c652c206d656d6265727369756e696d61747269786b666c6565742d616c706861"
+  }
+}

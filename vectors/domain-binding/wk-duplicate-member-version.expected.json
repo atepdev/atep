@@ -1,0 +1,40 @@
+{
+  "name": "wk-duplicate-member-version",
+  "category": "domain-binding",
+  "description": "`version` appears twice, both times 1, and `agents` lists the Agent ID: a repeated name is invalid whatever the values are.",
+  "cbor_file": "wk-duplicate-member-version.cbor",
+  "cbor_sha256": "23871e17b47d18856c4401efe8b4c209234c0f6eb6949fe023d99de81e999b92",
+  "inputs": {
+    "check": "domain-binding",
+    "fixture": {
+      "domain": "example.com",
+      "agent_id": "atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a",
+      "options": {
+        "require_both": false,
+        "require_dnssec": false
+      },
+      "well_known": {
+        "example.com": {
+          "status": 200,
+          "final_url": "https://example.com/.well-known/atep.json",
+          "content_type": "application/json",
+          "body": "{\"version\":1,\"version\":1,\"agents\":[\"atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a\"]}"
+        }
+      },
+      "txt": {}
+    }
+  },
+  "expected": {
+    "well_known": "invalid",
+    "dns": "absent",
+    "outcome": "not-bound",
+    "queried": {
+      "well_known": [
+        "example.com"
+      ],
+      "txt": [
+        "_atep.example.com"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "reject-block-height-2-pow-63",
+  "category": "anchor-record",
+  "description": "`block-height` 9223372036854775808 (2^63), an unsigned eight byte head: the first value above the range (section 5, integers fit a signed 64-bit range; decision 79).",
+  "cbor_file": "reject-block-height-2-pow-63.cbor",
+  "cbor_sha256": "9f010b19afd1f1ec0735902bf733304c19abeae26ee541c26f38876dc1833c33",
+  "inputs": {
+    "check": "anchor-record"
+  },
+  "expected": {
+    "ok": false,
+    "error": "anchor_record_invalid"
+  }
+}

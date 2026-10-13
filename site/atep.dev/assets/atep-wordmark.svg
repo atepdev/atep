@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="78 70 814 202" width="814" height="202" role="img" aria-label="ATEP">
+<!-- The ATEP wordmark as clean vector shapes with a transparent background. Rebuilt from the project's wordmark (see tools/trace). The ATEP name and logo are not covered by the repository licenses. -->
+<defs>
+<linearGradient id="silver" gradientUnits="userSpaceOnUse" x1="0" y1="81" x2="0" y2="260"><stop offset="0" stop-color="#e1e0e5"/><stop offset=".25" stop-color="#d8d7dc"/><stop offset=".5" stop-color="#c2c2c7"/><stop offset=".75" stop-color="#b3b2b7"/><stop offset="1" stop-color="#9fa0a4"/></linearGradient>
+<linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="0" y1="188" x2="0" y2="260"><stop offset="0" stop-color="#2fc6f7"/><stop offset="1" stop-color="#04a9f6"/></linearGradient>
+</defs>
+<g fill="url(#silver)" stroke="#f3f3f6" stroke-opacity=".55" stroke-width="1" stroke-linejoin="miter"><path d="M183 81 H216 L310 260 H270 L199.5 129 L129 260 H89 Z"/><path d="M303 81 H476 V114 H408 V260 H372 V114 H303 Z"/><path d="M511 81 H666 V114 H547.5 V155 H662 L641 188 H547.5 V227 H666 V260 H511 Z"/><path d="M708 81 H823.5 A58 58 0 0 1 839 197.5 H754 L771 164 H820 A24.5 24.5 0 0 0 820 115 H745 V260 H708 Z"/></g>
+<g fill="url(#blue)"><path d="M200 188 L216 215 L192 260 H163 Z"/><path d="M550 186 H639 L641 189 H550 Z"/></g>
+</svg>

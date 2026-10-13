@@ -1,0 +1,17 @@
+{
+  "name": "adm09a-domain-control-uppercase",
+  "category": "log-admission",
+  "description": "A `domain-control` attestation whose `data.domain` is `Example.com`: it must be a canonical lowercase DNS name. Refused schema_invalid.",
+  "cbor_file": "adm09a-domain-control-uppercase.cbor",
+  "cbor_sha256": "24584ab04c981a774649a7c323d4fab0b0c7b631886cd88294567bb5c2b5535a",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "schema_invalid"
+  }
+}

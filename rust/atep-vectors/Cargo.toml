@@ -1,0 +1,27 @@
+[package]
+name = "atep-vectors"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+description = "ATEP test vector generator and checker (not published)"
+publish = false
+
+[lib]
+name = "atep_vectors"
+path = "src/lib.rs"
+
+[[bin]]
+name = "atep-vectors"
+path = "src/bin/atep-vectors.rs"
+
+[dependencies]
+atep-core = { path = "../atep-core" }
+atep-profile-r = { version = "0.1.0-alpha.6", path = "../atep-profile-r" }
+atep-profile-n = { version = "0.1.0-alpha.6", path = "../atep-profile-n" }
+serde_json = { version = "1", features = ["preserve_order"] }
+hex = "0.4.3"
+base64 = "0.23.1"

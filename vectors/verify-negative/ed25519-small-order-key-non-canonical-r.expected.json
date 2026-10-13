@@ -1,0 +1,21 @@
+{
+  "name": "ed25519-small-order-key-non-canonical-r",
+  "category": "verify-negative",
+  "description": "As the previous vector with R written as y = p + 1 (a non canonical encoding of the identity point). Expect step 4 eddsa_signature_invalid.",
+  "cbor_file": "ed25519-small-order-key-non-canonical-r.cbor",
+  "cbor_sha256": "64a2ffa2ad28a68423745f96e9e101bcb293444766b69e58373d32e10da6b59d",
+  "inputs": {
+    "policy": {
+      "now": 1800000000,
+      "max_skew_secs": 300,
+      "known_bundles": [],
+      "seen_nonces": [],
+      "revocations": []
+    }
+  },
+  "expected": {
+    "ok": false,
+    "step": 4,
+    "error": "eddsa_signature_invalid"
+  }
+}

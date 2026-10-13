@@ -1,0 +1,17 @@
+{
+  "name": "reject-url-byte-order-mark-format",
+  "category": "registry-endpoint",
+  "description": "`url` has U+FEFF (ZERO WIDTH NO-BREAK SPACE, a format character) in the path.",
+  "cbor_file": "reject-url-byte-order-mark-format.cbor",
+  "cbor_sha256": "95e7bf0c19b13aefe535c3e98712b41acc3da183e37f00011837692645a973f7",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "schema_invalid"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "policy-valid-every-member",
+  "category": "require-anchor",
+  "description": "A policy that sets every member of section 7 to a valid value: `roots`, `rules` (a rule with `max_age_days` 0, which is allowed), `max_depth` 1, `require_inclusion`, `trusted_logs`, `srl` with both members, `atep_r` and `follow_succession`. Parses; `require_anchor` is empty.",
+  "cbor_file": "policy-valid-every-member.cbor",
+  "cbor_sha256": "facbb76c1d12a013c5c1a1f721b1c44ea9ac24f4e08973f31a7dd13cdcbc752a",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "roots": [
+        "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia"
+      ],
+      "rules": [
+        {
+          "claim": "operator",
+          "root": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+          "max_age_days": 0
+        }
+      ],
+      "max_depth": 1,
+      "require_inclusion": true,
+      "trusted_logs": [
+        "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia"
+      ],
+      "srl": {
+        "on_stale": "fail-open",
+        "on_missing": "fail-closed"
+      },
+      "atep_r": true,
+      "follow_succession": true
+    }
+  },
+  "expected": {
+    "ok": true,
+    "require_anchor": []
+  }
+}

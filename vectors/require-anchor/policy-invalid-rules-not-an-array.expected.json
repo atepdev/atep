@@ -1,0 +1,17 @@
+{
+  "name": "policy-invalid-rules-not-an-array",
+  "category": "require-anchor",
+  "description": "`rules` is an object.",
+  "cbor_file": "policy-invalid-rules-not-an-array.cbor",
+  "cbor_sha256": "00d20a0c6fb8b0a377b16fdac807399c00834f8b96d33b0cf552613b142448a2",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "rules": {}
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

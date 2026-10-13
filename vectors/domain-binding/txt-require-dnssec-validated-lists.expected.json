@@ -1,0 +1,40 @@
+{
+  "name": "txt-require-dnssec-validated-lists",
+  "category": "domain-binding",
+  "description": "`require_dnssec` is set and the answer is DNSSEC validated: it counts as it does without the option.",
+  "cbor_file": "txt-require-dnssec-validated-lists.cbor",
+  "cbor_sha256": "d3c50b8af1ba73b25ad3c4731cbadf25e689508c7ddcfb03bb2ddbda044ba786",
+  "inputs": {
+    "check": "domain-binding",
+    "fixture": {
+      "domain": "example.com",
+      "agent_id": "atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a",
+      "options": {
+        "require_both": false,
+        "require_dnssec": true
+      },
+      "well_known": {},
+      "txt": {
+        "_atep.example.com": {
+          "records": [
+            "v=atep1 id=atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a"
+          ],
+          "dnssec_validated": true
+        }
+      }
+    }
+  },
+  "expected": {
+    "well_known": "absent",
+    "dns": "listed",
+    "outcome": "bound",
+    "queried": {
+      "well_known": [
+        "example.com"
+      ],
+      "txt": [
+        "_atep.example.com"
+      ]
+    }
+  }
+}

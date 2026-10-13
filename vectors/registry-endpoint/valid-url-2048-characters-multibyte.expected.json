@@ -1,0 +1,17 @@
+{
+  "name": "valid-url-2048-characters-multibyte",
+  "category": "registry-endpoint",
+  "description": "A URL of exactly 2048 characters, the path made of `é` (two octets each, so more than 2048 octets): the limit counts characters, not octets. Accepted.",
+  "cbor_file": "valid-url-2048-characters-multibyte.cbor",
+  "cbor_sha256": "4fb0781f7c8130d85818dcd29bb4fe40945a6ea13e2ea462cbf3c64e8ae4d98e",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": true,
+    "document": "attestation"
+  }
+}

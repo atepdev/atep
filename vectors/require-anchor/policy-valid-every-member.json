@@ -1,0 +1,23 @@
+{
+  "srl": {
+    "on_stale": "fail-open",
+    "on_missing": "fail-closed"
+  },
+  "roots": [
+    "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia"
+  ],
+  "rules": [
+    {
+      "root": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+      "claim": "operator",
+      "max_age_days": 0
+    }
+  ],
+  "atep_r": true,
+  "max_depth": 1,
+  "trusted_logs": [
+    "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia"
+  ],
+  "follow_succession": true,
+  "require_inclusion": true
+}

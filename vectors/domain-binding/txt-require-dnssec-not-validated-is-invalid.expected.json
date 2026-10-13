@@ -1,0 +1,40 @@
+{
+  "name": "txt-require-dnssec-not-validated-is-invalid",
+  "category": "domain-binding",
+  "description": "`require_dnssec` is set and the answer is not DNSSEC validated: a TXT answer that counts but cannot be trusted is *invalid*, not *unavailable* (nothing a retry would fix), so with no other source the Agent ID is not bound.",
+  "cbor_file": "txt-require-dnssec-not-validated-is-invalid.cbor",
+  "cbor_sha256": "da2752934a2ac180bb124cd8b995bf1f8be42daa20782658de1b3d2e612e4d83",
+  "inputs": {
+    "check": "domain-binding",
+    "fixture": {
+      "domain": "example.com",
+      "agent_id": "atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a",
+      "options": {
+        "require_both": false,
+        "require_dnssec": true
+      },
+      "well_known": {},
+      "txt": {
+        "_atep.example.com": {
+          "records": [
+            "v=atep1 id=atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a"
+          ],
+          "dnssec_validated": false
+        }
+      }
+    }
+  },
+  "expected": {
+    "well_known": "absent",
+    "dns": "invalid",
+    "outcome": "not-bound",
+    "queried": {
+      "well_known": [
+        "example.com"
+      ],
+      "txt": [
+        "_atep.example.com"
+      ]
+    }
+  }
+}

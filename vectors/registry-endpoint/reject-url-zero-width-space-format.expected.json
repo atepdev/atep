@@ -1,0 +1,17 @@
+{
+  "name": "reject-url-zero-width-space-format",
+  "category": "registry-endpoint",
+  "description": "`url` has U+200B (ZERO WIDTH SPACE, a format character) in the host.",
+  "cbor_file": "reject-url-zero-width-space-format.cbor",
+  "cbor_sha256": "fb2c49fe001f3a21421beff07598fc2ca8c60922b483d04d8b76833fc6566656",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "schema_invalid"
+  }
+}

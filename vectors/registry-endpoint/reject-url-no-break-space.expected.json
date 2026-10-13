@@ -1,0 +1,17 @@
+{
+  "name": "reject-url-no-break-space",
+  "category": "registry-endpoint",
+  "description": "`url` has U+00A0 (NO-BREAK SPACE, white space) in the path.",
+  "cbor_file": "reject-url-no-break-space.cbor",
+  "cbor_sha256": "9708f43371e38c8c5d9489d3092f85c7fac49e90d34a2a5feb2f69dfe800fc79",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "schema_invalid"
+  }
+}

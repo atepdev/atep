@@ -1,0 +1,24 @@
+{
+  "name": "policy-invalid-rule-missing-claim",
+  "category": "require-anchor",
+  "description": "A rule with a `root` and no `claim`.",
+  "cbor_file": "policy-invalid-rule-missing-claim.cbor",
+  "cbor_sha256": "dc320702e58d6bd6ecc3d1c7332df3863f37ac42c2e1e224f800d24c28f7186f",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "roots": [
+        "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia"
+      ],
+      "rules": [
+        {
+          "root": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

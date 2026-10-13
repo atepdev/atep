@@ -1,0 +1,40 @@
+{
+  "name": "wk-same-name-in-different-objects-is-fine",
+  "category": "domain-binding",
+  "description": "The name `x` appears in two different objects of the document, which is not a repeat: `agents` lists the Agent ID, bound.",
+  "cbor_file": "wk-same-name-in-different-objects-is-fine.cbor",
+  "cbor_sha256": "9a9e51bd22a4da1fe773064a0de6b923ce81dcfc85698196db310f73316c839b",
+  "inputs": {
+    "check": "domain-binding",
+    "fixture": {
+      "domain": "example.com",
+      "agent_id": "atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a",
+      "options": {
+        "require_both": false,
+        "require_dnssec": false
+      },
+      "well_known": {
+        "example.com": {
+          "status": 200,
+          "final_url": "https://example.com/.well-known/atep.json",
+          "content_type": "application/json",
+          "body": "{\"version\":1,\"agents\":[\"atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a\"],\"a\":{\"x\":1},\"b\":{\"x\":2}}"
+        }
+      },
+      "txt": {}
+    }
+  },
+  "expected": {
+    "well_known": "listed",
+    "dns": "absent",
+    "outcome": "bound",
+    "queried": {
+      "well_known": [
+        "example.com"
+      ],
+      "txt": [
+        "_atep.example.com"
+      ]
+    }
+  }
+}

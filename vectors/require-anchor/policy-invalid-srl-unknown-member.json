@@ -1,0 +1,5 @@
+{
+  "srl": {
+    "on_error": "fail-closed"
+  }
+}

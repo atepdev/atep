@@ -1,0 +1,17 @@
+{
+  "name": "policy-invalid-srl-not-an-object",
+  "category": "require-anchor",
+  "description": "`srl` is the text `fail-closed`.",
+  "cbor_file": "policy-invalid-srl-not-an-object.cbor",
+  "cbor_sha256": "b7b3adf4e640572a7b651021e7c57d322051dafa33b8b664309aca891b0f38c3",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "srl": "fail-closed"
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

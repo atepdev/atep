@@ -1,0 +1,17 @@
+{
+  "name": "reject-url-em-space",
+  "category": "registry-endpoint",
+  "description": "`url` has U+2003 (EM SPACE, white space) in the path.",
+  "cbor_file": "reject-url-em-space.cbor",
+  "cbor_sha256": "5cb2774bc46bb403d43cda996203b565f5618f1fe6066984bb506ec571d9d353",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "schema_invalid"
+  }
+}

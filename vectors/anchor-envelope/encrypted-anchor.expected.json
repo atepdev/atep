@@ -1,0 +1,17 @@
+{
+  "name": "encrypted-anchor",
+  "category": "anchor-envelope",
+  "description": "A valid anchor envelope wrapped in COSE_Encrypt (tag 96) for bob. An anchor is published and never encrypted, and the check holds no recipient identity. Expect step 2 no_recipient_key (decision 64).",
+  "cbor_file": "encrypted-anchor.cbor",
+  "cbor_sha256": "2ff5bfce396925afb7bf3a609fb7845ca5e42f822c8e0d7039268d75d04215b8",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "checkpoint_hash_hex": "b7fe411f9630e58a3ff8bfa9999ddf73f5ce02493b6201f6cb7001a231f56182"
+  },
+  "expected": {
+    "ok": false,
+    "step": 2,
+    "error": "no_recipient_key"
+  }
+}

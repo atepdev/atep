@@ -1,0 +1,19 @@
+{
+  "name": "adm05b-bad-signature",
+  "category": "log-admission",
+  "description": "A valid `operator` attestation whose EdDSA signature has its last bit flipped. The submitted form fails step 4. Refused verification_failed, step 4 eddsa_signature_invalid.",
+  "cbor_file": "adm05b-bad-signature.cbor",
+  "cbor_sha256": "ff9cbd12fdef42ce30357432b50b40e7b2b3d5dd5046d7411c09589aada179cb",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "verification_failed",
+    "step": 4,
+    "error": "eddsa_signature_invalid"
+  }
+}

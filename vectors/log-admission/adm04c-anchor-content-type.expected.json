@@ -1,0 +1,17 @@
+{
+  "name": "adm04c-anchor-content-type",
+  "category": "log-admission",
+  "description": "A well-formed signed envelope with the anchor content type: neither an attestation nor an SRL, so it is treated as any other content type. Refused data_envelope.",
+  "cbor_file": "adm04c-anchor-content-type.cbor",
+  "cbor_sha256": "76f5ffa5b6fbee4b87b6e61147353fd8702aadfe20128464e6e1a4e7fd18895e",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "data_envelope"
+  }
+}
