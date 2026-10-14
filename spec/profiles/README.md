@@ -25,7 +25,7 @@ A receiver that implements only the core verifies every message correctly. It do
 
 ## Required sections of a profile document
 
-1. **Identity.** Name, short code (`R`, `C`, `N`, `U`), URI prefix `https://atep.dev/profiles/<code>/`, the policy switch that turns it on (`atep_<code>`, for example `atep_r`), the claim namespace `https://atep.dev/claims/<code>/`, any protected header label it reserves, draft number, the core draft it requires (`requires: core >= NN`), and the profiles it requires, if any (`requires profiles: N >= Draft 00`; see core section 17, "A profile may require another").
+1. **Identity.** Name, short code (`R`, `C`, `N`), URI prefix `https://atep.dev/profiles/<code>/`, the policy switch that turns it on (`atep_<code>`, for example `atep_r`), the claim namespace `https://atep.dev/claims/<code>/`, any protected header label it reserves, draft number, the core draft it requires (`requires: core >= NN`), and the profiles it requires, if any (`requires profiles: N >= Draft 00`; see core section 17, "A profile may require another").
 2. **Scope.** One paragraph: the domain, what the profile adds, and what it does not cover.
 3. **Payload types.** Each payload type with its CDDL.
 4. **Claim types.** Each claim type with its CDDL and its meaning.
