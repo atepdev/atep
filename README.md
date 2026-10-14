@@ -10,7 +10,7 @@ ATEP is not limited to AI or bots. Any party that can hold keys can use it: soft
 
 * In Practice, in plain language: https://atep.dev/in-practice.html (what ATEP changes for robot fleets and AI agents, and what it does not do)
 * Specification: [`spec/ATEP-Specification-Draft-09.md`](spec/ATEP-Specification-Draft-09.md) (Draft 09, the third public draft; Drafts 07 and 08 stay in `spec/` unchanged)
-* Test vectors: [`vectors/`](vectors/README.md), 538 vectors in 28 categories
+* Test vectors: [`vectors/`](vectors/README.md), 564 vectors in 30 categories
 * Browser tools: the Key Lab (make a test identity) and the Envelope Creator are a separate project outside this repository, to be offered as single downloadable HTML files with versions. The site has no demos.
 * Site: https://atep.dev (the site sources are in `site/`)
 
