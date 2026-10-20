@@ -14,7 +14,8 @@
   },
   "dependencies": {
     "@atep/core": "^0.1.0-alpha.6",
-    "mqtt": "^5.10.0"
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "mqtt": "^5.16.1"
   },
   "devDependencies": {
     "aedes": "^1.2.0"
