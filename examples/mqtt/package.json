@@ -14,7 +14,8 @@
   },
   "dependencies": {
     "@atep/core": "^0.1.0-alpha.6",
-    "mqtt": "^5.10.0"
+    "mqtt": "^5.10.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "aedes": "^1.2.0"
