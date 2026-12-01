@@ -32,7 +32,7 @@
     "prepack": "node scripts/prepublish-check.mjs"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^22.20.7",
     "typescript": "^5.6.0"
   },
   "repository": {
