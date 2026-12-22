@@ -242,3 +242,4 @@ svg.hd-narrow { display: none; max-width: 22rem; }
 .hd-link { cursor: pointer; }
 .hd-link:hover .hd-env rect:first-child, .hd-link:focus-visible .hd-env rect:first-child { stroke: #a8e4fb; }
 .hd-link:focus-visible { outline: 3px solid #5fcaf6; outline-offset: 6px; }
+.scen-link { display: flex; justify-content: center; margin: 1.5rem 0 0; }
