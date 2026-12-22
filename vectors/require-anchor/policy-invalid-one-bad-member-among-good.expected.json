@@ -1,0 +1,21 @@
+{
+  "name": "policy-invalid-one-bad-member-among-good",
+  "category": "require-anchor",
+  "description": "Valid `roots` and `max_depth`, and an unknown member `colour`: one bad member makes the whole policy invalid.",
+  "cbor_file": "policy-invalid-one-bad-member-among-good.cbor",
+  "cbor_sha256": "b9bddc88765142b840c582677ab45427751ab5059d3457ac75295ecae302d508",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "roots": [
+        "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia"
+      ],
+      "max_depth": 3,
+      "colour": 1
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

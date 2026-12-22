@@ -1,0 +1,17 @@
+{
+  "name": "valid-kind-extension-double-hyphen",
+  "category": "registry-endpoint",
+  "description": "`kind` is `x--`: the name is one hyphen, which the rule allows.",
+  "cbor_file": "valid-kind-extension-double-hyphen.cbor",
+  "cbor_sha256": "f5ac0b3ec58156b086a65ba8c9f8440cb2ee1d36ecd981f2def4169f28d3d7cc",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": true,
+    "document": "attestation"
+  }
+}

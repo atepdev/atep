@@ -1,0 +1,22 @@
+{
+  "name": "policy-valid-did-form-root",
+  "category": "require-anchor",
+  "description": "A root and a trusted log written in the `did:atep:` form. Parses.",
+  "cbor_file": "policy-valid-did-form-root.cbor",
+  "cbor_sha256": "7947fe2534ae022fa7a54f8197d95f1d9edc4c3aac2d3512aadfb6b3fbfce88d",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "roots": [
+        "did:atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia"
+      ],
+      "trusted_logs": [
+        "did:atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia"
+      ]
+    }
+  },
+  "expected": {
+    "ok": true,
+    "require_anchor": []
+  }
+}

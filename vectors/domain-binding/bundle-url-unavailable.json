@@ -1,0 +1,22 @@
+{
+  "txt": {},
+  "domain": "example.com",
+  "bundles": {
+    "https://example.com/keys/bob": {
+      "unavailable": "timeout"
+    }
+  },
+  "options": {
+    "require_both": false,
+    "require_dnssec": false
+  },
+  "agent_id": "atep:dvfnmd6cvmhp6ywwhsgmgypyqi2kqbvnma77n36ybswo32qmyrra",
+  "well_known": {
+    "example.com": {
+      "body": "{\"version\":1,\"agents\":[\"atep:dvfnmd6cvmhp6ywwhsgmgypyqi2kqbvnma77n36ybswo32qmyrra\"],\"bundle-urls\":{\"atep:dvfnmd6cvmhp6ywwhsgmgypyqi2kqbvnma77n36ybswo32qmyrra\":\"https://example.com/keys/bob\"}}",
+      "status": 200,
+      "final_url": "https://example.com/.well-known/atep.json",
+      "content_type": "application/json"
+    }
+  }
+}

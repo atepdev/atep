@@ -1,0 +1,40 @@
+{
+  "name": "wk-duplicate-member-agents",
+  "category": "domain-binding",
+  "description": "The body is `{\"version\":1,\"agents\":[\"atep:nope\"],\"agents\":[the Agent ID]}`: `agents` appears twice. A parser that keeps the last value would list the Agent ID, one that keeps the first would not, so the document is invalid and nothing is read from it.",
+  "cbor_file": "wk-duplicate-member-agents.cbor",
+  "cbor_sha256": "d54e077da1ab6bd7b9f212c7633c582bbf1c49bfdf8a6fce48de2d43d2bacac1",
+  "inputs": {
+    "check": "domain-binding",
+    "fixture": {
+      "domain": "example.com",
+      "agent_id": "atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a",
+      "options": {
+        "require_both": false,
+        "require_dnssec": false
+      },
+      "well_known": {
+        "example.com": {
+          "status": 200,
+          "final_url": "https://example.com/.well-known/atep.json",
+          "content_type": "application/json",
+          "body": "{\"version\":1,\"agents\":[\"atep:nope\"],\"agents\":[\"atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a\"]}"
+        }
+      },
+      "txt": {}
+    }
+  },
+  "expected": {
+    "well_known": "invalid",
+    "dns": "absent",
+    "outcome": "not-bound",
+    "queried": {
+      "well_known": [
+        "example.com"
+      ],
+      "txt": [
+        "_atep.example.com"
+      ]
+    }
+  }
+}

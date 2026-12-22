@@ -1,0 +1,17 @@
+{
+  "name": "adm09b-domain-control-trailing-dot",
+  "category": "log-admission",
+  "description": "A `domain-control` attestation whose `data.domain` is `example.com.` (a trailing dot). Refused schema_invalid.",
+  "cbor_file": "adm09b-domain-control-trailing-dot.cbor",
+  "cbor_sha256": "8181ebfc957612cb05de9c248cf68d56eb49bfcdcbe8fcb09a0c99a73688462f",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "schema_invalid"
+  }
+}

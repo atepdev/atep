@@ -1,0 +1,17 @@
+{
+  "name": "reject-url-scheme-uppercase",
+  "category": "registry-endpoint",
+  "description": "`url` is `HTTPS://registry.example.com/v1`: the scheme is compared exactly, in lowercase.",
+  "cbor_file": "reject-url-scheme-uppercase.cbor",
+  "cbor_sha256": "24d5515ca389518e7b08119cea9d74da40ab4a95ccda4601c4dc18aabb000327",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "schema_invalid"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "policy-invalid-require-inclusion-as-text",
+  "category": "require-anchor",
+  "description": "`require_inclusion` the text `true`: it is a boolean.",
+  "cbor_file": "policy-invalid-require-inclusion-as-text.cbor",
+  "cbor_sha256": "9827ffbebf1c1234299d1ef8ed916a6083d28d807147ccbc690c89bb7c6e2228",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "require_inclusion": "true"
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

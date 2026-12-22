@@ -1,0 +1,17 @@
+{
+  "name": "policy-invalid-atep-r-as-integer",
+  "category": "require-anchor",
+  "description": "`atep_r` the integer 1: a number is not a boolean.",
+  "cbor_file": "policy-invalid-atep-r-as-integer.cbor",
+  "cbor_sha256": "10d94e24cce92791bdb1a41b9e8e9a0d3bc638f187833603bae0b0c0aa0f2718",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "atep_r": 1
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

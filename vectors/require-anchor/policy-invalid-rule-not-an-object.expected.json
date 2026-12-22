@@ -1,0 +1,22 @@
+{
+  "name": "policy-invalid-rule-not-an-object",
+  "category": "require-anchor",
+  "description": "A rule is the text `operator`.",
+  "cbor_file": "policy-invalid-rule-not-an-object.cbor",
+  "cbor_sha256": "3e971d92a03b0660567bb9ce7e95da9b98904c8ae0f6df6e12962cfacf2400ed",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "roots": [
+        "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia"
+      ],
+      "rules": [
+        "operator"
+      ]
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

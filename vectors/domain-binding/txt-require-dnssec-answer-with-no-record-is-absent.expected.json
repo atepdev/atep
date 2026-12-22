@@ -1,0 +1,40 @@
+{
+  "name": "txt-require-dnssec-answer-with-no-record-is-absent",
+  "category": "domain-binding",
+  "description": "`require_dnssec` is set and the answer is not validated, but it holds no record that begins with `v=atep1`: the source is absent, as it is without the option. The option only refuses an answer that has something to count.",
+  "cbor_file": "txt-require-dnssec-answer-with-no-record-is-absent.cbor",
+  "cbor_sha256": "0fbdde465ad2a7055d839c275183d4f2c31ca92a8208a4e87998697973b10ea8",
+  "inputs": {
+    "check": "domain-binding",
+    "fixture": {
+      "domain": "example.com",
+      "agent_id": "atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a",
+      "options": {
+        "require_both": false,
+        "require_dnssec": true
+      },
+      "well_known": {},
+      "txt": {
+        "_atep.example.com": {
+          "records": [
+            "unrelated"
+          ],
+          "dnssec_validated": false
+        }
+      }
+    }
+  },
+  "expected": {
+    "well_known": "absent",
+    "dns": "absent",
+    "outcome": "not-bound",
+    "queried": {
+      "well_known": [
+        "example.com"
+      ],
+      "txt": [
+        "_atep.example.com"
+      ]
+    }
+  }
+}

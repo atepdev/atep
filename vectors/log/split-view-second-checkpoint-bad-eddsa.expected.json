@@ -1,0 +1,23 @@
+{
+  "name": "split-view-second-checkpoint-bad-eddsa",
+  "category": "log",
+  "description": "As `split-view-none` with the first byte of the Ed25519 signature of the second checkpoint flipped. Expect step 9 inclusion_proof_invalid with cause step 4; the proof is not evaluated.",
+  "cbor_file": "split-view-second-checkpoint-bad-eddsa.cbor",
+  "cbor_sha256": "f27bd795a8bb160435c9958499b1c540b111aed4274697cfd0b813631b2b4046",
+  "inputs": {
+    "now": 1800000000,
+    "check": "split-view",
+    "trusted_logs": [
+      "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia"
+    ]
+  },
+  "expected": {
+    "ok": false,
+    "step": 9,
+    "error": "inclusion_proof_invalid",
+    "cause": {
+      "step": 4,
+      "error": "eddsa_signature_invalid"
+    }
+  }
+}

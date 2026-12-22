@@ -1,0 +1,47 @@
+{
+  "name": "txt-require-dnssec-not-validated-well-known-binds",
+  "category": "domain-binding",
+  "description": "`require_dnssec` is set, the TXT answer is not validated, and the well-known document lists the Agent ID: the document alone still binds, the refused TXT answer is invalid.",
+  "cbor_file": "txt-require-dnssec-not-validated-well-known-binds.cbor",
+  "cbor_sha256": "759084923807d231285062c1d75ba908a768fb0a2aa4f1de5bf7666ad46038ca",
+  "inputs": {
+    "check": "domain-binding",
+    "fixture": {
+      "domain": "example.com",
+      "agent_id": "atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a",
+      "options": {
+        "require_both": false,
+        "require_dnssec": true
+      },
+      "well_known": {
+        "example.com": {
+          "status": 200,
+          "final_url": "https://example.com/.well-known/atep.json",
+          "content_type": "application/json",
+          "body": "{\"version\":1,\"agents\":[\"atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a\"]}"
+        }
+      },
+      "txt": {
+        "_atep.example.com": {
+          "records": [
+            "v=atep1 id=atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a"
+          ],
+          "dnssec_validated": false
+        }
+      }
+    }
+  },
+  "expected": {
+    "well_known": "listed",
+    "dns": "invalid",
+    "outcome": "bound",
+    "queried": {
+      "well_known": [
+        "example.com"
+      ],
+      "txt": [
+        "_atep.example.com"
+      ]
+    }
+  }
+}

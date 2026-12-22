@@ -1,0 +1,17 @@
+{
+  "name": "adm02c-trailing-byte",
+  "category": "log-admission",
+  "description": "A valid attestation followed by one extra byte: not strict CBOR. Refused malformed.",
+  "cbor_file": "adm02c-trailing-byte.cbor",
+  "cbor_sha256": "73345d95dd5c178e3e7e7f984629be3f873c95b40a72b6d1bcd57311f3584296",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "malformed"
+  }
+}

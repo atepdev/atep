@@ -1,0 +1,21 @@
+{
+  "name": "ed25519-identity-r-forgery",
+  "category": "verify-negative",
+  "description": "The EdDSA signature is R = the identity point (canonically encoded) and S = k * a for the signer's real key, so the verification equation holds. The ML-DSA half is valid. A verifier must refuse a small order R. Expect step 4 eddsa_signature_invalid.",
+  "cbor_file": "ed25519-identity-r-forgery.cbor",
+  "cbor_sha256": "60e429eb7601615f7ef8b6fac1ea9fde26d5298e0f06c4b84ba5f6f17c8da01d",
+  "inputs": {
+    "policy": {
+      "now": 1800000000,
+      "max_skew_secs": 300,
+      "known_bundles": [],
+      "seen_nonces": [],
+      "revocations": []
+    }
+  },
+  "expected": {
+    "ok": false,
+    "step": 4,
+    "error": "eddsa_signature_invalid"
+  }
+}

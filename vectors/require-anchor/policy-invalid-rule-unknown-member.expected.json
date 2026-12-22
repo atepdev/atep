@@ -1,0 +1,26 @@
+{
+  "name": "policy-invalid-rule-unknown-member",
+  "category": "require-anchor",
+  "description": "A rule with an unknown member `colour`.",
+  "cbor_file": "policy-invalid-rule-unknown-member.cbor",
+  "cbor_sha256": "7f384bc8fae71151e0db8c4efd1877b4af1f83295ee953963b2db9a78fa6691e",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "roots": [
+        "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia"
+      ],
+      "rules": [
+        {
+          "claim": "operator",
+          "root": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+          "colour": 1
+        }
+      ]
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

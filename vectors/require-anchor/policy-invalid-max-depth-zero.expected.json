@@ -1,0 +1,17 @@
+{
+  "name": "policy-invalid-max-depth-zero",
+  "category": "require-anchor",
+  "description": "`max_depth` 0: it is at least 1.",
+  "cbor_file": "policy-invalid-max-depth-zero.cbor",
+  "cbor_sha256": "df4ef81088dd5337495352683424f5f91fecbda5573f07afd3cde14289699a73",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "max_depth": 0
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "adm05a-data-envelope-failing-step-1",
+  "category": "log-admission",
+  "description": "A signed envelope with the data content type whose `suite` is `ATEP-2`. The envelope does not pass the structural decode (step 1), so the content type is not read: refused verification_failed at step 1 unsupported_suite, not data_envelope.",
+  "cbor_file": "adm05a-data-envelope-failing-step-1.cbor",
+  "cbor_sha256": "e2fa45c6977f91664629fd34b70c6b37933fd8e7c41933d2bd6872d6379ad633",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "verification_failed",
+    "step": 1,
+    "error": "unsupported_suite"
+  }
+}

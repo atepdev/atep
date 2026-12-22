@@ -1,0 +1,17 @@
+{
+  "name": "policy-invalid-unknown-member",
+  "category": "require-anchor",
+  "description": "An unknown member `colour` at the top level of the policy.",
+  "cbor_file": "policy-invalid-unknown-member.cbor",
+  "cbor_sha256": "3102b7177cf6fc1cdc2d00a2ea5c964ed06e5a8477248e5aa3cfec41b86b9015",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "colour": "red"
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

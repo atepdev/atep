@@ -1,0 +1,21 @@
+{
+  "name": "ed25519-small-order-key-zero-signature",
+  "category": "verify-negative",
+  "description": "The signer's Ed25519 key is the identity point (small order) and the EdDSA signature is R = the identity point, S = 0, which satisfies the equation for any message. The ML-DSA half is a genuine signature by the signer's ML-DSA key. A verifier must refuse a small order key. Expect step 4 eddsa_signature_invalid.",
+  "cbor_file": "ed25519-small-order-key-zero-signature.cbor",
+  "cbor_sha256": "3880f64be102732dba5fabccf941b3531ad8dd5d08b894c293c1315bede11552",
+  "inputs": {
+    "policy": {
+      "now": 1800000000,
+      "max_skew_secs": 300,
+      "known_bundles": [],
+      "seen_nonces": [],
+      "revocations": []
+    }
+  },
+  "expected": {
+    "ok": false,
+    "step": 4,
+    "error": "eddsa_signature_invalid"
+  }
+}

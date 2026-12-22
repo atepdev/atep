@@ -1,0 +1,17 @@
+{
+  "name": "adm01-too-large",
+  "category": "log-admission",
+  "description": "A submission of 65537 bytes (zeros) to a log whose `max_envelope_bytes` is 65536, one over the limit. The size rule is first, so nothing is decoded. Refused too_large.",
+  "cbor_file": "adm01-too-large.cbor",
+  "cbor_sha256": "3266304f31be278d06c3bd3eb9aa3e00c59bedec0a890de466568b0b90b0e01f",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "too_large"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "policy-invalid-srl-bad-value",
+  "category": "require-anchor",
+  "description": "`srl.on_stale` is `fail-maybe`: each is `fail-closed` or `fail-open`.",
+  "cbor_file": "policy-invalid-srl-bad-value.cbor",
+  "cbor_sha256": "fe98a0ec7b03e9c484365b244d6b9112cf42fe33ac5ca5e224c088f7dc1d0075",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "srl": {
+        "on_stale": "fail-maybe"
+      }
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

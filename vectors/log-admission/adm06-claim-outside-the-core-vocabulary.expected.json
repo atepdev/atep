@@ -1,0 +1,17 @@
+{
+  "name": "adm06-claim-outside-the-core-vocabulary",
+  "category": "log-admission",
+  "description": "An attestation whose claim type is under `https://atep.dev/claims/` but is not one of the core types. Refused claim_vocabulary.",
+  "cbor_file": "adm06-claim-outside-the-core-vocabulary.cbor",
+  "cbor_sha256": "70bbcaac71d7701a739c1e8de869a7fd2d9f0247425c1c629eeb256121dff06b",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "claim_vocabulary"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "adm04b-checkpoint-content-type",
+  "category": "log-admission",
+  "description": "A well-formed signed envelope with the checkpoint content type. The log writes checkpoints itself. Refused content_type_not_loggable.",
+  "cbor_file": "adm04b-checkpoint-content-type.cbor",
+  "cbor_sha256": "88d04da2eb68a0d0af230cddf9e62c2fac977f41fd6eb2ef646014a3ced76c5d",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "content_type_not_loggable"
+  }
+}

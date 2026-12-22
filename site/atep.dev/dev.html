@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATEP Dev</title>
+<meta name="description" content="Verify an ATEP envelope in thirty seconds with the Rust CLI, the JavaScript package or the Python implementation, using a shared test vector.">
+<link rel="canonical" href="https://atep.dev/dev.html">
+<link rel="stylesheet" href="style.css">
+<script src="theme-boot.js"></script>
+<meta name="theme-color" content="#0c0d0f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ATEP">
+<meta property="og:title" content="ATEP Dev">
+<meta property="og:description" content="Verify an ATEP envelope in thirty seconds with the Rust CLI, the JavaScript package or the Python implementation, using a shared test vector.">
+<meta property="og:url" content="https://atep.dev/dev.html">
+<meta property="og:image" content="https://atep.dev/assets/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ATEP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ATEP Dev">
+<meta name="twitter:description" content="Verify an ATEP envelope in thirty seconds with the Rust CLI, the JavaScript package or the Python implementation, using a shared test vector.">
+<meta name="twitter:image" content="https://atep.dev/assets/og-card.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "atep-core and atep-cli (Rust)",
+  "description": "Reference implementation of ATEP in Rust: envelope signing, encryption, verification, attestations, revocation lists and transparency log proofs.",
+  "programmingLanguage": "Rust",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "codeSampleType": "full solution",
+  "runtimePlatform": "Rust 1.98",
+  "image": "https://atep.dev/assets/og-card.jpg",
+  "about": "Autonomy Trust Envelope Protocol (ATEP)",
+  "author": {
+    "@type": "Organization",
+    "name": "AIRAD LABS"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "@atep/core (JavaScript)",
+  "description": "The ATEP Rust core compiled to WebAssembly with a TypeScript API, for Node.js. Experimental alpha on npm (dist-tag alpha).",
+  "programmingLanguage": "JavaScript",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "codeSampleType": "full solution",
+  "runtimePlatform": "Node.js 18 or later",
+  "image": "https://atep.dev/assets/og-card.jpg",
+  "about": "Autonomy Trust Envelope Protocol (ATEP)",
+  "author": {
+    "@type": "Organization",
+    "name": "AIRAD LABS"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "atep_py (Python)",
+  "description": "Independent pure Python implementation of ATEP, written from the specification and test vectors only.",
+  "programmingLanguage": "Python",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "codeSampleType": "full solution",
+  "runtimePlatform": "Python 3.8 or later",
+  "image": "https://atep.dev/assets/og-card.jpg",
+  "about": "Autonomy Trust Envelope Protocol (ATEP)",
+  "author": {
+    "@type": "Organization",
+    "name": "AIRAD LABS"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="index.html"><img src="assets/atep-wordmark.jpg" alt="ATEP" width="970" height="340"></a>
+  <nav aria-label="Main">
+      <a href="index.html">Overview</a>
+      <a href="in-practice.html">In Practice</a>
+      <a href="specification.html">Specification</a>
+      <a href="dev.html" aria-current="page">Dev</a>
+      <a href="about.html">About</a>
+  </nav>
+  <button id="theme" type="button">Use dark theme</button>
+</header>
+<main id="main">
+
+<h1>Dev</h1>
+<p class="lead">Two ways to try ATEP: install an experimental alpha from a package registry, or build from the repository. Either way, the examples verify the same test vector, <code>vectors/verify-positive/signed-trust-doc-inline-bundle.cbor</code>, at the reference time <code>1800000000</code>.</p>
+
+<hr class="pillow">
+<h2 id="js-first">JavaScript: send and verify a message</h2>
+<p>The shortest way in, with the npm package and no build step. <code>atep.mjs</code> is a small example wrapper (about 100 lines, in <code>examples/quickstart/</code> of the repository) that does the file handling for you. It is not part of <code>@atep/core</code> at this time: it only calls the package, and the files it writes are ordinary ATEP envelopes. We intend to fold it into the package in a later release; when that happens the import and the details of the API may change. Experimental, like the rest of the alpha (not independently audited; details under Install from a registry below).</p>
+<pre><code class="language-bash"># Run these from your project directory, the folder where you keep your code
+
+# Make an empty folder and go into it
+mkdir atep-try &amp;&amp; cd atep-try
+
+# Create a package.json (accepting every default) and mark the project as ES modules
+npm init -y &amp;&amp; npm pkg set type=module
+
+# Install the ATEP package from npm (the alpha tag)
+npm install @atep/core@alpha
+
+# Download the example wrapper class
+curl -O https://raw.githubusercontent.com/atepdev/atep/main/examples/quickstart/atep.mjs
+
+# Download the demo script
+curl -o demo.mjs https://raw.githubusercontent.com/atepdev/atep/main/examples/quickstart/demo.mjs</code></pre>
+<p>The second download is <code>demo.mjs</code>. This is what is in it; run it with <code>node demo.mjs</code>:</p>
+<pre><code class="language-js">import { ATEP } from "./atep.mjs";
+
+// Open two agents. Each gets a folder holding its keys, created on first use:
+//   identity.key is the secret (never share it), identity.pub is the public bundle.
+// Every key is a hybrid pair: Ed25519 with ML-DSA-65 to sign, X25519 with ML-KEM-768 to encrypt.
+const alice = await ATEP.open("./alice");
+const bob = await ATEP.open("./bob");
+
+// Alice signs "hello bob", encrypts it so only Bob can read it (using Bob's public
+// bundle), and writes the sealed envelope to hello.atep in the current folder.
+alice.seal("hello bob", { to: "./bob/identity.pub", out: "hello.atep" });
+
+// Bob reads the file. This decrypts it and verifies Alice's signature, the time and
+// that it has not been seen before; only then is the text released.
+console.log(bob.read("hello.atep"));  // { ok: true, text: 'hello bob', signer: 'atep:...', claims: [] }
+
+// Reading the same envelope again is refused: an envelope cannot be replayed.
+console.log(bob.read("hello.atep"));  // { ok: false, step: 6, error: 'nonce_replayed' }</code></pre>
+<p>To share your public key, <code>alice.exportPublic("./contacts")</code> writes it as <code>atep-&lt;agent id&gt;.pub</code>, for example <code>atep-3fdoguv6hijvfwhizxlf3v6mkbhx4qsjycdrkxyiyg5kt66tylaa.pub</code>. The Agent ID is the hash of the key bundle, so the name checks the contents: when you pass a file with that name as <code>to</code> or as a root, the class refuses it if the contents do not hash to the ID in the name. The name has no colon (Windows does not allow one in a file name). The file holds only public keys and is safe to hand out; the Agent ID is what you compare through a channel you already trust.</p>
+<p>The key files are created private (<code>identity.key</code> is the secret). Paths are relative to the folder you run <code>node</code> from, and missing folders in <code>out</code> are created. To make Bob accept only senders who hold a claim from an issuer you trust, open him with <code>ATEP.open("./bob", { roots: ["./issuer/identity.pub"], claim: "operator-of" })</code>. <code>ATEP.check(file)</code> verifies a public, unencrypted document such as an attestation, and an issuer can write one with <code>issuer.attest(subjectId, "operator-of", { out: "operator.atep" })</code>.</p>
+<p>If you already have keys, skip the folder and hand over the secret directly, from a file path or as bytes (for example from a secrets manager). Nothing is written to disk:</p>
+<pre><code class="language-js">// A secret key file you already have, anywhere on disk:
+const alice = await ATEP.fromKey("./keys/alice.key");
+
+// Or the secret as bytes, from wherever you keep secrets:
+const bob = await ATEP.fromKey(secretBytes);
+
+// Others need your public bundle to send to you; it is on the object:
+//   alice.bundle (bytes), alice.id (your Agent ID)
+
+// Opening a folder that already contains identity.key and identity.pub
+// also loads those keys instead of creating new ones: ATEP.open("./alice")</code></pre>
+
+<hr class="pillow">
+<h2 id="install">Install from a registry</h2>
+<p>These are experimental <code>0.1.0-alpha</code> releases: there has been no independent security audit, the wire format may change in any 0.x release, and the post-quantum libraries they build on are young. The npm packages are published under the <code>alpha</code> tag and pip needs <code>--pre</code>, so a plain install does not pick them up by accident. The earlier <code>0.0.1</code> versions are placeholders with no code.</p>
+<pre><code class="language-bash">cargo install atep-cli --version 0.1.0-alpha.6   # the atep command line tool
+cargo add atep-core@0.1.0-alpha.6                # the Rust library
+npm install @atep/core@alpha                     # JavaScript and TypeScript (WebAssembly)
+npx -y @atep/mcp@alpha                           # read-only MCP server
+pip install --pre atep                           # Python, import atep_py (pure Python, slow)</code></pre>
+<p><code>0.1.0-alpha.6</code> implements the working Draft 10, which is not published: the protocol is split into a core and profiles (see <a href="profiles.html">Profiles</a>), and the seven claim types of the robotics profile are under <code>https://atep.dev/claims/R/</code>, written <code>R/fleet-member</code> and so on. Attestations of those claims made with <code>0.1.0-alpha.5</code> do not satisfy it, and the old <code>robotics/</code> names are refused with a pointer to the new ones.</p>
+<p>Registry pages: <a href="https://crates.io/crates/atep-cli">atep-cli</a> and <a href="https://crates.io/crates/atep-core">atep-core</a> on crates.io, <a href="https://www.npmjs.com/package/@atep/core">@atep/core</a> and <a href="https://www.npmjs.com/package/@atep/mcp">@atep/mcp</a> on npm, <a href="https://pypi.org/project/atep/">atep</a> on PyPI. The test vectors are in the repository, not in the packages: clone it (<code>git clone https://github.com/atepdev/atep</code>) and run the verification from its root, for example <code>atep verify -i vectors/verify-positive/signed-trust-doc-inline-bundle.cbor --now 1800000000</code>.</p>
+
+<hr class="pillow">
+<h2 id="build">Build from the repository</h2>
+<p>Run from the root of the ATEP repository.</p>
+<div class="grid stack">
+<section class="card"><h2>Rust CLI</h2>
+<pre><code class="language-bash">cd rust
+cargo build --release -p atep-cli
+./target/release/atep verify \
+  -i ../vectors/verify-positive/signed-trust-doc-inline-bundle.cbor \
+  --now 1800000000</code></pre>
+<p>Prints <code>OK</code>, the signer Agent ID and the envelope fields. Building needs a C compiler or linker.</p></section>
+<section class="card"><h2>JavaScript</h2>
+<pre><code class="language-bash">cd js
+npm install
+npm run build        # needs wasm-bindgen-cli 0.2.129 and the wasm32 target, see js/README.md
+node -e 'import("./dist/index.js").then(async m =&gt; { await m.init();
+  const b = require("fs").readFileSync(
+    "../vectors/verify-positive/signed-trust-doc-inline-bundle.cbor");
+  console.log(m.verify(new Uint8Array(b), {}, { now: 1800000000 })); })'</code></pre>
+<p>Prints <code>{ ok: true, signer: 'atep:...' }</code>. The package is the Rust core compiled to WebAssembly. The vector suite also passes under Deno and Bun (in CI on every push) and passed in headless Chromium in a manual run when it had 437 vectors (details in the package README); Firefox, Safari and constrained devices have not been tested.</p></section>
+<section class="card"><h2>Python</h2>
+<pre><code class="language-bash">cd python
+python3 -c "
+import json
+from atep_py.verify import verify_json
+n = '../vectors/verify-positive/signed-trust-doc-inline-bundle'
+v = json.load(open(n + '.expected.json'))
+print(verify_json(open(n + '.cbor', 'rb').read(), v['inputs']['policy']))"</code></pre>
+<p>Standard library only, Python 3.8 or later. <code>python3 -m atep_py.vectors check ../vectors</code> runs the 517 of the 538 vectors that apply (it skips by name the 21 for a log and a monitor, which it does not implement) and takes about 30 seconds.</p></section>
+</div>
+<hr class="pillow">
+<h2>A rejection</h2>
+<pre><code class="language-bash">./target/release/atep verify -i ../vectors/verify-negative/bad-eddsa-signature.cbor --now 1800000000
+REJECTED at step 4 (eddsa_signature_invalid): signature does not verify</code></pre>
+<p>Rejections name the step of the ten step algorithm and a stable error code. Data envelopes must be encrypted, so the verification of data vectors also needs the recipient keys that each vector lists. See <a href="vectors.html">test vectors</a>.</p>
+
+</main>
+<footer class="site">
+  <p>ATEP is an open protocol. The specification is licensed CC BY 4.0 and the reference code Apache-2.0.<br>Stewarded by AIRAD LABS (<a href="about.html">about</a>). Source: <a href="https://github.com/atepdev/atep">github.com/atepdev/atep</a>. For language models: <a href="llms.txt">llms.txt</a>.</p>
+</footer>
+<script src="site.js"></script>
+<script src="highlight.js"></script>
+</body>
+</html>

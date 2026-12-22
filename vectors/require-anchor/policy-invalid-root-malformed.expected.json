@@ -1,0 +1,19 @@
+{
+  "name": "policy-invalid-root-malformed",
+  "category": "require-anchor",
+  "description": "`roots` holds the text `atep:nonsense`.",
+  "cbor_file": "policy-invalid-root-malformed.cbor",
+  "cbor_sha256": "622d4cd5d682a4648640d6741666aecc08af39ad754502f6492780568d7c6782",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "roots": [
+        "atep:nonsense"
+      ]
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

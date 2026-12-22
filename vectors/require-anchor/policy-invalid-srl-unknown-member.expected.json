@@ -1,0 +1,19 @@
+{
+  "name": "policy-invalid-srl-unknown-member",
+  "category": "require-anchor",
+  "description": "`srl` has an unknown member `on_error`.",
+  "cbor_file": "policy-invalid-srl-unknown-member.cbor",
+  "cbor_sha256": "ab4d084bccdff0e703d308882a4a20699a45cc372a7e041f468b7f8edd259232",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "srl": {
+        "on_error": "fail-closed"
+      }
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

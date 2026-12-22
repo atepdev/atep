@@ -1,0 +1,17 @@
+{
+  "name": "policy-invalid-follow-succession-null",
+  "category": "require-anchor",
+  "description": "`follow_succession` null.",
+  "cbor_file": "policy-invalid-follow-succession-null.cbor",
+  "cbor_sha256": "1b0ec9f5207ba19f0118f62b5d98973df6960654ef0199e0d074f6f8eca278ff",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "follow_succession": null
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

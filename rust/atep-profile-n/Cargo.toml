@@ -1,0 +1,22 @@
+[package]
+name = "atep-profile-n"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+description = "ATEP-N (Nate's Law), a profile of ATEP: an envelope that creates a group is accepted only from a signer who holds a grant (experimental alpha, working document, not published)"
+publish = false
+
+[lib]
+name = "atep_profile_n"
+path = "src/lib.rs"
+
+[dependencies]
+atep-core = { version = "0.1.0-alpha.6", path = "../atep-core" }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[dev-dependencies]
+atep-profile-r = { version = "0.1.0-alpha.6", path = "../atep-profile-r" }

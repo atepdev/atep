@@ -1,0 +1,26 @@
+{
+  "name": "policy-invalid-rule-age-as-text",
+  "category": "require-anchor",
+  "description": "A rule with `max_age_days` the text `30`.",
+  "cbor_file": "policy-invalid-rule-age-as-text.cbor",
+  "cbor_sha256": "46d51989043eed9dfc0cb68eff03e21fa49e072d33dfb315b65a4a5f7dd264e4",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "roots": [
+        "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia"
+      ],
+      "rules": [
+        {
+          "claim": "operator",
+          "root": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+          "max_age_days": "30"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

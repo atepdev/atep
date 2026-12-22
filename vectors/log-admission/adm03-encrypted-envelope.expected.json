@@ -1,0 +1,17 @@
+{
+  "name": "adm03-encrypted-envelope",
+  "category": "log-admission",
+  "description": "A data envelope encrypted for bob (tag 96). Envelopes exchanged between agents are never logged. Refused encrypted_envelope.",
+  "cbor_file": "adm03-encrypted-envelope.cbor",
+  "cbor_sha256": "81949bf4d6a6cb90672f53f521ebff768a1dad8510c938be93ac82d5cb297f1a",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "encrypted_envelope"
+  }
+}

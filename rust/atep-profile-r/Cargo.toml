@@ -1,0 +1,23 @@
+[package]
+name = "atep-profile-r"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+description = "ATEP-R, the robotics profile of ATEP: command classes, claims and fail-closed rules on top of atep-core (experimental alpha, working documents of Draft 10)"
+readme = "README.md"
+documentation = "https://docs.rs/atep-profile-r"
+keywords = ["atep", "post-quantum", "robotics", "attestation"]
+categories = ["cryptography", "authentication"]
+include = ["src/**/*.rs", "Cargo.toml", "README.md", "LICENSE"]
+
+[lib]
+name = "atep_profile_r"
+path = "src/lib.rs"
+
+[dependencies]
+atep-core = { version = "0.1.0-alpha.6", path = "../atep-core" }
+serde_json = { version = "1", features = ["preserve_order"] }

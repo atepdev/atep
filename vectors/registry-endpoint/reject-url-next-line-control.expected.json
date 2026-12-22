@@ -1,0 +1,17 @@
+{
+  "name": "reject-url-next-line-control",
+  "category": "registry-endpoint",
+  "description": "`url` has U+0085 (NEXT LINE, a C1 control character) in the path.",
+  "cbor_file": "reject-url-next-line-control.cbor",
+  "cbor_sha256": "f980f8f62881ea6b54e8a99a2d94961a493edacf839e022b384befa36b5c0a5a",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "schema_invalid"
+  }
+}

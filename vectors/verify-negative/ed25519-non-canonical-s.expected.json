@@ -1,0 +1,21 @@
+{
+  "name": "ed25519-non-canonical-s",
+  "category": "verify-negative",
+  "description": "The EdDSA signature of a valid envelope with S replaced by S + L (the same scalar modulo the group order, not below it). The ML-DSA half is valid. Strict verification requires S below L. Expect step 4 eddsa_signature_invalid.",
+  "cbor_file": "ed25519-non-canonical-s.cbor",
+  "cbor_sha256": "50dd8f1be294bfdf30f9e66e2013eefa57c16720ea460a7415953a463e19f4d1",
+  "inputs": {
+    "policy": {
+      "now": 1800000000,
+      "max_skew_secs": 300,
+      "known_bundles": [],
+      "seen_nonces": [],
+      "revocations": []
+    }
+  },
+  "expected": {
+    "ok": false,
+    "step": 4,
+    "error": "eddsa_signature_invalid"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "consistency-old-checkpoint-bad-mldsa",
+  "category": "log",
+  "description": "As `consistency-valid` with the first byte of the ML-DSA signature of the older checkpoint flipped. Expect step 9 inclusion_proof_invalid with cause step 4; the proof is not evaluated.",
+  "cbor_file": "consistency-old-checkpoint-bad-mldsa.cbor",
+  "cbor_sha256": "b11a5eccae84b4b2777c94579cc4479280cce1ba253e13a820615df63c121506",
+  "inputs": {
+    "now": 1800000000,
+    "check": "consistency",
+    "trusted_logs": [
+      "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia"
+    ]
+  },
+  "expected": {
+    "ok": false,
+    "step": 9,
+    "error": "inclusion_proof_invalid",
+    "cause": {
+      "step": 4,
+      "error": "mldsa_signature_invalid"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "adm07-lifetime-over-400-days",
+  "category": "log-admission",
+  "description": "An `operator` attestation whose `expires-at` is 401 days after its `issued-at`. Refused lifetime_exceeded.",
+  "cbor_file": "adm07-lifetime-over-400-days.cbor",
+  "cbor_sha256": "be9b279392f6f43ae702c52a69dc3ee004a97e739d9ee6e533da5ba3ad81d4c6",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "lifetime_exceeded"
+  }
+}

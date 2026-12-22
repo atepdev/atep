@@ -1,0 +1,41 @@
+{
+  "name": "bundle-url-redirect",
+  "category": "domain-binding",
+  "description": "The address answers 302: a bundle fetch follows no redirect. No bundle.",
+  "cbor_file": "bundle-url-redirect.cbor",
+  "cbor_sha256": "9b2776ee66ce0f59f6a7ca97d3d36f6d80a8bb450382cf09c5e0b360a77db82f",
+  "inputs": {
+    "check": "bundle-fetch",
+    "fixture": {
+      "domain": "example.com",
+      "agent_id": "atep:dvfnmd6cvmhp6ywwhsgmgypyqi2kqbvnma77n36ybswo32qmyrra",
+      "options": {
+        "require_both": false,
+        "require_dnssec": false
+      },
+      "well_known": {
+        "example.com": {
+          "status": 200,
+          "final_url": "https://example.com/.well-known/atep.json",
+          "content_type": "application/json",
+          "body": "{\"version\":1,\"agents\":[\"atep:dvfnmd6cvmhp6ywwhsgmgypyqi2kqbvnma77n36ybswo32qmyrra\"],\"bundle-urls\":{\"atep:dvfnmd6cvmhp6ywwhsgmgypyqi2kqbvnma77n36ybswo32qmyrra\":\"https://example.com/keys/bob\"}}"
+        }
+      },
+      "txt": {},
+      "bundles": {
+        "https://example.com/keys/bob": {
+          "status": 302,
+          "body_hex": ""
+        }
+      }
+    }
+  },
+  "expected": {
+    "outcome": "bound",
+    "bundle_url": "https://example.com/keys/bob",
+    "bundle_fetched": false,
+    "queried_bundles": [
+      "https://example.com/keys/bob"
+    ]
+  }
+}

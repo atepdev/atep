@@ -1,0 +1,17 @@
+{
+  "name": "policy-valid-srl-empty-object",
+  "category": "require-anchor",
+  "description": "`srl` is an empty object: both members keep their defaults. Parses.",
+  "cbor_file": "policy-valid-srl-empty-object.cbor",
+  "cbor_sha256": "1dcb3b028b306b1ba96ab55341ce2ea9e7402c4400719bc6cc08e497323237d6",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "srl": {}
+    }
+  },
+  "expected": {
+    "ok": true,
+    "require_anchor": []
+  }
+}

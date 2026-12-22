@@ -1,0 +1,17 @@
+{
+  "name": "adm04a-data-envelope",
+  "category": "log-admission",
+  "description": "A well-formed signed envelope whose content type is the data type `application/atep+cbor`, not encrypted. Refused data_envelope.",
+  "cbor_file": "adm04a-data-envelope.cbor",
+  "cbor_sha256": "40e3b3a42bb94e2ae032d5cab4249e4611182c307ada949ad7fab84bc0a497e1",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "data_envelope"
+  }
+}

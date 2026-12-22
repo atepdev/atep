@@ -1,0 +1,40 @@
+{
+  "name": "wk-duplicate-member-in-a-nested-object",
+  "category": "domain-binding",
+  "description": "A member of the unrelated object `future-member` appears twice (`x`), and `agents` lists the Agent ID: the rule applies to every object of the document.",
+  "cbor_file": "wk-duplicate-member-in-a-nested-object.cbor",
+  "cbor_sha256": "98f588761a79975f7db05d59b458f31ee6b359c55831da1447e368dcb812f33b",
+  "inputs": {
+    "check": "domain-binding",
+    "fixture": {
+      "domain": "example.com",
+      "agent_id": "atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a",
+      "options": {
+        "require_both": false,
+        "require_dnssec": false
+      },
+      "well_known": {
+        "example.com": {
+          "status": 200,
+          "final_url": "https://example.com/.well-known/atep.json",
+          "content_type": "application/json",
+          "body": "{\"version\":1,\"agents\":[\"atep:hae4ne6cndu4bhq32zje4gp2ogcsruvk2c722fiws2ztp6iazq6a\"],\"future-member\":{\"x\":1,\"x\":2}}"
+        }
+      },
+      "txt": {}
+    }
+  },
+  "expected": {
+    "well_known": "invalid",
+    "dns": "absent",
+    "outcome": "not-bound",
+    "queried": {
+      "well_known": [
+        "example.com"
+      ],
+      "txt": [
+        "_atep.example.com"
+      ]
+    }
+  }
+}

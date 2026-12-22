@@ -1,0 +1,17 @@
+{
+  "name": "adm02a-not-cbor",
+  "category": "log-admission",
+  "description": "The single byte 0xff, which is not a CBOR item. Refused malformed.",
+  "cbor_file": "adm02a-not-cbor.cbor",
+  "cbor_sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89",
+  "inputs": {
+    "now": 1800000000,
+    "log": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia",
+    "max_envelope_bytes": 65536,
+    "logged": []
+  },
+  "expected": {
+    "ok": false,
+    "refusal": "malformed"
+  }
+}

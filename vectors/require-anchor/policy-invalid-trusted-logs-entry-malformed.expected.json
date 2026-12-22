@@ -1,0 +1,19 @@
+{
+  "name": "policy-invalid-trusted-logs-entry-malformed",
+  "category": "require-anchor",
+  "description": "`trusted_logs` holds the text `not-an-id`.",
+  "cbor_file": "policy-invalid-trusted-logs-entry-malformed.cbor",
+  "cbor_sha256": "4de55b496e49684a72a2931f8c51e070ba5fc68211da3315654a666dcc6df5a8",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "trusted_logs": [
+        "not-an-id"
+      ]
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

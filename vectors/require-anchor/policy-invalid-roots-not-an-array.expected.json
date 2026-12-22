@@ -1,0 +1,17 @@
+{
+  "name": "policy-invalid-roots-not-an-array",
+  "category": "require-anchor",
+  "description": "`roots` is the text of an Agent ID, not an array.",
+  "cbor_file": "policy-invalid-roots-not-an-array.cbor",
+  "cbor_sha256": "f553bf2ec97f44ad9415450b4398c29084b79e01329514f4b3723978a802e3e0",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "roots": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia"
+    }
+  },
+  "expected": {
+    "ok": false,
+    "error": "policy_invalid"
+  }
+}

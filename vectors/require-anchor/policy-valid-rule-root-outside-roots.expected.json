@@ -1,0 +1,23 @@
+{
+  "name": "policy-valid-rule-root-outside-roots",
+  "category": "require-anchor",
+  "description": "A rule whose `root` is not in `roots`. The policy parses; the rule is rejected with `policy_invalid` at step 9, when it is evaluated (section 7), so this is not a parse error.",
+  "cbor_file": "policy-valid-rule-root-outside-roots.cbor",
+  "cbor_sha256": "574c724d37f3180681c257239bb144fcb8bea9d37a44c4c777078868527ea6a9",
+  "inputs": {
+    "check": "require-anchor",
+    "policy": {
+      "roots": [],
+      "rules": [
+        {
+          "claim": "operator",
+          "root": "atep:rvgxuc7crer26tnpl2brn6xw4njvralvbwvgcxzxbdrq33q2tpia"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "ok": true,
+    "require_anchor": []
+  }
+}
