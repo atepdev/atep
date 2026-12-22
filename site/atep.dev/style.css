@@ -108,7 +108,7 @@ footer.site p { margin: 0; }
 .hero { background: radial-gradient(ellipse at 50% 0%, #15181d 0%, #0c0d0f 70%); color: #e7e5ea; border: 1px solid #23262c; border-radius: 0.9rem; padding: clamp(1.25rem, 3vw, 3rem); margin: 0 0 2rem; box-shadow: 0 0 60px -30px rgba(23, 181, 241, 0.4); --accent: #17b5f1; --accent-strong: #5fcaf6; --muted: #a9abb3; }
 .hero a { color: #5fcaf6; }
 .hero-logo { display: block; margin: 0 auto 0.5rem; width: min(100%, 34rem); height: auto; -webkit-mask-image: radial-gradient(ellipse 52% 55% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 52% 55% at 50% 50%, #000 62%, transparent 100%); }
-.hero h1 { text-align: center; margin: 0 0 1.5rem; font-weight: 600; color: #e7e5ea; }
+.hero h1 { text-align: center; margin: 0 0 1rem; font-size: clamp(1.25rem, 1.6vw, 1.6rem); font-weight: 600; color: #e7e5ea; }
 .claims { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; }
 .claims-next { margin-top: 1.25rem; }
 .claim { border: 1px solid #2b2e35; border-left: 4px solid #17b5f1; border-radius: 0.6rem; padding: 1rem 1.4rem; background: rgba(20, 22, 26, 0.7); }
