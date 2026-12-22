@@ -234,3 +234,8 @@ svg.hd-narrow { display: none; max-width: 22rem; }
 .hero-boxes { margin: 0 0 1.5rem; }
 .hero-boxes .claims-next { margin-top: 1.25rem; }
 .hd-s3 { fill: #c9cbd2; font: 14px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+#scenarios-body[hidden] { display: none; }
+.scen-btn { font: inherit; font-weight: 600; color: var(--text); background: var(--raised); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.6rem 1.1rem; cursor: pointer; }
+.scen-btn:hover { border-color: var(--accent); }
+.scen-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }

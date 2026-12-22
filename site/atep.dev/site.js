@@ -32,3 +32,22 @@
     if (open) more.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
 })();
+
+// In Practice: the scenarios stay hidden behind a "Show Scenarios" button. Without script they all show.
+(function () {
+  var h = document.getElementById("scenarios"), body = document.getElementById("scenarios-body");
+  if (!h || !body) return;
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "scen-btn";
+  btn.setAttribute("aria-controls", "scenarios-body");
+  function set(open) {
+    body.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Hide Scenarios" : "Show Scenarios";
+  }
+  h.textContent = "";
+  h.appendChild(btn);
+  btn.addEventListener("click", function () { set(body.hidden); });
+  set(location.hash === "#scenarios");
+})();

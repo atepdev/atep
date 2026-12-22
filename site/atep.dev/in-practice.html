@@ -70,6 +70,7 @@
 <p>Systems from different makers have no shared, open way to prove three things: who sent a message, that it was not changed on the way, and that the sender is certified for what it is asking. In practice, each vendor tends to build its own closed version of this, these rarely work across vendors, and many assume a working internet connection. To our knowledge, no open, vendor-neutral standard combines these today (see the <a href="https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-10.md#18-related-work-and-positioning">related-work section of the specification</a>).</p>
 
 <h2 id="scenarios">Eleven scenarios</h2>
+<div id="scenarios-body">
 <p class="fine"><strong>Illustrations of how the protocol behaves, not case studies: no deployment is described.</strong> Each has a link to the section of the specification that defines the behavior.</p>
 <div class="grid scenarios">
 <section class="card"><h3>A site with its network down</h3>
@@ -123,6 +124,7 @@
 <tr><th scope="row">A business separates its floors</th><td>Separation rests on the network; a message inside the building proves nothing about its sender</td><td>Each system has its own identity, the company certifies the floor, receivers require it, and one revocation cuts off a lost machine; the existing network stays</td></tr>
 <tr><th scope="row">Writing to someone known by ID alone</th><td>Trust a directory to supply their keys</td><td>Get the keys from anyone and check them against the ID</td></tr>
 </tbody></table></div>
+</div>
 
 <div class="note words">
 <h2 id="words">Words used here</h2>
