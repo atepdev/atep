@@ -51,3 +51,17 @@
   btn.addEventListener("click", function () { set(body.hidden); });
   set(location.hash === "#scenarios");
 })();
+
+// Home page: the envelope in the hero diagram opens the extended info and scrolls to the envelope picture.
+(function () {
+  var more = document.getElementById("more"), btn = document.getElementById("more-btn"), fig = document.getElementById("envelope");
+  if (!more || !btn || !fig) return;
+  function go() {
+    if (more.hidden) btn.click();
+    fig.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  document.querySelectorAll("a.hd-link").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); go(); });
+  });
+  if (location.hash === "#envelope") go();
+})();

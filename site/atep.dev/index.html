@@ -89,11 +89,11 @@
 </defs>
 <line x1="292" y1="150" x2="706" y2="150" class="hd-rail"/>
 <line x1="292" y1="150" x2="706" y2="150" class="hd-flow" marker-end="url(#warr)"/>
-<ellipse cx="500" cy="150" rx="142.5" ry="115.50000000000001" fill="url(#wglow)"/>
+<a href="#envelope" class="hd-link" aria-label="See the envelope anatomy"><title>See the envelope anatomy</title><ellipse cx="500" cy="150" rx="142.5" ry="115.50000000000001" fill="url(#wglow)"/>
 <g class="hd-env"><rect x="425.0" y="97.5" width="150.0" height="105.0" rx="12.5" fill="url(#wenv)" stroke="#5fcaf6" stroke-width="2.5"/>
 <path d="M430.0 105.0L500 160.0L570.0 105.0" fill="none" stroke="#5fcaf6" stroke-width="2.5" stroke-linejoin="round"/>
 <circle cx="500" cy="160.0" r="13.75" fill="#0c0d0f" stroke="#17b5f1" stroke-width="3"/>
-<rect x="495.0" y="156.25" width="10.0" height="8.75" rx="1.5" fill="#5fcaf6"/><path d="M496.25 156.25v-3.75a3.75 3.75 0 0 1 7.5 0v3.75" fill="none" stroke="#5fcaf6" stroke-width="1.8"/></g>
+<rect x="495.0" y="156.25" width="10.0" height="8.75" rx="1.5" fill="#5fcaf6"/><path d="M496.25 156.25v-3.75a3.75 3.75 0 0 1 7.5 0v3.75" fill="none" stroke="#5fcaf6" stroke-width="1.8"/></g></a>
 <text x="500" y="52" class="hd-k" text-anchor="middle">ONE SEALED ENVELOPE</text>
 <text x="500" y="262" class="hd-s2" text-anchor="middle">Any carrier. Relays cannot read it.</text>
 <g class="hd-chips">
@@ -130,11 +130,11 @@
 <line x1="170" y1="170" x2="170" y2="200" class="hd-flow hd-flow-v"/>
 <line x1="170" y1="446" x2="170" y2="558" class="hd-rail"/>
 <line x1="170" y1="446" x2="170" y2="558" class="hd-flow hd-flow-v" marker-end="url(#narr)"/>
-<ellipse cx="170" cy="250" rx="125.39999999999999" ry="101.64000000000001" fill="url(#nglow)"/>
+<a href="#envelope" class="hd-link" aria-label="See the envelope anatomy"><title>See the envelope anatomy</title><ellipse cx="170" cy="250" rx="125.39999999999999" ry="101.64000000000001" fill="url(#nglow)"/>
 <g class="hd-env"><rect x="104.0" y="203.8" width="132.0" height="92.4" rx="11.0" fill="url(#nenv)" stroke="#5fcaf6" stroke-width="2.5"/>
 <path d="M108.4 210.4L170 258.8L231.6 210.4" fill="none" stroke="#5fcaf6" stroke-width="2.5" stroke-linejoin="round"/>
 <circle cx="170" cy="258.8" r="12.100000000000001" fill="#0c0d0f" stroke="#17b5f1" stroke-width="3"/>
-<rect x="165.6" y="255.5" width="8.8" height="7.700000000000001" rx="1.5" fill="#5fcaf6"/><path d="M166.7 255.5v-3.3000000000000003a3.3000000000000003 3.3000000000000003 0 0 1 6.6000000000000005 0v3.3000000000000003" fill="none" stroke="#5fcaf6" stroke-width="1.8"/></g>
+<rect x="165.6" y="255.5" width="8.8" height="7.700000000000001" rx="1.5" fill="#5fcaf6"/><path d="M166.7 255.5v-3.3000000000000003a3.3000000000000003 3.3000000000000003 0 0 1 6.6000000000000005 0v3.3000000000000003" fill="none" stroke="#5fcaf6" stroke-width="1.8"/></g></a>
 <text x="170" y="326" class="hd-k" text-anchor="middle">ONE SEALED ENVELOPE</text>
 <text x="170" y="352" class="hd-s2" text-anchor="middle">Any carrier. Relays cannot read it.</text>
 <g class="hd-chips">
@@ -174,7 +174,7 @@
 <p class="plain">New to this? <a href="in-practice.html">ATEP In Practice</a> explains in plain language what it changes for network communications, with eleven scenarios that illustrate how the protocol behaves.</p>
 <p class="lead">ATEP is an open, quantum-safe protocol for protecting network communications. Every signature and key exchange pairs a classical algorithm with a NIST post-quantum standard (Ed25519 with ML-DSA-65 from FIPS 204, X25519 with ML-KEM-768 from FIPS 203) and both halves must hold, so protection is designed to hold against future quantum computers and against a flaw in either half. A signed and encrypted envelope lets one party prove to another who produced a piece of data, that it was not altered, and which third-party certifications the producer holds. It also works offline: a party can identify and verify another with no internet connection, registry or central server, because an identity is a hash of the sender's public keys and the receiver checks everything against keys, revocation lists and log checkpoints it has already cached, in milliseconds. It rides on any carrier (MCP, A2A, MQTT, ROS 2, HTTP, files) and replaces none of them. Quantum-safe here means finalized NIST standards in a hybrid construction.</p>
 <p><strong>Any party that holds keys.</strong> Software, services, devices, vehicles, vessels, stations, organizations, and clients operated by people can all use ATEP. &ldquo;Agent&rdquo; in the specification is a technical term for that key-holding party. Profiles say what a payload means for a domain: ATEP-R is one, for robotics. ATEP certifies agents and organizations, never individuals (<a href="specification.html">specification</a>, section 16).</p>
-<figure class="envelope-figure">
+<figure class="envelope-figure" id="envelope">
 <img src="assets/envelope-picture.png" alt="Diagram of an ATEP envelope. A signed message, made of a protected header, an unprotected header, a payload and two signatures (one classical, one post-quantum), sits inside a sealed envelope addressed to one recipient. The parts are numbered 1 to 6 and explained in the list below." width="1500" height="1695" loading="lazy">
 <figcaption>An ATEP envelope: a signed message sealed for one recipient.</figcaption>
 </figure>
