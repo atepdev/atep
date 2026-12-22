@@ -199,8 +199,8 @@ ol.alt { color: var(--muted); }
 .langs img { display: block; width: 1.4rem; height: 1.4rem; }
 .hero .keylab-note { margin: 0.5rem auto 0; max-width: 40rem; }
 
-.envelope-figure { margin: 1.5rem auto; max-width: min(100%, 64rem); text-align: center; background: radial-gradient(ellipse at 50% 0%, #15181d 0%, #0c0d0f 70%); border: 1px solid #23262c; border-radius: 0.9rem; padding: clamp(1rem, 3vw, 2.5rem); box-shadow: 0 0 60px -30px rgba(23, 181, 241, 0.4); }
-.envelope-figure img { display: block; width: 100%; height: auto; }
+.envelope-figure { margin: 1.5rem 0; text-align: center; background: radial-gradient(ellipse at 50% 0%, #15181d 0%, #0c0d0f 70%); border: 1px solid #23262c; border-radius: 0.9rem; padding: clamp(1rem, 3vw, 2.5rem); box-shadow: 0 0 60px -30px rgba(23, 181, 241, 0.4); }
+.envelope-figure img { display: block; width: 100%; max-width: 62rem; height: auto; margin: 0 auto; }
 .envelope-figure figcaption { margin-top: 0.5rem; color: #a9abb3; font-size: 0.9rem; }
 
 .anatomy { list-style: none; counter-reset: part; max-width: 64rem; margin: 1.25rem auto; padding: 0; display: grid; gap: 0.9rem; }
