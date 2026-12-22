@@ -67,16 +67,8 @@
 <img class="hero-logo" src="assets/atep-wordmark.jpg" alt="ATEP" width="970" height="340">
 <h1 id="hero-title">Agnostic Trust Envelope Protocol</h1>
 <p class="est">Established October 1st 2026</p>
-<p class="cta"><a class="btn" href="in-practice.html">In Practice</a> <a class="btn" href="specification.html">Specification</a> <a class="btn" href="dev.html">Dev</a> <a class="btn" href="about.html">About</a> <a class="btn primary" href="downloads/atep-keylab-0.1.0-alpha.6.html" download>Key Lab</a></p>
-<p class="fine keylab-note">Key Lab 0.1.0-alpha.6 is one HTML file that runs on your device. Experimental alpha: test keys only, and the file is not signed, so compare its SHA-256 with <a href="downloads/SHA256SUMS">SHA256SUMS</a>.</p>
-<ul class="langs" aria-label="Examples by language">
-<li><a href="dev.html#rust"><img src="assets/lang/rust.svg" alt="" width="24" height="24"><span>Rust</span></a></li>
-<li><a href="dev.html#js-first"><img src="assets/lang/javascript.svg" alt="" width="24" height="24"><span>JavaScript</span></a></li>
-<li><a href="dev.html#python"><img src="assets/lang/python.svg" alt="" width="24" height="24"><span>Python</span></a></li>
-</ul>
-<p class="fine tm-note">Language logos are trademarks of their owners and identify the languages only.</p>
 <figure class="hero-diagram">
-<svg class="hd hd-wide" viewBox="0 0 1000 400" role="img" aria-labelledby="hdw-t hdw-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="hd hd-wide" viewBox="0 40 1000 360" role="img" aria-labelledby="hdw-t hdw-d" xmlns="http://www.w3.org/2000/svg">
 <title id="hdw-t">How an ATEP message travels</title>
 <desc id="hdw-d">A sender signs a message with its private keys and seals it in an encrypted envelope. The envelope crosses any carrier, such as radio, MQTT, ROS 2, HTTP, MCP, A2A or a file, and relays cannot read it. The receiver checks identity, signature, certificates and revocation on the machine itself, using keys and revocation lists cached earlier. No internet is needed.</desc>
 <defs>
@@ -94,7 +86,6 @@
 <path d="M430.0 105.0L500 160.0L570.0 105.0" fill="none" stroke="#5fcaf6" stroke-width="2.5" stroke-linejoin="round"/>
 <circle cx="500" cy="160.0" r="13.75" fill="#0c0d0f" stroke="#17b5f1" stroke-width="3"/>
 <rect x="495.0" y="156.25" width="10.0" height="8.75" rx="1.5" fill="#5fcaf6"/><path d="M496.25 156.25v-3.75a3.75 3.75 0 0 1 7.5 0v3.75" fill="none" stroke="#5fcaf6" stroke-width="1.8"/></g></a>
-<text x="500" y="52" class="hd-k" text-anchor="middle">ONE SEALED ENVELOPE</text>
 <text x="500" y="262" class="hd-s2" text-anchor="middle">Any carrier. Relays cannot read it.</text>
 <g class="hd-chips">
 <rect x="340" y="282" width="62" height="28" rx="14"/><text x="371" y="301" text-anchor="middle">Radio</text>
@@ -135,7 +126,6 @@
 <path d="M108.4 210.4L170 258.8L231.6 210.4" fill="none" stroke="#5fcaf6" stroke-width="2.5" stroke-linejoin="round"/>
 <circle cx="170" cy="258.8" r="12.100000000000001" fill="#0c0d0f" stroke="#17b5f1" stroke-width="3"/>
 <rect x="165.6" y="255.5" width="8.8" height="7.700000000000001" rx="1.5" fill="#5fcaf6"/><path d="M166.7 255.5v-3.3000000000000003a3.3000000000000003 3.3000000000000003 0 0 1 6.6000000000000005 0v3.3000000000000003" fill="none" stroke="#5fcaf6" stroke-width="1.8"/></g></a>
-<text x="170" y="326" class="hd-k" text-anchor="middle">ONE SEALED ENVELOPE</text>
 <text x="170" y="352" class="hd-s2" text-anchor="middle">Any carrier. Relays cannot read it.</text>
 <g class="hd-chips">
 <rect x="46" y="372" width="62" height="28" rx="14"/><text x="77" y="391" text-anchor="middle">Radio</text>
@@ -151,6 +141,14 @@
 <text x="170" y="757" class="hd-s3" text-anchor="middle">Cached keys and revocation lists</text>
 </svg>
 </figure>
+<p class="cta"><a class="btn" href="in-practice.html">In Practice</a> <a class="btn" href="specification.html">Specification</a> <a class="btn" href="dev.html">Dev</a> <a class="btn" href="about.html">About</a> <a class="btn primary" href="downloads/atep-keylab-0.1.0-alpha.6.html" download>Key Lab</a></p>
+<p class="fine keylab-note">Key Lab 0.1.0-alpha.6 is one HTML file that runs on your device. Experimental alpha: test keys only, and the file is not signed, so compare its SHA-256 with <a href="downloads/SHA256SUMS">SHA256SUMS</a>.</p>
+<ul class="langs" aria-label="Examples by language">
+<li><a href="dev.html#rust"><img src="assets/lang/rust.svg" alt="" width="24" height="24"><span>Rust</span></a></li>
+<li><a href="dev.html#js-first"><img src="assets/lang/javascript.svg" alt="" width="24" height="24"><span>JavaScript</span></a></li>
+<li><a href="dev.html#python"><img src="assets/lang/python.svg" alt="" width="24" height="24"><span>Python</span></a></li>
+</ul>
+<p class="fine tm-note">Language logos are trademarks of their owners and identify the languages only.</p>
 <p class="fine after-diagram">Quantum-safe here means finalized NIST standards in a hybrid construction.</p>
 <dl class="facts" aria-label="Status">
 <div><dt>Draft</dt><dd>10</dd></div>
