@@ -1,2 +1,2 @@
-// Runs in <head> before first paint: apply a stored theme choice. Without one, CSS defaults to dark.
-try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+// Runs in <head> before first paint: apply the stored theme choice. Without one, the theme is light.
+try { var t = localStorage.getItem("theme"); document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light"); } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }

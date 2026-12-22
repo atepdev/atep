@@ -1,9 +1,9 @@
-// Theme toggle. Dark is the default; a stored choice (theme-boot.js applies it before paint) wins.
+// Theme toggle. Light is the default; a stored choice (theme-boot.js applies it before paint) wins.
 (function () {
   var btn = document.getElementById("theme");
   if (!btn) return;
   var root = document.documentElement;
-  function current() { return root.getAttribute("data-theme") === "light" ? "light" : "dark"; }
+  function current() { return root.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
   function label() {
     var light = current() === "light";
     btn.textContent = light ? "Use dark theme" : "Use light theme";
@@ -11,7 +11,7 @@
   }
   label();
   btn.addEventListener("click", function () {
-    var next = current() === "dark" ? "light" : "dark";
+    var next = current() === "light" ? "dark" : "light";
     root.setAttribute("data-theme", next);
     try { localStorage.setItem("theme", next); } catch (e) {}
     label();
