@@ -245,3 +245,7 @@ svg.hd-narrow { display: none; max-width: 22rem; }
 main:has(> .hero) { padding-bottom: clamp(1rem, 2vw, 3rem); }
 main:has(> .hero) > .hero { margin-bottom: 0; }
 main:has(> .hero) > .home-more { margin-top: 2rem; }
+
+figure.shot { margin: 1.5rem 0; }
+figure.shot img { display: block; width: 100%; max-width: 62rem; height: auto; border: 1px solid var(--border); border-radius: 0.6rem; }
+figure.shot figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.95rem; max-width: 62rem; }

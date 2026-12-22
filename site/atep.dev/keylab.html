@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATEP Key Lab</title>
+<meta name="description" content="Key Lab is one HTML file that makes a test ATEP identity and seals a short text into an envelope on your own device. What it is, what it does and how to check the file before you open it.">
+<link rel="canonical" href="https://atep.dev/keylab.html">
+<link rel="stylesheet" href="style.css">
+<script src="theme-boot.js"></script>
+<meta name="theme-color" content="#0c0d0f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ATEP">
+<meta property="og:title" content="ATEP Key Lab">
+<meta property="og:description" content="Key Lab is one HTML file that makes a test ATEP identity and seals a short text into an envelope on your own device. What it is, what it does and how to check the file before you open it.">
+<meta property="og:url" content="https://atep.dev/keylab.html">
+<meta property="og:image" content="https://atep.dev/assets/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ATEP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ATEP Key Lab">
+<meta name="twitter:description" content="Key Lab is one HTML file that makes a test ATEP identity and seals a short text into an envelope on your own device. What it is, what it does and how to check the file before you open it.">
+<meta name="twitter:image" content="https://atep.dev/assets/og-card.jpg">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="index.html"><img src="assets/atep-wordmark.jpg" alt="ATEP" width="970" height="340"></a>
+  <nav aria-label="Main">
+      <a href="index.html">Overview</a>
+      <a href="in-practice.html">In Practice</a>
+      <a href="specification.html">Specification</a>
+      <a href="dev.html">Dev</a>
+      <a href="about.html">About</a>
+  </nav>
+  <button id="theme" type="button">Use dark theme</button>
+</header>
+<main id="main">
+
+<h1>Key Lab</h1>
+<p class="lead">Key Lab is one HTML file that runs on your own device. It makes a test ATEP identity, seals a short text to that identity as an envelope, and opens the envelope again so you can see the checks happen, or try to break it. It is a way to see ATEP work before you read any code.</p>
+
+<p class="cta"><a class="btn primary" href="downloads/atep-keylab-0.1.0-alpha.7.html" download>Download Key Lab 0.1.0-alpha.7</a></p>
+<p class="fine">One file, about 1.2 MB. Experimental alpha: test keys only, not independently audited, and the file is not signed.</p>
+
+<h2 id="see">What you are downloading</h2>
+<p>These are screenshots of the file itself, taken from the build on this page (alpha.7) in a headless browser, opened straight from disk. The identity in them was made for the screenshots and thrown away.</p>
+<figure class="shot"><img src="assets/keylab-1-start.png" alt="The first screen of Key Lab: the ATEP logo, the title KeyLab, a Start here box saying Make your ATEP keys, a Quick Start switch and a Run Setup button." width="1100" height="760" loading="lazy"><figcaption><strong>1. Start.</strong> One button makes a hybrid post-quantum identity: Ed25519 with ML-DSA-65 for signing and X25519 with ML-KEM-768 for encryption. The keys are saved encrypted in your browser under a password.</figcaption></figure>
+<figure class="shot"><img src="assets/keylab-4-opened.png" alt="The Envelope Creator after sealing and opening a text. The left side shows Created with the envelope size, who signed it, when it was issued and when it expires. The right side shows Opened and verified, with the text inside shown as plain text." width="1100" height="760" loading="lazy"><figcaption><strong>2. Seal and open.</strong> Type a short text, choose an expiry from 10 seconds to never, and Key Lab signs it and seals it to your own key as a <code>.atep</code> file. Opening it shows who signed it, when it was issued and when it expires. The text is shown as plain text, never run.</figcaption></figure>
+<figure class="shot"><img src="assets/keylab-5-refused.png" alt="The same screen after the Tamper 1 byte box was ticked. The right side shows Refused at step 2 (Decrypt), the error aead_failure, and a line saying byte 4,077 of 8,152 was changed on purpose before opening." width="1100" height="760" loading="lazy"><figcaption><strong>3. Break it.</strong> Tick &ldquo;Tamper 1 byte&rdquo; and one byte of the copy being opened is changed. The envelope is refused at step 2 of the verification order with the error <code>aead_failure</code>. Your file on disk is not changed.</figcaption></figure>
+
+<h2 id="does">What it does and what it does not</h2>
+<ul>
+<li>It runs the ATEP reference core (Rust compiled to WebAssembly, built from the Draft 10 code) inside the page. The page is plain HTML, CSS and JavaScript with no framework.</li>
+<li>By design it sends nothing anywhere and needs no network after it loads. You can check that yourself: disconnect from the network, open the file, and it works.</li>
+<li>The only thing it saves is your encrypted key file, in your browser's local storage, under the password it shows you once. You can download your secret key file and load one made elsewhere.</li>
+<li>It is a test tool: a text of up to 1,000 characters, one file at a time, sealed to your own key. It is not a messenger, a password manager or a place to keep keys you rely on.</li>
+<li>It makes no claim of certification, and the code has not been independently audited.</li>
+</ul>
+
+<h2 id="check">Check the file before you open it</h2>
+<p>The file is not signed, so the checksum is the check. The SHA-256 of <code>atep-keylab-0.1.0-alpha.7.html</code> is:</p>
+<pre><code>bdf371b411cbd6d4ed544acf6fb38e851914ad95a577740971c3628778c5f087</code></pre>
+<p>The same value is in <a href="downloads/SHA256SUMS">SHA256SUMS</a>. To compute it on your machine:</p>
+<pre><code class="language-bash"># Linux
+sha256sum atep-keylab-0.1.0-alpha.7.html
+
+# macOS
+shasum -a 256 atep-keylab-0.1.0-alpha.7.html
+
+# Windows PowerShell
+Get-FileHash atep-keylab-0.1.0-alpha.7.html -Algorithm SHA256</code></pre>
+<p>If the value differs, do not open the file. You can also open it with the network switched off, or read it: it is one text file, and the WebAssembly is embedded in it as base64.</p>
+
+<h2 id="more">More</h2>
+<p>The same core is available as a Rust crate, an npm package and a Python implementation written from the specification, see <a href="dev.html">Dev</a>. What the checks in the screenshots are is defined in <a href="specification.html">the specification</a>, section 10.</p>
+
+</main>
+<footer class="site">
+  <p>ATEP is an open protocol. The specification is licensed CC BY 4.0 and the reference code Apache-2.0.<br>Stewarded by Nathan Green (<a href="mailto:nathan@airadlabs.com">nathan@airadlabs.com</a>, <a href="about.html">about</a>). Source: <a href="https://github.com/atepdev/atep">github.com/atepdev/atep</a>. For language models: <a href="llms.txt">llms.txt</a>.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

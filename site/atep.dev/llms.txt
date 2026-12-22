@@ -14,6 +14,7 @@
 - [Security policy](https://atep.dev/security.html): vulnerability reporting (GitHub private reporting or email)
 - [Sitemap](https://atep.dev/sitemap.xml) and [security.txt](https://atep.dev/.well-known/security.txt): page list; vulnerability contact (RFC 9116)
 - [Source code](https://github.com/atepdev/atep): the monorepo (spec, vectors, Rust, JavaScript, Python, examples)
+- [Key Lab](https://atep.dev/keylab.html): one HTML file that makes a test identity and seals and opens an envelope on your device; screenshots and how to check the download
 - [About](https://atep.dev/about.html): stewarded by Nathan Green (nathan@airadlabs.com)
 
 Published as experimental alpha: crates.io atep, atep-core, atep-cli; npm @atep/core and @atep/mcp (read-only MCP server); PyPI atep. Not published: the reference log and monitor (including the registry API).
