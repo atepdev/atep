@@ -162,6 +162,18 @@
 </section>
 <p class="scen-link"><a class="btn" href="in-practice.html#scenarios">Show Scenarios</a></p>
 <div id="more" class="home-more">
+<figure class="envelope-figure" id="envelope">
+<img src="assets/envelope-picture.png" alt="Diagram of an ATEP envelope. A signed message, made of a protected header, an unprotected header, a payload and two signatures (one classical, one post-quantum), sits inside a sealed envelope addressed to one recipient. The parts are numbered 1 to 6 and explained in the list below." width="1500" height="1695" loading="lazy">
+<figcaption>An ATEP envelope: a signed message sealed for one recipient.</figcaption>
+</figure>
+<ol class="anatomy" aria-label="The parts of the envelope">
+<li class="n1"><strong>The signed message.</strong> The letter inside. It shows who sent the payload and that it was not changed. It is signed first and then sealed in an envelope, so the signature is hidden from anyone watching.</li>
+<li class="n2"><strong>Protected header.</strong> Covered by both signatures. It names the signer (a sender ID), when the message was issued, a random value against replay, and a fingerprint of the payload.</li>
+<li class="n3"><strong>Unprotected header.</strong> Not signed, so a receiver checks anything it reads here against signed data first. It may carry the signer's key bundle and attestations.</li>
+<li class="n4"><strong>Payload.</strong> The core never looks inside. Arbitrary bytes, or none when detached, with a fingerprint in the protected header binding it. What the payload means is for the application to say.</li>
+<li class="n5"><strong>Two signatures.</strong> A classical and a post-quantum signature over the same content. Both must verify, so an attacker has to break both.</li>
+<li class="n6"><strong>The sealed envelope.</strong> Opens for one recipient only: a hybrid classical and post-quantum key exchange protects the content. There is no envelope for a whole group: one is sealed for each member.</li>
+</ol>
 <div class="hero-boxes">
 <div class="claims">
 <div class="claim"><h2>Works over any carrier</h2><p>An ATEP envelope is just a sealed package of bytes. It can travel over the internet, a local network, radio waves, a serial cable, a message queue or a memory stick, and it checks out the same way on arrival. Nothing in it depends on how it got there.</p></div>
@@ -175,18 +187,6 @@
 <p class="plain">New to this? <a href="in-practice.html">ATEP In Practice</a> explains in plain language what it changes for network communications, with eleven scenarios that illustrate how the protocol behaves.</p>
 <p class="lead">ATEP is an open, quantum-safe protocol for protecting network communications. Every signature and key exchange pairs a classical algorithm with a NIST post-quantum standard (Ed25519 with ML-DSA-65 from FIPS 204, X25519 with ML-KEM-768 from FIPS 203) and both halves must hold, so protection is designed to hold against future quantum computers and against a flaw in either half. A signed and encrypted envelope lets one party prove to another who produced a piece of data, that it was not altered, and which third-party certifications the producer holds. It also works offline: a party can identify and verify another with no internet connection, registry or central server, because an identity is a hash of the sender's public keys and the receiver checks everything against keys, revocation lists and log checkpoints it has already cached, in milliseconds. It rides on any carrier (MCP, A2A, MQTT, ROS 2, HTTP, files) and replaces none of them. Quantum-safe here means finalized NIST standards in a hybrid construction.</p>
 <p><strong>Any party that holds keys.</strong> Software, services, devices, vehicles, vessels, stations, organizations, and clients operated by people can all use ATEP. &ldquo;Agent&rdquo; in the specification is a technical term for that key-holding party. Profiles say what a payload means for a domain: ATEP-R is one, for robotics. ATEP certifies agents and organizations, never individuals (<a href="specification.html">specification</a>, section 16).</p>
-<figure class="envelope-figure" id="envelope">
-<img src="assets/envelope-picture.png" alt="Diagram of an ATEP envelope. A signed message, made of a protected header, an unprotected header, a payload and two signatures (one classical, one post-quantum), sits inside a sealed envelope addressed to one recipient. The parts are numbered 1 to 6 and explained in the list below." width="1500" height="1695" loading="lazy">
-<figcaption>An ATEP envelope: a signed message sealed for one recipient.</figcaption>
-</figure>
-<ol class="anatomy" aria-label="The parts of the envelope">
-<li class="n1"><strong>The signed message.</strong> The letter inside. It shows who sent the payload and that it was not changed. It is signed first and then sealed in an envelope, so the signature is hidden from anyone watching.</li>
-<li class="n2"><strong>Protected header.</strong> Covered by both signatures. It names the signer (a sender ID), when the message was issued, a random value against replay, and a fingerprint of the payload.</li>
-<li class="n3"><strong>Unprotected header.</strong> Not signed, so a receiver checks anything it reads here against signed data first. It may carry the signer's key bundle and attestations.</li>
-<li class="n4"><strong>Payload.</strong> The core never looks inside. Arbitrary bytes, or none when detached, with a fingerprint in the protected header binding it. What the payload means is for the application to say.</li>
-<li class="n5"><strong>Two signatures.</strong> A classical and a post-quantum signature over the same content. Both must verify, so an attacker has to break both.</li>
-<li class="n6"><strong>The sealed envelope.</strong> Opens for one recipient only: a hybrid classical and post-quantum key exchange protects the content. There is no envelope for a whole group: one is sealed for each member.</li>
-</ol>
 <div class="note"><p><strong>Status.</strong> Working draft (Draft 10, the current draft), not an Internet-Draft or a standard; its media types and some labels are provisional. Drafts 07, 08 and 09 are the earlier public drafts, unchanged. Rust passes all 591 shared test vectors, and JavaScript and Python pass the 570 they can run (21 need a log or a monitor and are skipped by name). Experimental 0.1.0-alpha packages are on crates.io, npm and PyPI. The latest, 0.1.0-alpha.6, implements an earlier state of Draft 10, and the code of the current Draft 10 is not released yet. <a href="dev.html#install">Which release implements which draft</a>.</p></div>
 <div class="grid home">
 <section class="card"><h2>What it defines</h2>
