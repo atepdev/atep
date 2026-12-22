@@ -199,6 +199,6 @@ ol.alt { color: var(--muted); }
 .langs img { display: block; width: 1.4rem; height: 1.4rem; }
 .hero .keylab-note { margin: 0.5rem auto 0; max-width: 40rem; }
 
-.envelope-figure { margin: 1.5rem auto; max-width: 34rem; text-align: center; }
+.envelope-figure { margin: 1.5rem auto; max-width: min(100%, 64rem); text-align: center; }
 .envelope-figure img { display: block; width: 100%; height: auto; border: 1px solid #23262c; border-radius: 0.6rem; }
 .envelope-figure figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.9rem; }
