@@ -141,6 +141,7 @@ function listFiles(dir, base = "") {
 }
 for (const [host, dir] of Object.entries(sites)) {
   for (const f of listFiles(dir)) {
+    if (f.startsWith("downloads/")) continue; // downloadable files, not pages of the site
     const p = path.join(dir, f);
     if (f.endsWith(".html")) checkHtml(p, dir);
     if (TEXT.test(f) || f.endsWith("security.txt")) {
@@ -219,7 +220,7 @@ run("build-sitemap.mjs", "sitemap.xml");
   if (!exists(sp)) err("atep.dev/sitemap.xml missing");
   else {
     const listed = [...read(sp).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    const expected = listFiles(atepRoot).filter((f) => f.endsWith(".html") && f !== "404.html").map(canonicalOf);
+    const expected = listFiles(atepRoot).filter((f) => f.endsWith(".html") && f !== "404.html" && !f.startsWith("downloads/")).map(canonicalOf);
     if (new Set(listed).size !== listed.length) err("sitemap.xml has duplicate URLs");
     for (const u of expected) if (!listed.includes(u)) err(`sitemap.xml lacks ${u}`);
     for (const u of listed) if (!expected.includes(u)) err(`sitemap.xml lists ${u}, which is not a page`);

@@ -166,7 +166,7 @@ pip install --pre atep                           # Python, import atep_py (pure 
 <h2 id="build">Build from the repository</h2>
 <p>Run from the root of the ATEP repository.</p>
 <div class="grid stack">
-<section class="card"><h2>Rust CLI</h2>
+<section class="card" id="rust"><h2>Rust CLI</h2>
 <pre><code class="language-bash">cd rust
 cargo build --release -p atep-cli
 ./target/release/atep verify \
@@ -182,7 +182,7 @@ node -e 'import("./dist/index.js").then(async m =&gt; { await m.init();
     "../vectors/verify-positive/signed-trust-doc-inline-bundle.cbor");
   console.log(m.verify(new Uint8Array(b), {}, { now: 1800000000 })); })'</code></pre>
 <p>Prints <code>{ ok: true, signer: 'atep:...' }</code>. The package is the Rust core compiled to WebAssembly. The vector suite also passes under Deno and Bun (in CI on every push) and passed in headless Chromium in a manual run when it had 437 vectors (details in the package README); Firefox, Safari and constrained devices have not been tested.</p></section>
-<section class="card"><h2>Python</h2>
+<section class="card" id="python"><h2>Python</h2>
 <pre><code class="language-bash">cd python
 python3 -c "
 import json
