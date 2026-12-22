@@ -14,7 +14,7 @@
 | Claim types | `https://atep.dev/claims/R/<name>`, short name `R/<name>`; `operator` is the core claim |
 | Header label | `-70014` (`command-class`, PROVISIONAL like the labels of the core) |
 | URI of the profile | `https://atep.dev/profiles/R/`, reserved and not yet served (the value of the header `profile`, `-70015`, for a message that names it) |
-| Steward | AIRAD LABS, for now |
+| Steward | Nathan Green (nathan@airadlabs.com), for now |
 
 ## 2. Scope
 

@@ -1110,7 +1110,7 @@ Still open:
 
 ## 15. Stewardship and governance
 
-ATEP is created and stewarded by AIRAD LABS. The steward plans to operate the first transparency log and the first root issuer, under the log policy of section 9 once it is published, with a committed path to independent and neutral operators: at the earlier of the first independent implementation or a second operator being ready, a neutral or multi-party operator is added and the recommended root set moves to a multi-log configuration (section 9). No verifier is required to trust the first log or the first root (section 16).
+ATEP is created and stewarded by Nathan Green (nathan@airadlabs.com). AIRAD LABS plans to operate the first transparency log and the first root issuer, under the log policy of section 9 once it is published, with a committed path to independent and neutral operators: at the earlier of the first independent implementation or a second operator being ready, a neutral or multi-party operator is added and the recommended root set moves to a multi-log configuration (section 9). No verifier is required to trust the first log or the first root (section 16).
 
 The protocol's claim namespace is kept on a neutral domain (shown as `atep.dev`, registered by AIRAD LABS for the protocol) rather than under the steward's own domain, so that any implementer can adopt the specification without pointing at the steward.
 

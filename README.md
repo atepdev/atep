@@ -96,7 +96,7 @@ ATEP is a layer that composes with these, not a replacement for any of them. The
 Honest limits:
 
 * The RustCrypto post-quantum crates (`ml-dsa`, `ml-kem`) are young.
-* One steward (AIRAD LABS): no implementation outside the project exists yet. The Python implementation is independent of the Rust code, not of the project.
+* One steward (Nathan Green): no implementation outside the project exists yet. The Python implementation is independent of the Rust code, not of the project.
 * No Internet-Draft, no IANA registration; media types, CBOR tags and COSE labels are provisional.
 * The Python implementation is slow, has no log or monitor, and fails closed on `require_anchor` without evaluating it. The reference log speaks plain HTTP, keeps keys in files and has no HSM support. No chain adapter exists for optional anchoring.
 * Measured figures (for example verification in about a millisecond) come from one development machine (WSL2 Linux, Rust 1.98, Node 25, Python 3.8; CI also runs Python 3.12) and are not a guarantee elsewhere.

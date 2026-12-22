@@ -19,7 +19,7 @@
 | Payload type | content type `application/atep-unimatrix-create+cbor` (PROVISIONAL, unregistered) |
 | Header label | none reserved. The profile uses the content type (header 3), not a new label |
 | URI of the profile | `https://atep.dev/profiles/N/` (PROVISIONAL, not served) |
-| Steward | AIRAD LABS, for now |
+| Steward | Nathan Green (nathan@airadlabs.com), for now |
 
 ## 2. Scope
 
