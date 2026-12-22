@@ -27,7 +27,7 @@ const wmH = (await sharp(wm0).metadata()).height;
 // Feather the edges so the JPEG background blends into the card instead of showing a box.
 const mask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${WM_W}" height="${wmH}"><defs><filter id="f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter></defs><rect x="48" y="48" width="${WM_W - 96}" height="${wmH - 96}" fill="#fff" filter="url(#f)"/></svg>`);
 const wm = await sharp(wm0).ensureAlpha().composite([{ input: await sharp(mask).png().toBuffer(), blend: "dest-in" }]).png().toBuffer();
-const text = "Quantum-safe trust layer for robots and AI agents. Verifies offline.";
+const text = "Post-quantum protection for messages on any network. Verifies offline.";
 const base = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
 <defs><radialGradient id="v" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#101114"/><stop offset="1" stop-color="#050506"/></radialGradient></defs>
 <rect width="1200" height="630" fill="url(#v)"/>

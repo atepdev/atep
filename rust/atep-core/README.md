@@ -1,6 +1,6 @@
 # atep-core
 
-ATEP is a quantum-safe trust layer for robots and AI agents. Every signature and key exchange pairs a classical algorithm with a finalized NIST post-quantum standard (Ed25519 with ML-DSA-65, X25519 with ML-KEM-768), and both halves must hold. A robot or agent can identify and verify another offline, with no internet connection, registry or central server: an identity is a hash of public keys, and everything else is checked against cached keys, revocation lists and log checkpoints.
+ATEP is a quantum-safe protocol for protecting network communications. Every signature and key exchange pairs a classical algorithm with a finalized NIST post-quantum standard (Ed25519 with ML-DSA-65, X25519 with ML-KEM-768), and both halves must hold. A party can identify and verify another offline, with no internet connection, registry or central server: an identity is a hash of public keys, and everything else is checked against cached keys, revocation lists and log checkpoints.
 
 `atep-core` is the Rust reference library of ATEP (Draft 09): key bundles and Agent IDs, hybrid signing (COSE_Sign) and encryption (COSE_Encrypt), attestations, signed revocation lists, the trust policy engine, Merkle log proofs and the ten-step verification algorithm. It passes all 437 test vectors of the specification.
 

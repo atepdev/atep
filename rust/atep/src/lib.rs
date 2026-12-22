@@ -1,4 +1,4 @@
-//! ATEP: a quantum-safe trust layer for robots and AI agents.
+//! ATEP: a quantum-safe protocol for protecting network communications.
 //!
 //! Every signature and key exchange pairs a classical algorithm with a
 //! finalized NIST post-quantum standard (Ed25519 with ML-DSA-65, X25519 with

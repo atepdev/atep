@@ -1,6 +1,6 @@
 # atep-cli
 
-ATEP is a quantum-safe trust layer for robots and AI agents. Every signature and key exchange pairs a classical algorithm with a finalized NIST post-quantum standard (Ed25519 with ML-DSA-65, X25519 with ML-KEM-768), and both halves must hold. A robot or agent can identify and verify another offline, with no internet connection, registry or central server: an identity is a hash of public keys, and everything else is checked against cached keys, revocation lists and log checkpoints.
+ATEP is a quantum-safe protocol for protecting network communications. Every signature and key exchange pairs a classical algorithm with a finalized NIST post-quantum standard (Ed25519 with ML-DSA-65, X25519 with ML-KEM-768), and both halves must hold. A party can identify and verify another offline, with no internet connection, registry or central server: an identity is a hash of public keys, and everything else is checked against cached keys, revocation lists and log checkpoints.
 
 `atep-cli` installs the `atep` command line tool: `atep keygen`, `atep sign`, `atep encrypt`, `atep verify`. It is a thin front end over [`atep-core`](https://crates.io/crates/atep-core).
 
