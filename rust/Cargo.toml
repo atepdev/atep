@@ -8,7 +8,7 @@ edition = "2021"
 license = "Apache-2.0"
 repository = "https://github.com/atepdev/atep"
 homepage = "https://atep.dev"
-authors = ["AIRAD LABS"]
+authors = ["Nathan Green"]
 # The highest rust-version among the locked dependencies (aes 0.9); the build
 # is checked on exactly this toolchain.
 rust-version = "1.89"

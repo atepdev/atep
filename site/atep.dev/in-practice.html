@@ -30,7 +30,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "ATEP In Practice",
-  "description": "What the Agnostic Trust Envelope Protocol changes for network communications, explained in plain language with ten illustrated scenarios.",
+  "description": "What the Agnostic Trust Envelope Protocol changes for network communications, explained in plain language with eleven illustrated scenarios.",
   "url": "https://atep.dev/in-practice.html",
   "inLanguage": "en",
   "datePublished": "2026-10-02",
@@ -69,7 +69,7 @@
 <h2 id="problem">The problem</h2>
 <p>Systems from different makers have no shared, open way to prove three things: who sent a message, that it was not changed on the way, and that the sender is certified for what it is asking. In practice, each vendor tends to build its own closed version of this, these rarely work across vendors, and many assume a working internet connection. To our knowledge, no open, vendor-neutral standard combines these today (see the <a href="https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-10.md#18-related-work-and-positioning">related-work section of the specification</a>).</p>
 
-<h2 id="scenarios">Ten scenarios</h2>
+<h2 id="scenarios">Eleven scenarios</h2>
 <p class="fine"><strong>Illustrations of how the protocol behaves, not case studies: no deployment is described.</strong> Each has a link to the section of the specification that defines the behavior.</p>
 <div class="grid scenarios">
 <section class="card"><h3>A site with its network down</h3>
@@ -99,6 +99,9 @@
 <section class="card"><h3>A relay that passes messages along without opening them</h3>
 <p>A satellite, a gateway or a radio mast carries traffic for several parties. <strong>Without ATEP</strong>, it either cannot tell which traffic is for its own parties, or it has to open everything to find out. <strong>With ATEP</strong>, an encrypted message shows who it is addressed to on the outside. The host sends its own parties' messages to them, and forwards everything else untouched. It never sees who sent a message or what is in it. This is a design note, not yet part of the specification, and has not been built or tested.</p>
 <p class="spec"><a href="https://github.com/atepdev/atep/blob/main/docs/hosts-and-relays.md">Design note: hosts and relays</a></p></section>
+<section class="card"><h3>A two-floor business separating its traffic</h3>
+<p>A company on two floors, say finance upstairs and operations downstairs, already has switches, VLANs and a firewall, and wants the two floors to share just what they should. <strong>Without ATEP</strong>, separation depends on the network: whoever gets onto a floor's network, or a misconfigured rule, can reach the other floor's systems, and a message inside the building carries no proof of who sent it. <strong>With ATEP</strong>, the company layers it over what it has. Each system on each floor gets its own identity, and the company acts as its own certifier, issuing a certificate that names the floor. A system that accepts requests from the other floor requires that certificate, and messages between floors are signed and encrypted, so a device that merely joins the network can neither read them nor pass for a sender. When someone leaves or a machine is lost, the company revokes that identity once. The existing network stays in place, ATEP does not replace it, and the company chooses which keys and certifiers each receiver trusts; no outside service is needed.</p>
+<p class="spec"><a href="https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-10.md#7-attestations">Spec: sections 7, 8 and 10</a></p></section>
 <section class="card"><h3>Writing to someone when you have just their ID</h3>
 <p>You have the ID of another agent and want to send it a private message. <strong>Without ATEP</strong>, you would look it up in someone's directory and have to trust the directory. <strong>With ATEP</strong>, the ID is a fingerprint of the agent's public keys, so it is not enough to write to them: you also need the keys themselves. You can get them from the agent, from an earlier message or from a service they point to, from anyone at all, and check them against the ID. If they match, they are the right keys, and no directory has to be trusted.</p>
 <p class="spec"><a href="https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-10.md#4-identity">Spec: section 4</a></p></section>
@@ -117,6 +120,7 @@
 <tr><th scope="row">A message crosses several kinds of link</th><td>Protection ends where one link hands over to the next</td><td>One sealed package that checks out the same way wherever it travelled</td></tr>
 <tr><th scope="row">Different kinds of content from one sender</th><td>Each kind needs its own way of proving origin</td><td>All are wrapped the same way; the content is not interpreted</td></tr>
 <tr><th scope="row">A relay carries traffic for others</th><td>Opens everything or cannot tell what is whose</td><td>Reads the addressee on the outside and forwards the rest untouched (design note, not tested)</td></tr>
+<tr><th scope="row">A business separates its floors</th><td>Separation rests on the network; a message inside the building proves nothing about its sender</td><td>Each system has its own identity, the company certifies the floor, receivers require it, and one revocation cuts off a lost machine; the existing network stays</td></tr>
 <tr><th scope="row">Writing to someone known by ID alone</th><td>Trust a directory to supply their keys</td><td>Get the keys from anyone and check them against the ID</td></tr>
 </tbody></table></div>
 

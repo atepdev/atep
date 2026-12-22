@@ -149,7 +149,7 @@ Much of the specification text and the code in this repository was written with 
 
 ## License
 
-Code: Apache-2.0 ([`LICENSE`](LICENSE)). Specification text and CDDL: CC BY 4.0 ([`LICENSE-SPEC.md`](LICENSE-SPEC.md)). Third-party software linked into the builds: [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md). Copyright AIRAD LABS. The project is stewarded by Nathan Green.
+Code: Apache-2.0 ([`LICENSE`](LICENSE)). Specification text and CDDL: CC BY 4.0 ([`LICENSE-SPEC.md`](LICENSE-SPEC.md)). Third-party software linked into the builds: [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md). Copyright Nathan Green.
 
 The ATEP name and logo are not covered by the Apache-2.0 or CC BY 4.0 licenses; use them to refer to the protocol and do not suggest endorsement.
 

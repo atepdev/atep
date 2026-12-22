@@ -11,7 +11,7 @@ description = "ATEP: quantum-safe protocol for protecting network communications
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "Apache-2.0" }
-authors = [{ name = "AIRAD LABS" }]
+authors = [{ name = "Nathan Green" }]
 keywords = ["atep", "quantum-safe", "post-quantum", "ML-DSA", "ML-KEM", "COSE", "robotics", "attestation", "offline"]
 classifiers = [
   "Development Status :: 3 - Alpha",

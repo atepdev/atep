@@ -25,7 +25,7 @@ pub struct LogConfig {
 impl Default for LogConfig {
     fn default() -> Self {
         LogConfig {
-            operator: "AIRAD LABS".into(),
+            operator: "Unnamed operator (set it in the log configuration)".into(),
             checkpoint_interval_secs: 3600,
             max_envelope_bytes: 64 * 1024,
             retention: "Entries are retained indefinitely and never deleted or rewritten.".into(),
