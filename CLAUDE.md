@@ -2,7 +2,7 @@
 
 This file is read by AI coding agents working in the repository. Humans should start with `README.md` and `CONTRIBUTING.md`; the rules below are the same ones contributors follow.
 
-ATEP (Autonomy Trust Envelope Protocol) is a trust layer: signed and encrypted envelopes with attestations, revocation and a transparency log. Read `README.md` first, then the current spec: `spec/ATEP-Specification-Draft-10.md`. Vector format: `vectors/README.md`.
+ATEP (Agnostic Trust Envelope Protocol) is a trust layer: signed and encrypted envelopes with attestations, revocation and a transparency log. Read `README.md` first, then the current spec: `spec/ATEP-Specification-Draft-10.md`. Vector format: `vectors/README.md`.
 
 ## Rules that are not negotiable
 

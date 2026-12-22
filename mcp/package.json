@@ -1,7 +1,7 @@
 {
   "name": "@atep/mcp",
   "version": "0.1.0-alpha.6",
-  "description": "Read-only MCP server for ATEP (Autonomy Trust Envelope Protocol): verify and inspect envelopes, look up agents, issuers, claim types and revocations. No signing, no key handling.",
+  "description": "Read-only MCP server for ATEP (Agnostic Trust Envelope Protocol): verify and inspect envelopes, look up agents, issuers, claim types and revocations. No signing, no key handling.",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./src/server.mjs",

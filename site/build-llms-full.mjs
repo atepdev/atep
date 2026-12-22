@@ -15,7 +15,7 @@ const sha = crypto.createHash("sha256").update(spec).digest("hex");
 const note = `<!--
 llms-full.txt for https://atep.dev
 
-What this is: the complete text of the Autonomy Trust Envelope Protocol (ATEP)
+What this is: the complete text of the Agnostic Trust Envelope Protocol (ATEP)
 specification, Draft 10 (the current working draft), as plain Markdown, in one file, so a model
 or tool can load the whole protocol in a single fetch.
 

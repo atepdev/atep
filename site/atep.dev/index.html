@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATEP Overview</title>
-<meta name="description" content="ATEP is an open, transport-agnostic trust layer: signed, encrypted, post-quantum envelopes that let robots and AI agents prove who sent data, that it is unaltered, and what certifications the sender holds.">
+<meta name="description" content="ATEP is an open, transport-agnostic protocol for protecting network communications: signed, encrypted, post-quantum envelopes that let any sender prove who sent data, that it is unaltered, and what certifications the sender holds.">
 <link rel="canonical" href="https://atep.dev/">
 <link rel="stylesheet" href="style.css">
 <script src="theme-boot.js"></script>
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ATEP">
 <meta property="og:title" content="ATEP Overview">
-<meta property="og:description" content="ATEP is an open, transport-agnostic trust layer: signed, encrypted, post-quantum envelopes that let robots and AI agents prove who sent data, that it is unaltered, and what certifications the sender holds.">
+<meta property="og:description" content="ATEP is an open, transport-agnostic protocol for protecting network communications: signed, encrypted, post-quantum envelopes that let any sender prove who sent data, that it is unaltered, and what certifications the sender holds.">
 <meta property="og:url" content="https://atep.dev/">
 <meta property="og:image" content="https://atep.dev/assets/og-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,14 +23,14 @@
 <meta property="og:image:alt" content="ATEP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ATEP Overview">
-<meta name="twitter:description" content="ATEP is an open, transport-agnostic trust layer: signed, encrypted, post-quantum envelopes that let robots and AI agents prove who sent data, that it is unaltered, and what certifications the sender holds.">
+<meta name="twitter:description" content="ATEP is an open, transport-agnostic protocol for protecting network communications: signed, encrypted, post-quantum envelopes that let any sender prove who sent data, that it is unaltered, and what certifications the sender holds.">
 <meta name="twitter:image" content="https://atep.dev/assets/og-card.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "ATEP overview",
-  "description": "Overview of the Autonomy Trust Envelope Protocol, an open, quantum-safe trust layer that lets robots and AI agents identify and verify each other, even offline.",
+  "description": "Overview of the Agnostic Trust Envelope Protocol, an open, quantum-safe protocol that protects messages on any network and lets the parties identify and verify each other, even offline.",
   "url": "https://atep.dev/",
   "inLanguage": "en",
   "datePublished": "2026-10-01",
@@ -44,7 +44,7 @@
     "name": "AIRAD LABS"
   },
   "image": "https://atep.dev/assets/og-card.jpg",
-  "about": "Autonomy Trust Envelope Protocol (ATEP)"
+  "about": "Agnostic Trust Envelope Protocol (ATEP)"
 }
 </script>
 </head>
@@ -65,16 +65,16 @@
 
 <section class="hero" aria-labelledby="hero-title">
 <img class="hero-logo" src="assets/atep-wordmark.jpg" alt="ATEP" width="970" height="340">
-<h1 id="hero-title">Autonomy Trust Envelope Protocol</h1>
+<h1 id="hero-title">Agnostic Trust Envelope Protocol</h1>
 <div class="claims">
 <div class="claim"><h2>Works over any carrier</h2><p>An ATEP envelope is just a sealed package of bytes. It can travel over the internet, a local network, radio waves, a serial cable, a message queue or a memory stick, and it checks out the same way on arrival. Nothing in it depends on how it got there.</p></div>
 <div class="claim"><h2>Works with any format</h2><p>ATEP vouches for who sent a message and that it was not changed, whatever the message holds: text, commands, sensor readings, images or files. It never needs to understand the contents, so it fits the formats you already use.</p></div>
 </div>
 <div class="claims claims-next">
 <div class="claim"><h2>Quantum-safe</h2><p>Every signature and key exchange pairs a classical algorithm with a NIST post-quantum standard: Ed25519 with ML-DSA-65 (FIPS 204) and X25519 with ML-KEM-768 (FIPS 203). Both halves must hold.</p></div>
-<div class="claim"><h2>Offline identification and verification</h2><p>A robot or agent can identify and verify another with no internet connection, registry or central server, in milliseconds on a desktop CPU.</p></div>
+<div class="claim"><h2>Offline identification and verification</h2><p>A party can identify and verify another with no internet connection, registry or central server, in milliseconds on a desktop CPU.</p></div>
 </div>
-<p class="fine">Quantum-safe here means finalized NIST standards in a hybrid construction. The reference code has not had an independent security audit.</p>
+<p class="fine">Quantum-safe here means finalized NIST standards in a hybrid construction.</p>
 <p class="cta"><span class="btn primary" aria-disabled="true" role="link" tabindex="-1">Key Lab, coming soon</span> <a class="btn" href="in-practice.html">In Practice</a> <a class="btn" href="specification.html">Specification</a> <a class="btn" href="dev.html">Dev</a> <a class="btn" href="about.html">About</a></p>
 <dl class="facts" aria-label="Status">
 <div><dt>Draft</dt><dd>10</dd></div>
@@ -85,18 +85,18 @@
 <div class="hero-more-wrap"><button type="button" class="hero-more" id="more-btn" aria-expanded="false" aria-controls="more" aria-label="More about ATEP" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </section>
 <div id="more" class="home-more">
-<p class="plain">New to this? <a href="in-practice.html">ATEP In Practice</a> explains in plain language what it changes for robot fleets and AI agents, with ten scenarios that illustrate how the protocol behaves.</p>
-<p class="lead">ATEP is an open, quantum-safe trust layer for robots and AI agents. Every signature and key exchange pairs a classical algorithm with a NIST post-quantum standard (Ed25519 with ML-DSA-65 from FIPS 204, X25519 with ML-KEM-768 from FIPS 203) and both halves must hold, so protection is designed to hold against future quantum computers and against a flaw in either half. A signed and encrypted envelope lets one robot or AI agent prove to another who produced a piece of data, that it was not altered, and which third-party certifications the producer holds. It also works offline: a robot or agent can identify and verify another with no internet connection, registry or central server, because an identity is a hash of the sender's public keys and the receiver checks everything against keys, revocation lists and log checkpoints it has already cached, in milliseconds on a desktop CPU. It rides on any carrier (MCP, A2A, MQTT, ROS 2, HTTP, files) and replaces none of them. Quantum-safe here means finalized NIST standards in a hybrid construction; the reference code has not had an independent security audit.</p>
-<p><strong>Not limited to AI or bots.</strong> Any party that can hold keys can use ATEP: software, devices, vehicles, vessels, stations, organizations, and clients operated by people. &ldquo;Agent&rdquo; in the specification is a technical term for that key-holding party; robots and AI agents are the first use case and the one the robotics profile (ATEP-R) is written for. ATEP certifies agents and organizations, never individuals (<a href="specification.html">specification</a>, section 16).</p>
-<div class="note"><p><strong>Status.</strong> Working draft (Draft 10, the current draft). The earlier public drafts are Draft 07 (2 October 2026), Draft 08 (3 October 2026) and Draft 09 (3 October 2026), unchanged. It is not an Internet-Draft, not a standard, and its media types and some labels are provisional. Reference implementations exist: Rust passes all 591 shared test vectors, JavaScript and Python pass all 570 they can run (21 need a log or a monitor and are skipped by name); experimental 0.1.0-alpha packages are on crates.io, npm and PyPI (the earlier 0.0.1 versions are code-free placeholders) the latest alpha (0.1.0-alpha.6) implements an earlier state of Draft 10 (564 vectors; it splits the protocol into a core and profiles, and the seven robotics claim types moved to /claims/R/, so attestations of them made under Draft 09 do not satisfy it), and the code of the current Draft 10 is not released yet, 0.1.0-alpha.5 implements Draft 09, 0.1.0-alpha.3 and 0.1.0-alpha.4 implement Draft 08, and 0.1.0-alpha.1 and 0.1.0-alpha.2 implement Draft 07; there has been no external security audit.</p></div>
+<p class="plain">New to this? <a href="in-practice.html">ATEP In Practice</a> explains in plain language what it changes for network communications, with ten scenarios that illustrate how the protocol behaves.</p>
+<p class="lead">ATEP is an open, quantum-safe protocol for protecting network communications. Every signature and key exchange pairs a classical algorithm with a NIST post-quantum standard (Ed25519 with ML-DSA-65 from FIPS 204, X25519 with ML-KEM-768 from FIPS 203) and both halves must hold, so protection is designed to hold against future quantum computers and against a flaw in either half. A signed and encrypted envelope lets one party prove to another who produced a piece of data, that it was not altered, and which third-party certifications the producer holds. It also works offline: a party can identify and verify another with no internet connection, registry or central server, because an identity is a hash of the sender's public keys and the receiver checks everything against keys, revocation lists and log checkpoints it has already cached, in milliseconds on a desktop CPU. It rides on any carrier (MCP, A2A, MQTT, ROS 2, HTTP, files) and replaces none of them. Quantum-safe here means finalized NIST standards in a hybrid construction.</p>
+<p><strong>Any party that holds keys.</strong> Software, services, devices, vehicles, vessels, stations, organizations, and clients operated by people can all use ATEP. &ldquo;Agent&rdquo; in the specification is a technical term for that key-holding party. Profiles say what a payload means for a domain: ATEP-R is one, for robotics. ATEP certifies agents and organizations, never individuals (<a href="specification.html">specification</a>, section 16).</p>
+<div class="note"><p><strong>Status.</strong> Working draft (Draft 10, the current draft). The earlier public drafts are Draft 07 (2 October 2026), Draft 08 (3 October 2026) and Draft 09 (3 October 2026), unchanged. It is not an Internet-Draft, not a standard, and its media types and some labels are provisional. Reference implementations exist: Rust passes all 591 shared test vectors, JavaScript and Python pass all 570 they can run (21 need a log or a monitor and are skipped by name); experimental 0.1.0-alpha packages are on crates.io, npm and PyPI (the earlier 0.0.1 versions are code-free placeholders) the latest alpha (0.1.0-alpha.6) implements an earlier state of Draft 10 (564 vectors; it splits the protocol into a core and profiles, and the seven robotics claim types moved to /claims/R/, so attestations of them made under Draft 09 do not satisfy it), and the code of the current Draft 10 is not released yet, 0.1.0-alpha.5 implements Draft 09, 0.1.0-alpha.3 and 0.1.0-alpha.4 implement Draft 08, and 0.1.0-alpha.1 and 0.1.0-alpha.2 implement Draft 07</p></div>
 <div class="grid home">
 <section class="card"><h2>What it defines</h2>
 <ul>
 <li>An identity model: an Agent ID is the SHA-256 of a public key bundle.</li>
 <li>A COSE and CBOR envelope format, signed then encrypted.</li>
-<li>An attestation schema for third-party claims such as <code>fleet-member</code> or <code>safety-certified</code>.</li>
+<li>An attestation schema for third-party claims such as <code>operator</code> or <code>domain-control</code>.</li>
 <li>Signed revocation lists and a transparency log that make certifiers accountable.</li>
-<li>ATEP-R, a robotics profile with required encryption and seven command classes.</li>
+<li>A profile interface, so that a domain can add its own rules without changing how the core verifies. ATEP-R (robotics) and ATEP-N (group creation) are examples.</li>
 </ul></section>
 <section class="card"><h2>What it does not define</h2>
 <p>Transport, discovery, task negotiation, or the meaning of the payload. An envelope is a byte string that verifies the same way whatever carried it.</p></section>
@@ -113,10 +113,10 @@
 </ul></section>
 </div>
 <div class="tablewrap"><table>
-<caption>What is built, as of 4 October 2026</caption>
+<caption>What is built</caption>
 <thead><tr><th scope="col">Part</th><th scope="col">State</th><th scope="col">Limit</th></tr></thead>
 <tbody>
-<tr><th scope="row">Rust reference core and CLI</th><td>Passes all 591 vectors</td><td>No external audit; needs a C linker to build</td></tr>
+<tr><th scope="row">Rust reference core and CLI</th><td>Passes all 591 vectors</td><td>Needs a C linker to build</td></tr>
 <tr><th scope="row">Transparency log and monitor</th><td>Implemented in Rust, acceptance tested</td><td>Plain HTTP, keys in files; not run by anyone outside the project</td></tr>
 <tr><th scope="row">JavaScript (<code>@atep/core</code>, WebAssembly)</th><td>Passes all 570 vectors that apply, under Node, Deno and Bun in CI on every push (the 21 that need a log or a monitor are skipped by name); an earlier manual run of 432 of 437 vectors also passed in headless Chromium</td><td>Experimental alpha on npm (<code>npm install @atep/core@alpha</code>); Firefox, Safari and constrained devices not tested</td></tr>
 <tr><th scope="row">Python (<code>atep_py</code>)</th><td>Independent, standard library only, passes all 570 vectors that apply (the 21 that need a log or a monitor are skipped by name)</td><td>Slow; experimental alpha on PyPI (<code>pip install --pre atep</code>); written by the project, not by an outside party</td></tr>

@@ -36,7 +36,7 @@
   "codeSampleType": "full solution",
   "runtimePlatform": "Rust 1.98",
   "image": "https://atep.dev/assets/og-card.jpg",
-  "about": "Autonomy Trust Envelope Protocol (ATEP)",
+  "about": "Agnostic Trust Envelope Protocol (ATEP)",
   "author": {
     "@type": "Organization",
     "name": "AIRAD LABS"
@@ -54,7 +54,7 @@
   "codeSampleType": "full solution",
   "runtimePlatform": "Node.js 18 or later",
   "image": "https://atep.dev/assets/og-card.jpg",
-  "about": "Autonomy Trust Envelope Protocol (ATEP)",
+  "about": "Agnostic Trust Envelope Protocol (ATEP)",
   "author": {
     "@type": "Organization",
     "name": "AIRAD LABS"
@@ -72,7 +72,7 @@
   "codeSampleType": "full solution",
   "runtimePlatform": "Python 3.8 or later",
   "image": "https://atep.dev/assets/og-card.jpg",
-  "about": "Autonomy Trust Envelope Protocol (ATEP)",
+  "about": "Agnostic Trust Envelope Protocol (ATEP)",
   "author": {
     "@type": "Organization",
     "name": "AIRAD LABS"
@@ -153,13 +153,13 @@ const bob = await ATEP.fromKey(secretBytes);
 
 <hr class="pillow">
 <h2 id="install">Install from a registry</h2>
-<p>These are experimental <code>0.1.0-alpha</code> releases: there has been no independent security audit, the wire format may change in any 0.x release, and the post-quantum libraries they build on are young. The npm packages are published under the <code>alpha</code> tag and pip needs <code>--pre</code>, so a plain install does not pick them up by accident. The earlier <code>0.0.1</code> versions are placeholders with no code.</p>
+<p>These are experimental <code>0.1.0-alpha</code> releases: the wire format may change in any 0.x release, and the post-quantum libraries they build on are young. The npm packages are published under the <code>alpha</code> tag and pip needs <code>--pre</code>, so a plain install does not pick them up by accident. The earlier <code>0.0.1</code> versions are placeholders with no code.</p>
 <pre><code class="language-bash">cargo install atep-cli --version 0.1.0-alpha.6   # the atep command line tool
 cargo add atep-core@0.1.0-alpha.6                # the Rust library
 npm install @atep/core@alpha                     # JavaScript and TypeScript (WebAssembly)
 npx -y @atep/mcp@alpha                           # read-only MCP server
 pip install --pre atep                           # Python, import atep_py (pure Python, slow)</code></pre>
-<p><code>0.1.0-alpha.6</code> implements the working Draft 10, which is not published: the protocol is split into a core and profiles (see <a href="profiles.html">Profiles</a>), and the seven claim types of the robotics profile are under <code>https://atep.dev/claims/R/</code>, written <code>R/fleet-member</code> and so on. Attestations of those claims made with <code>0.1.0-alpha.5</code> do not satisfy it, and the old <code>robotics/</code> names are refused with a pointer to the new ones.</p>
+<p><code>0.1.0-alpha.6</code> implements an earlier state of the working Draft 10 (564 vectors); the code of the current Draft 10 is not released yet. In it the protocol is split into a core and profiles (see <a href="profiles.html">Profiles</a>), and the seven claim types of the robotics profile are under <code>https://atep.dev/claims/R/</code>, written <code>R/fleet-member</code> and so on. Attestations of those claims made with <code>0.1.0-alpha.5</code> do not satisfy it, and the old <code>robotics/</code> names are refused with a pointer to the new ones.</p>
 <p>Registry pages: <a href="https://crates.io/crates/atep-cli">atep-cli</a> and <a href="https://crates.io/crates/atep-core">atep-core</a> on crates.io, <a href="https://www.npmjs.com/package/@atep/core">@atep/core</a> and <a href="https://www.npmjs.com/package/@atep/mcp">@atep/mcp</a> on npm, <a href="https://pypi.org/project/atep/">atep</a> on PyPI. The test vectors are in the repository, not in the packages: clone it (<code>git clone https://github.com/atepdev/atep</code>) and run the verification from its root, for example <code>atep verify -i vectors/verify-positive/signed-trust-doc-inline-bundle.cbor --now 1800000000</code>.</p>
 
 <hr class="pillow">

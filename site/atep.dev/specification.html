@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATEP Specification</title>
-<meta name="description" content="Draft 10 of the Autonomy Trust Envelope Protocol specification: structure, status, how to read it, and a plain Markdown copy for models and tools.">
+<meta name="description" content="Draft 10 of the Agnostic Trust Envelope Protocol specification: structure, status, how to read it, and a plain Markdown copy for models and tools.">
 <link rel="canonical" href="https://atep.dev/specification.html">
 <link rel="stylesheet" href="style.css">
 <script src="theme-boot.js"></script>
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ATEP">
 <meta property="og:title" content="ATEP Specification">
-<meta property="og:description" content="Draft 10 of the Autonomy Trust Envelope Protocol specification: structure, status, how to read it, and a plain Markdown copy for models and tools.">
+<meta property="og:description" content="Draft 10 of the Agnostic Trust Envelope Protocol specification: structure, status, how to read it, and a plain Markdown copy for models and tools.">
 <meta property="og:url" content="https://atep.dev/specification.html">
 <meta property="og:image" content="https://atep.dev/assets/og-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,14 +23,14 @@
 <meta property="og:image:alt" content="ATEP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ATEP Specification">
-<meta name="twitter:description" content="Draft 10 of the Autonomy Trust Envelope Protocol specification: structure, status, how to read it, and a plain Markdown copy for models and tools.">
+<meta name="twitter:description" content="Draft 10 of the Agnostic Trust Envelope Protocol specification: structure, status, how to read it, and a plain Markdown copy for models and tools.">
 <meta name="twitter:image" content="https://atep.dev/assets/og-card.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Autonomy Trust Envelope Protocol (ATEP) Specification, Draft 10",
-  "description": "Specification of the Autonomy Trust Envelope Protocol: identity, envelope, attestations, revocation, transparency log, verification and the robotics profile.",
+  "headline": "Agnostic Trust Envelope Protocol (ATEP) Specification, Draft 10",
+  "description": "Specification of the Agnostic Trust Envelope Protocol: identity, envelope, attestations, revocation, transparency log, verification and the profile interface.",
   "url": "https://atep.dev/specification.html",
   "inLanguage": "en",
   "datePublished": "2026-10-01",
@@ -44,7 +44,7 @@
     "name": "AIRAD LABS"
   },
   "image": "https://atep.dev/assets/og-card.jpg",
-  "about": "Autonomy Trust Envelope Protocol (ATEP)"
+  "about": "Agnostic Trust Envelope Protocol (ATEP)"
 }
 </script>
 </head>
@@ -64,7 +64,7 @@
 <main id="main">
 
 <h1>Specification, Draft 10</h1>
-<p class="lead">Draft 10 of the Autonomy Trust Envelope Protocol specification, a trust layer built on hybrid classical and NIST post-quantum cryptography, is the current working draft. It splits the protocol into a core and profiles, and it describes the <code>ATEP-1</code> suite only (Drafts 00 to 06 were internal working drafts; Drafts 07, 08 and 09, the first three public drafts, are kept unchanged as <code>spec/ATEP-Specification-Draft-07.md</code>, <code>-08.md</code> and <code>-09.md</code> in the repository). The complete text is available as plain Markdown in one file, <a href="llms-full.txt">llms-full.txt</a>, which is generated from <code>spec/ATEP-Specification-Draft-10.md</code> in the repository by a script and prefixed with a short note describing it.</p>
+<p class="lead">Draft 10 of the Agnostic Trust Envelope Protocol specification, a trust layer built on hybrid classical and NIST post-quantum cryptography, is the current working draft. It splits the protocol into a core and profiles, and it describes the <code>ATEP-1</code> suite only (Drafts 00 to 06 were internal working drafts; Drafts 07, 08 and 09, the first three public drafts, are kept unchanged as <code>spec/ATEP-Specification-Draft-07.md</code>, <code>-08.md</code> and <code>-09.md</code> in the repository). The complete text is available as plain Markdown in one file, <a href="llms-full.txt">llms-full.txt</a>, which is generated from <code>spec/ATEP-Specification-Draft-10.md</code> in the repository by a script and prefixed with a short note describing it.</p>
 <div class="note"><p>Published drafts are never edited: a change is a new draft. A rendered, browsable version of the specification is not part of this site yet. Behavior that the text leaves ambiguous is decided by the <a href="vectors.html">test vectors</a>, and the text then follows the vectors.</p></div>
 <div class="tablewrap"><table>
 <caption>Sections of Draft 10</caption>
@@ -93,7 +93,7 @@
 <h2>Claim types</h2>
 <p>The claim types that attestations name under <code>https://atep.dev/claims/</code> are defined in section 7 (core) and in the profile documents (`https://atep.dev/claims/R/` for ATEP-R). Each of the 14 has a page with its definition, who issues it, the CDDL schema of <code>data</code> and its lifetime: see the <a href="claims/">claim types directory</a>.</p>
 <h2>Licensing</h2>
-<p>The specification text is licensed CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">canonical terms</a>). Attribution line: "Autonomy Trust Envelope Protocol (ATEP), AIRAD LABS, CC BY 4.0".</p>
+<p>The specification text is licensed CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">canonical terms</a>). Attribution line: "Agnostic Trust Envelope Protocol (ATEP), AIRAD LABS, CC BY 4.0".</p>
 <h2>Registrations</h2>
 <p>The media types <code>application/atep+cbor</code> and <code>application/atep-attestation+cbor</code>, the CBOR tag numbers and the COSE labels are provisional. None is registered with IANA, and no Internet-Draft has been submitted.</p>
 

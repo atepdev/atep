@@ -1,14 +1,16 @@
 <p align="center"><img src="site/atep.dev/assets/atep-wordmark.jpg" alt="ATEP" width="420"></p>
 
-# ATEP: Autonomy Trust Envelope Protocol
+# ATEP: Agnostic Trust Envelope Protocol
 
-ATEP is a quantum-safe trust layer for robots and AI agents. Every signature and key exchange pairs a classical algorithm with a finalized NIST post-quantum standard (Ed25519 with ML-DSA-65, X25519 with ML-KEM-768), and both halves must hold. A robot or agent can identify and verify another offline, with no internet connection, registry or central server, because an identity is a hash of public keys and everything else is checked against cached keys, revocation lists and log checkpoints.
+*Formerly the Autonomy Trust Envelope Protocol (Drafts 07 to 09). Only the words behind the acronym changed.*
 
-ATEP is not limited to AI or bots. Any party that can hold keys can use it: software, devices, vehicles, vessels, stations, organizations, and clients operated by people. "Agent" in the specification is a technical term for that key-holding party, and robots and AI agents are the first use case and the one the robotics profile (ATEP-R) is written for. ATEP certifies agents and organizations, never individuals (specification section 16).
+ATEP is a quantum-safe protocol for protecting network communications. Every signature and key exchange pairs a classical algorithm with a finalized NIST post-quantum standard (Ed25519 with ML-DSA-65, X25519 with ML-KEM-768), and both halves must hold. A party can identify and verify another offline, with no internet connection, registry or central server, because an identity is a hash of public keys and everything else is checked against cached keys, revocation lists and log checkpoints.
 
-"Quantum-safe" here means the algorithms are the finalized NIST standards (FIPS 203 and FIPS 204) in a hybrid construction. It does not mean audited: the reference code has had no independent security audit, and the post-quantum libraries it uses are young. ATEP rides on any carrier (MCP, A2A, MQTT, ROS 2, HTTP, files). It is a working draft, not an Internet-Draft or a standard.
+Any party that can hold keys can use it: software, services, devices, vehicles, vessels, stations, organizations, and clients operated by people. "Agent" in the specification is a technical term for that key-holding party. A profile says what a payload means for one domain; ATEP-R, for robotics, is one. ATEP certifies agents and organizations, never individuals (specification section 16).
 
-* In Practice, in plain language: https://atep.dev/in-practice.html (what ATEP changes for robot fleets and AI agents, and what it does not do)
+"Quantum-safe" here means the algorithms are the finalized NIST standards (FIPS 203 and FIPS 204) in a hybrid construction. The post-quantum libraries it uses are young. ATEP rides on any carrier (MCP, A2A, MQTT, ROS 2, HTTP, files). It is a working draft, not an Internet-Draft or a standard.
+
+* In Practice, in plain language: https://atep.dev/in-practice.html (what ATEP changes for network communications, and what it does not do)
 * Specification: [`spec/ATEP-Specification-Draft-10.md`](spec/ATEP-Specification-Draft-10.md) (Draft 10, the current working draft: the core, with the robotics profile ATEP-R and the group profile ATEP-N in `spec/profiles/`; Drafts 07, 08 and 09 stay in `spec/` unchanged)
 * Test vectors: [`vectors/`](vectors/README.md), 591 vectors in 30 categories
 * Browser tools: the Key Lab (make a test identity) and the Envelope Creator are a separate project outside this repository, to be offered as single downloadable HTML files with versions. The site has no demos.
@@ -16,7 +18,7 @@ ATEP is not limited to AI or bots. Any party that can hold keys can use it: soft
 
 ## Install (experimental alpha)
 
-ATEP is quantum-safe (hybrid Ed25519 + ML-DSA-65 and X25519 + ML-KEM-768) and lets a robot or agent identify and verify another offline. The 0.1 releases are experimental: no independent audit, the wire format may change, and the post-quantum crates are young.
+ATEP is quantum-safe (hybrid Ed25519 + ML-DSA-65 and X25519 + ML-KEM-768) and lets a party identify and verify another offline. The 0.1 releases are experimental: the wire format may change, and the post-quantum crates are young.
 
 | Ecosystem | Install |
 | --- | --- |
@@ -93,7 +95,7 @@ ATEP is a layer that composes with these, not a replacement for any of them. The
 
 Honest limits:
 
-* No independent security audit. The RustCrypto post-quantum crates (`ml-dsa`, `ml-kem`) are young.
+* The RustCrypto post-quantum crates (`ml-dsa`, `ml-kem`) are young.
 * One steward (AIRAD LABS): no implementation outside the project exists yet. The Python implementation is independent of the Rust code, not of the project.
 * No Internet-Draft, no IANA registration; media types, CBOR tags and COSE labels are provisional.
 * The Python implementation is slow, has no log or monitor, and fails closed on `require_anchor` without evaluating it. The reference log speaks plain HTTP, keeps keys in files and has no HSM support. No chain adapter exists for optional anchoring.
@@ -117,7 +119,7 @@ scripts/ci/                 repository checks run in CI
 
 ## The specification and the vectors
 
-The specification defines an identity model (Agent IDs), a COSE/CBOR message format, an attestation schema for third-party claims, signed revocation lists, a transparency log, a ten-step verification algorithm and a robotics profile (ATEP-R). The CDDL schemas in `spec/schemas/` are validated against all 533 vectors in CI.
+The specification defines an identity model (Agent IDs), a COSE/CBOR message format, an attestation schema for third-party claims, signed revocation lists, a transparency log, a ten-step verification algorithm and a profile interface, with ATEP-R (robotics) and ATEP-N (group creation) as profiles. The CDDL schemas in `spec/schemas/` are validated against the vectors in CI.
 
 The test vectors are authoritative: every vector is three files (`<name>.cbor` with the exact bytes, `<name>.json` as a debug view, and `<name>.expected.json` with inputs, policy and the required result including step and error code). An implementation is conformant when it reproduces every byte and every result that applies to it; where the spec text and a vector disagree, the vector wins and the text is amended. Format: [`vectors/README.md`](vectors/README.md). Ambiguities found while implementing, and how the spec resolved them: [`docs/implementation-findings/`](docs/implementation-findings/README.md). Draft numbers below 07 in those files name internal working drafts (Appendix A of the spec).
 
@@ -137,7 +139,7 @@ A registry that violates these forfeits use of the ATEP name and root. No messag
 
 ## AI assistance
 
-Much of the specification text and the code in this repository was written with AI assistance (Claude, by Anthropic), directed by the project owner. The check on that work is mechanical: shared test vectors that three implementations must reproduce, regeneration of the vectors from fixed seeds, and continuous integration. That is evidence of consistency, not of security. There has been no independent security audit; do not rely on this code to protect anything of value without your own review.
+Much of the specification text and the code in this repository was written with AI assistance (Claude, by Anthropic), directed by the project owner. The check on that work is mechanical: shared test vectors that three implementations must reproduce, regeneration of the vectors from fixed seeds, and continuous integration. That is evidence of consistency, not of security; do not rely on this code to protect anything of value without your own review.
 
 ## Contributing and security
 

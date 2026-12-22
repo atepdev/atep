@@ -22,7 +22,7 @@ use clap::{Args, Parser, Subcommand};
 #[command(
     name = "atep",
     version,
-    about = "ATEP (Autonomy Trust Envelope Protocol) tool"
+    about = "ATEP (Agnostic Trust Envelope Protocol) tool"
 )]
 struct Cli {
     #[command(subcommand)]

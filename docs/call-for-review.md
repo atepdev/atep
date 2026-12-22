@@ -1,6 +1,6 @@
 # Call for review
 
-ATEP (Autonomy Trust Envelope Protocol) is an open, quantum-safe trust layer for robots and AI agents: signed messages sealed in encrypted envelopes, in which every signature and key exchange pairs a classical algorithm with a NIST post-quantum standard (Ed25519 with ML-DSA-65, X25519 with ML-KEM-768), plus attestations, signed revocation lists and a transparency log. A robot or agent can identify and verify another with no network connection, from keys and lists it saved earlier.
+ATEP (Agnostic Trust Envelope Protocol) is an open, quantum-safe trust layer for robots and AI agents: signed messages sealed in encrypted envelopes, in which every signature and key exchange pairs a classical algorithm with a NIST post-quantum standard (Ed25519 with ML-DSA-65, X25519 with ML-KEM-768), plus attestations, signed revocation lists and a transparency log. A robot or agent can identify and verify another with no network connection, from keys and lists it saved earlier.
 
 ATEP is not limited to AI or bots. Any party that can hold keys can use it: software, devices, vehicles, vessels, stations, organizations, and clients operated by people. "Agent" in the specification is a technical term for that key-holding party, and robots and AI agents are the first use case and the one the robotics profile (ATEP-R) is written for. ATEP certifies agents and organizations, never individuals (specification section 16).
 
