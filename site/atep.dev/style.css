@@ -202,3 +202,10 @@ ol.alt { color: var(--muted); }
 .envelope-figure { margin: 1.5rem auto; max-width: min(100%, 64rem); text-align: center; }
 .envelope-figure img { display: block; width: 100%; height: auto; border: 1px solid #23262c; border-radius: 0.6rem; }
 .envelope-figure figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.9rem; }
+
+.anatomy { list-style: none; counter-reset: part; max-width: 64rem; margin: 1.25rem auto; padding: 0; display: grid; gap: 0.9rem; }
+.anatomy li { counter-increment: part; position: relative; padding-left: 2.6rem; }
+.anatomy li::before { content: counter(part); position: absolute; left: 0; top: 0.05rem; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.9rem; color: #04101a; background: #17b5f1; }
+.anatomy .n1::before, .anatomy .n2::before { background: #ffb454; }
+.anatomy .n3::before { background: #c0c4cc; }
+.anatomy .n5::before { background: #5ee38b; }
