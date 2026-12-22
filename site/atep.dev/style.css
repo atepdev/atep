@@ -200,7 +200,8 @@ ol.alt { color: var(--muted); }
 .hero .keylab-note { margin: 0.5rem auto 0; max-width: 40rem; }
 
 .envelope-figure { margin: 1.5rem auto; max-width: min(100%, 64rem); text-align: center; }
-.envelope-figure img { display: block; width: 100%; height: auto; border: 1px solid #23262c; border-radius: 0.6rem; }
+.envelope-figure img { display: block; width: 100%; height: auto; }
+:root[data-theme="light"] .envelope-figure img { background: #0c0d0f; border-radius: 0.6rem; }
 .envelope-figure figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.9rem; }
 
 .anatomy { list-style: none; counter-reset: part; max-width: 64rem; margin: 1.25rem auto; padding: 0; display: grid; gap: 0.9rem; }
