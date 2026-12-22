@@ -107,7 +107,7 @@ const hasHex = (v) => JSON.stringify(v).includes('"$hex"');
 const SET_ID = NS; // https://atep.dev/claims/
 
 const NAV = [
-  ["/", "Overview"], ["/in-practice.html", "In Practice"], ["/specification.html", "Specification"], ["/dev.html", "Dev"], ["/about.html", "About"],
+  ["/", "Overview"], ["/in-practice.html", "In Practice"], ["/specification.html", "Specification"], ["/dev.html", "Dev"], ["/about.html", "About"], ["/keylab.html", "Key Lab"],
 ];
 
 function page({ title, description, canonical, jsonld, body, current, alternate }) {

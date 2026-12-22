@@ -57,7 +57,7 @@ const idsOf = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((x) =>
 // The plain-language page: nav order, wording rules, the illustration disclaimer, diagram accessibility, no inline style or script.
 function checkInPractice(html, rel) {
   const nav = [...(/<nav aria-label="Main">([\s\S]*?)<\/nav>/.exec(html)?.[1] || "").matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1].replace(/<span class="sr-only">[^<]*<\/span>/g, "").replace(/<[^>]+>/g, "").trim()).join("|");
-  const want = "Overview|In Practice|Specification|Dev|About";
+  const want = "Overview|In Practice|Specification|Dev|About|Key Lab";
   if (nav !== want) err(`${rel}: nav order is ${nav}, expected ${want}`);
   if (!/<a [^>]*href="in-practice\.html" aria-current="page"/.test(html)) err(`${rel}: nav lacks aria-current on In Practice`);
   const main = (/<main[\s\S]*<\/main>/.exec(html) || [""])[0];
