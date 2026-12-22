@@ -67,7 +67,7 @@
 <img class="hero-logo" src="assets/atep-wordmark.jpg" alt="ATEP" width="970" height="340">
 <h1 id="hero-title">Agnostic Trust Envelope Protocol</h1>
 <p class="est">Established October 1st 2026</p>
-<p class="cta"><a class="btn primary" href="downloads/atep-keylab-0.1.0-alpha.6.html" download>Download Key Lab</a> <a class="btn" href="in-practice.html">In Practice</a> <a class="btn" href="specification.html">Specification</a> <a class="btn" href="dev.html">Dev</a> <a class="btn" href="about.html">About</a></p>
+<p class="cta"><a class="btn primary" href="downloads/atep-keylab-0.1.0-alpha.6.html" download>Key Lab</a> <a class="btn" href="in-practice.html">In Practice</a> <a class="btn" href="specification.html">Specification</a> <a class="btn" href="dev.html">Dev</a> <a class="btn" href="about.html">About</a></p>
 <p class="fine keylab-note">Key Lab 0.1.0-alpha.6 is one HTML file that runs on your device. Experimental alpha: test keys only, and the file is not signed, so compare its SHA-256 with <a href="downloads/SHA256SUMS">SHA256SUMS</a>.</p>
 <ul class="langs" aria-label="Examples by language">
 <li><a href="dev.html#rust"><img src="assets/lang/rust.svg" alt="" width="24" height="24"><span>Rust</span></a></li>
@@ -75,15 +75,83 @@
 <li><a href="dev.html#python"><img src="assets/lang/python.svg" alt="" width="24" height="24"><span>Python</span></a></li>
 </ul>
 <p class="fine tm-note">Language logos are trademarks of their owners and identify the languages only.</p>
-<div class="claims">
-<div class="claim"><h2>Works over any carrier</h2><p>An ATEP envelope is just a sealed package of bytes. It can travel over the internet, a local network, radio waves, a serial cable, a message queue or a memory stick, and it checks out the same way on arrival. Nothing in it depends on how it got there.</p></div>
-<div class="claim"><h2>Works with any format</h2><p>ATEP vouches for who sent a message and that it was not changed, whatever the message holds: text, commands, sensor readings, images or files. It never needs to understand the contents, so it fits the formats you already use.</p></div>
-</div>
-<div class="claims claims-next">
-<div class="claim"><h2>Quantum-safe</h2><p>Every signature and key exchange pairs a classical algorithm with a NIST post-quantum standard: Ed25519 with ML-DSA-65 (FIPS 204) and X25519 with ML-KEM-768 (FIPS 203). Both halves must hold.</p></div>
-<div class="claim"><h2>Offline identification and verification</h2><p>A party can identify and verify another with no internet connection, registry or central server.</p></div>
-</div>
-<p class="fine">Quantum-safe here means finalized NIST standards in a hybrid construction.</p>
+<figure class="hero-diagram">
+<svg class="hd hd-wide" viewBox="0 0 1000 400" role="img" aria-labelledby="hdw-t hdw-d" xmlns="http://www.w3.org/2000/svg">
+<title id="hdw-t">How an ATEP message travels</title>
+<desc id="hdw-d">A sender signs a message with its private keys and seals it in an encrypted envelope. The envelope crosses any carrier, such as radio, MQTT, ROS 2, HTTP, MCP, A2A or a file, and relays cannot read it. The receiver checks identity, signature, certificates and revocation on the machine itself, using keys and revocation lists cached earlier. No internet is needed.</desc>
+<defs>
+<linearGradient id="wcard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2329"/><stop offset="1" stop-color="#14171b"/></linearGradient>
+<linearGradient id="wenv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4a66"/><stop offset="1" stop-color="#10293a"/></linearGradient>
+<linearGradient id="wbeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#17b5f1" stop-opacity="0"/><stop offset="0.5" stop-color="#5fcaf6"/><stop offset="1" stop-color="#17b5f1" stop-opacity="0"/></linearGradient>
+<radialGradient id="wglow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#17b5f1" stop-opacity="0.45"/><stop offset="1" stop-color="#17b5f1" stop-opacity="0"/></radialGradient>
+<filter id="wsoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+<marker id="warr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5fcaf6"/></marker>
+</defs>
+<line x1="292" y1="150" x2="706" y2="150" class="hd-rail"/>
+<line x1="292" y1="150" x2="706" y2="150" class="hd-flow" marker-end="url(#warr)"/>
+<ellipse cx="500" cy="150" rx="142.5" ry="115.50000000000001" fill="url(#wglow)"/>
+<g class="hd-env"><rect x="425.0" y="97.5" width="150.0" height="105.0" rx="12.5" fill="url(#wenv)" stroke="#5fcaf6" stroke-width="2.5"/>
+<path d="M430.0 105.0L500 160.0L570.0 105.0" fill="none" stroke="#5fcaf6" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="500" cy="160.0" r="13.75" fill="#0c0d0f" stroke="#17b5f1" stroke-width="3"/>
+<rect x="495.0" y="156.25" width="10.0" height="8.75" rx="1.5" fill="#5fcaf6"/><path d="M496.25 156.25v-3.75a3.75 3.75 0 0 1 7.5 0v3.75" fill="none" stroke="#5fcaf6" stroke-width="1.8"/></g>
+<text x="500" y="52" class="hd-k" text-anchor="middle">ONE SEALED ENVELOPE</text>
+<text x="500" y="262" class="hd-s2" text-anchor="middle">Any carrier. Relays cannot read it.</text>
+<g class="hd-chips">
+<rect x="340" y="282" width="62" height="28" rx="14"/><text x="371" y="301" text-anchor="middle">Radio</text>
+<rect x="410" y="282" width="62" height="28" rx="14"/><text x="441" y="301" text-anchor="middle">MQTT</text>
+<rect x="480" y="282" width="68" height="28" rx="14"/><text x="514" y="301" text-anchor="middle">ROS 2</text>
+<rect x="556" y="282" width="62" height="28" rx="14"/><text x="587" y="301" text-anchor="middle">HTTP</text>
+<rect x="378" y="318" width="52" height="28" rx="14"/><text x="404" y="337" text-anchor="middle">MCP</text>
+<rect x="438" y="318" width="52" height="28" rx="14"/><text x="464" y="337" text-anchor="middle">A2A</text>
+<rect x="498" y="318" width="124" height="28" rx="14"/><text x="560" y="337" text-anchor="middle">or a file</text>
+</g>
+<rect x="30" y="60" width="262" height="180" rx="16" fill="url(#wcard)" stroke="#17b5f1" stroke-width="2"/><text x="161.0" y="94" class="hd-t" text-anchor="middle">Sender</text><text x="161.0" y="124" class="hd-s" text-anchor="middle">Signs the message with</text><text x="161.0" y="147" class="hd-s" text-anchor="middle">its private keys (Ed25519</text><text x="161.0" y="170" class="hd-s" text-anchor="middle">and ML-DSA-65), then seals it</text><text x="161.0" y="193" class="hd-s" text-anchor="middle">for the receiver (X25519</text><text x="161.0" y="216" class="hd-s" text-anchor="middle">and ML-KEM-768)</text>
+<rect x="708" y="60" width="262" height="180" rx="16" fill="url(#wcard)" stroke="#17b5f1" stroke-width="2"/><text x="839.0" y="94" class="hd-t" text-anchor="middle">Receiver</text><text x="839.0" y="124" class="hd-s" text-anchor="middle">Checks identity, signature,</text><text x="839.0" y="147" class="hd-s" text-anchor="middle">certificates and revocation</text><text x="839.0" y="170" class="hd-s" text-anchor="middle">on the machine itself</text><text x="839.0" y="193" class="hd-s" text-anchor="middle"></text><text x="839.0" y="216" class="hd-s" text-anchor="middle">No internet needed</text>
+<path d="M839 330V248" class="hd-up" marker-end="url(#warr)"/>
+<rect x="708" y="336" width="262" height="44" rx="12" class="hd-cache"/>
+<text x="839" y="363" class="hd-s3" text-anchor="middle">Cached keys and revocation lists</text>
+<rect x="30" y="336" width="262" height="44" rx="12" class="hd-cache"/>
+<text x="161" y="363" class="hd-s3" text-anchor="middle">Private keys stay on the sender</text>
+<path d="M161 328V248" class="hd-up hd-up2"/>
+</svg>
+<svg class="hd hd-narrow" viewBox="0 0 340 790" role="img" aria-labelledby="hdn-t hdn-d" xmlns="http://www.w3.org/2000/svg">
+<title id="hdn-t">How an ATEP message travels</title>
+<desc id="hdn-d">A sender signs a message with its private keys and seals it in an encrypted envelope. The envelope crosses any carrier, such as radio, MQTT, ROS 2, HTTP, MCP, A2A or a file, and relays cannot read it. The receiver checks identity, signature, certificates and revocation on the machine itself, using keys and revocation lists cached earlier. No internet is needed.</desc>
+<defs>
+<linearGradient id="ncard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2329"/><stop offset="1" stop-color="#14171b"/></linearGradient>
+<linearGradient id="nenv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4a66"/><stop offset="1" stop-color="#10293a"/></linearGradient>
+<linearGradient id="nbeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#17b5f1" stop-opacity="0"/><stop offset="0.5" stop-color="#5fcaf6"/><stop offset="1" stop-color="#17b5f1" stop-opacity="0"/></linearGradient>
+<radialGradient id="nglow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#17b5f1" stop-opacity="0.45"/><stop offset="1" stop-color="#17b5f1" stop-opacity="0"/></radialGradient>
+<filter id="nsoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+<marker id="narr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5fcaf6"/></marker>
+</defs>
+<rect x="20" y="16" width="300" height="150" rx="16" fill="url(#ncard)" stroke="#17b5f1" stroke-width="2"/><text x="170.0" y="46" class="hd-t" text-anchor="middle">Sender</text><text x="170.0" y="76" class="hd-s" text-anchor="middle">Signs with its private keys</text><text x="170.0" y="99" class="hd-s" text-anchor="middle">(Ed25519 and ML-DSA-65),</text><text x="170.0" y="122" class="hd-s" text-anchor="middle">then seals it for the receiver</text><text x="170.0" y="145" class="hd-s" text-anchor="middle">(X25519 and ML-KEM-768)</text>
+<line x1="170" y1="170" x2="170" y2="200" class="hd-rail"/>
+<line x1="170" y1="170" x2="170" y2="200" class="hd-flow hd-flow-v"/>
+<line x1="170" y1="446" x2="170" y2="558" class="hd-rail"/>
+<line x1="170" y1="446" x2="170" y2="558" class="hd-flow hd-flow-v" marker-end="url(#narr)"/>
+<ellipse cx="170" cy="250" rx="125.39999999999999" ry="101.64000000000001" fill="url(#nglow)"/>
+<g class="hd-env"><rect x="104.0" y="203.8" width="132.0" height="92.4" rx="11.0" fill="url(#nenv)" stroke="#5fcaf6" stroke-width="2.5"/>
+<path d="M108.4 210.4L170 258.8L231.6 210.4" fill="none" stroke="#5fcaf6" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="170" cy="258.8" r="12.100000000000001" fill="#0c0d0f" stroke="#17b5f1" stroke-width="3"/>
+<rect x="165.6" y="255.5" width="8.8" height="7.700000000000001" rx="1.5" fill="#5fcaf6"/><path d="M166.7 255.5v-3.3000000000000003a3.3000000000000003 3.3000000000000003 0 0 1 6.6000000000000005 0v3.3000000000000003" fill="none" stroke="#5fcaf6" stroke-width="1.8"/></g>
+<text x="170" y="326" class="hd-k" text-anchor="middle">ONE SEALED ENVELOPE</text>
+<text x="170" y="352" class="hd-s2" text-anchor="middle">Any carrier. Relays cannot read it.</text>
+<g class="hd-chips">
+<rect x="46" y="372" width="62" height="28" rx="14"/><text x="77" y="391" text-anchor="middle">Radio</text>
+<rect x="116" y="372" width="62" height="28" rx="14"/><text x="147" y="391" text-anchor="middle">MQTT</text>
+<rect x="186" y="372" width="68" height="28" rx="14"/><text x="220" y="391" text-anchor="middle">ROS 2</text>
+<rect x="46" y="408" width="62" height="28" rx="14"/><text x="77" y="427" text-anchor="middle">HTTP</text>
+<rect x="116" y="408" width="52" height="28" rx="14"/><text x="142" y="427" text-anchor="middle">MCP</text>
+<rect x="176" y="408" width="52" height="28" rx="14"/><text x="202" y="427" text-anchor="middle">A2A</text>
+<rect x="236" y="408" width="66" height="28" rx="14"/><text x="269" y="427" text-anchor="middle">a file</text>
+</g>
+<rect x="20" y="566" width="300" height="150" rx="16" fill="url(#ncard)" stroke="#17b5f1" stroke-width="2"/><text x="170.0" y="596" class="hd-t" text-anchor="middle">Receiver</text><text x="170.0" y="626" class="hd-s" text-anchor="middle">Checks identity, signature,</text><text x="170.0" y="649" class="hd-s" text-anchor="middle">certificates and revocation</text><text x="170.0" y="672" class="hd-s" text-anchor="middle">on the machine itself.</text><text x="170.0" y="695" class="hd-s" text-anchor="middle">No internet needed</text>
+<rect x="40" y="732" width="260" height="40" rx="12" class="hd-cache"/>
+<text x="170" y="757" class="hd-s3" text-anchor="middle">Cached keys and revocation lists</text>
+</svg>
+</figure>
+<p class="fine after-diagram">Quantum-safe here means finalized NIST standards in a hybrid construction.</p>
 <dl class="facts" aria-label="Status">
 <div><dt>Draft</dt><dd>10</dd></div>
 <div><dt>Rust passes</dt><dd>all 591 vectors</dd></div>
@@ -93,6 +161,16 @@
 <div class="hero-more-wrap"><button type="button" class="hero-more" id="more-btn" aria-expanded="false" aria-controls="more" aria-label="More about ATEP" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </section>
 <div id="more" class="home-more">
+<div class="hero-boxes">
+<div class="claims">
+<div class="claim"><h2>Works over any carrier</h2><p>An ATEP envelope is just a sealed package of bytes. It can travel over the internet, a local network, radio waves, a serial cable, a message queue or a memory stick, and it checks out the same way on arrival. Nothing in it depends on how it got there.</p></div>
+<div class="claim"><h2>Works with any format</h2><p>ATEP vouches for who sent a message and that it was not changed, whatever the message holds: text, commands, sensor readings, images or files. It never needs to understand the contents, so it fits the formats you already use.</p></div>
+</div>
+<div class="claims claims-next">
+<div class="claim"><h2>Quantum-safe</h2><p>Every signature and key exchange pairs a classical algorithm with a NIST post-quantum standard: Ed25519 with ML-DSA-65 (FIPS 204) and X25519 with ML-KEM-768 (FIPS 203). Both halves must hold.</p></div>
+<div class="claim"><h2>Offline identification and verification</h2><p>A party can identify and verify another with no internet connection, registry or central server.</p></div>
+</div>
+</div>
 <p class="plain">New to this? <a href="in-practice.html">ATEP In Practice</a> explains in plain language what it changes for network communications, with eleven scenarios that illustrate how the protocol behaves.</p>
 <p class="lead">ATEP is an open, quantum-safe protocol for protecting network communications. Every signature and key exchange pairs a classical algorithm with a NIST post-quantum standard (Ed25519 with ML-DSA-65 from FIPS 204, X25519 with ML-KEM-768 from FIPS 203) and both halves must hold, so protection is designed to hold against future quantum computers and against a flaw in either half. A signed and encrypted envelope lets one party prove to another who produced a piece of data, that it was not altered, and which third-party certifications the producer holds. It also works offline: a party can identify and verify another with no internet connection, registry or central server, because an identity is a hash of the sender's public keys and the receiver checks everything against keys, revocation lists and log checkpoints it has already cached, in milliseconds. It rides on any carrier (MCP, A2A, MQTT, ROS 2, HTTP, files) and replaces none of them. Quantum-safe here means finalized NIST standards in a hybrid construction.</p>
 <p><strong>Any party that holds keys.</strong> Software, services, devices, vehicles, vessels, stations, organizations, and clients operated by people can all use ATEP. &ldquo;Agent&rdquo; in the specification is a technical term for that key-holding party. Profiles say what a payload means for a domain: ATEP-R is one, for robotics. ATEP certifies agents and organizations, never individuals (<a href="specification.html">specification</a>, section 16).</p>

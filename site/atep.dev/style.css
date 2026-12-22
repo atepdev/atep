@@ -212,3 +212,25 @@ ol.alt { color: var(--muted); }
 .anatomy .n5::before { background: #5ee38b; }
 
 .hero .tm-note { font-size: 0.7rem; margin: 0.4rem 0 1.5rem; }
+
+.hero-diagram { margin: 1.25rem 0 0; }
+svg.hd { display: block; width: 100%; height: auto; margin: 0 auto; max-width: 62rem; overflow: visible; }
+svg.hd-narrow { display: none; max-width: 22rem; }
+@media (max-width: 44rem) { svg.hd-wide { display: none; } svg.hd-narrow { display: block; } }
+.hd-t { fill: #f3f1f6; font: 700 26px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.hd-s { fill: #c9cbd2; font: 16px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.hd-s2 { fill: #c9cbd2; font: 16px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.hd-k { fill: #5fcaf6; font: 700 14px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: 0.18em; }
+.hd-rail { stroke: #23313d; stroke-width: 10; stroke-linecap: round; }
+.hd-flow { stroke: #5fcaf6; stroke-width: 3; stroke-dasharray: 3 14; stroke-linecap: round; fill: none; animation: hd-run 1.2s linear infinite; }
+.hd-flow-v { animation-name: hd-run; }
+@keyframes hd-run { to { stroke-dashoffset: -34; } }
+.hd-chips rect { fill: #14171b; stroke: #3a3f48; stroke-width: 1.5; }
+.hd-chips text { fill: #e7e5ea; font: 600 14px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.hd-cache { fill: none; stroke: #6b7079; stroke-width: 2; stroke-dasharray: 8 6; }
+.hd-up { stroke: #5fcaf6; stroke-width: 2.5; stroke-dasharray: 6 5; fill: none; }
+.hd-up2 { stroke: #6b7079; }
+.hero .fine.after-diagram { margin-bottom: 2rem; }
+.hero-boxes { margin: 0 0 1.5rem; }
+.hero-boxes .claims-next { margin-top: 1.25rem; }
+.hd-s3 { fill: #c9cbd2; font: 14px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
