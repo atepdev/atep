@@ -65,12 +65,13 @@
 
 <h1>Profiles</h1>
 <p class="lead">The core of ATEP answers who sent an envelope, whether it was altered, what attestations the sender holds and whether they are revoked. A <em>profile</em> is a separate document that answers a different question: what does a payload mean, and what must a receiver do about it, for one domain. Anything of the second kind belongs in a profile and not in the core.</p>
-<div class="note"><p><strong>Status.</strong> The profiles are working documents of the project, part of the working Draft 10 of the specification, which is not published. They have not been reviewed by anyone outside the project. Draft 09 is still the current published draft, and it still contains the robotics profile as its section 17. ATEP is an experimental alpha and has not been independently audited.</p></div>
+<div class="note"><p><strong>Status.</strong> The profiles are working documents of the project, part of the working Draft 10 of the specification, the current draft. They have not been reviewed by anyone outside the project. Draft 09 is the previous public draft, and it still contains the robotics profile as its section 17. ATEP is an experimental alpha and has not been independently audited.</p></div>
 <div class="tablewrap"><table>
 <caption>Profiles in the repository</caption>
 <thead><tr><th scope="col">Profile</th><th scope="col">Code</th><th scope="col">Draft</th><th scope="col">State</th></tr></thead>
 <tbody>
 <tr><th scope="row"><a href="https://github.com/atepdev/atep/blob/main/spec/profiles/atep-r.md">ATEP-R, robotics</a></th><td><code>R</code></td><td>Draft 00</td><td>The text of section 17 of Draft 09, moved to its own document without being rewritten. Stewarded by AIRAD LABS for now.</td></tr>
+<tr><th scope="row"><a href="https://github.com/atepdev/atep/blob/main/spec/profiles/atep-n.md">ATEP-N, group creation</a></th><td><code>N</code></td><td>Draft 00</td><td>One rule: no agent may create a group (a unimatrix) on its own; a receiver accepts a creation only from a signer who holds a grant for it. Has a Rust crate that is not published and 26 test vectors. Not reviewed by anyone outside the project.</td></tr>
 <tr><th scope="row"><a href="https://github.com/atepdev/atep/blob/main/spec/profiles/atep-c.md">ATEP-C, chain of custody</a></th><td><code>C</code></td><td>none</td><td>A slot only, not started. Whether to build it is a decision that has not been made, and it needs review by people who build evidence systems and who know the privacy law that applies before it becomes a draft.</td></tr>
 </tbody></table></div>
 <h2>What a profile may and may not do</h2>

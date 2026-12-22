@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATEP Specification</title>
-<meta name="description" content="Draft 09 of the Autonomy Trust Envelope Protocol specification: structure, status, how to read it, and a plain Markdown copy for models and tools.">
+<meta name="description" content="Draft 10 of the Autonomy Trust Envelope Protocol specification: structure, status, how to read it, and a plain Markdown copy for models and tools.">
 <link rel="canonical" href="https://atep.dev/specification.html">
 <link rel="stylesheet" href="style.css">
 <script src="theme-boot.js"></script>
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ATEP">
 <meta property="og:title" content="ATEP Specification">
-<meta property="og:description" content="Draft 09 of the Autonomy Trust Envelope Protocol specification: structure, status, how to read it, and a plain Markdown copy for models and tools.">
+<meta property="og:description" content="Draft 10 of the Autonomy Trust Envelope Protocol specification: structure, status, how to read it, and a plain Markdown copy for models and tools.">
 <meta property="og:url" content="https://atep.dev/specification.html">
 <meta property="og:image" content="https://atep.dev/assets/og-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,13 +23,13 @@
 <meta property="og:image:alt" content="ATEP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ATEP Specification">
-<meta name="twitter:description" content="Draft 09 of the Autonomy Trust Envelope Protocol specification: structure, status, how to read it, and a plain Markdown copy for models and tools.">
+<meta name="twitter:description" content="Draft 10 of the Autonomy Trust Envelope Protocol specification: structure, status, how to read it, and a plain Markdown copy for models and tools.">
 <meta name="twitter:image" content="https://atep.dev/assets/og-card.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Autonomy Trust Envelope Protocol (ATEP) Specification, Draft 09",
+  "headline": "Autonomy Trust Envelope Protocol (ATEP) Specification, Draft 10",
   "description": "Specification of the Autonomy Trust Envelope Protocol: identity, envelope, attestations, revocation, transparency log, verification and the robotics profile.",
   "url": "https://atep.dev/specification.html",
   "inLanguage": "en",
@@ -63,11 +63,11 @@
 </header>
 <main id="main">
 
-<h1>Specification, Draft 09</h1>
-<p class="lead">Draft 09 of the Autonomy Trust Envelope Protocol specification, a trust layer built on hybrid classical and NIST post-quantum cryptography, is dated 3 October 2026 and is the third public draft (Drafts 00 to 06 were internal working drafts; Drafts 07 and 08, the first and second public drafts, are kept unchanged as <code>spec/ATEP-Specification-Draft-07.md</code> and <code>spec/ATEP-Specification-Draft-08.md</code> in the repository). The complete text is available as plain Markdown in one file, <a href="llms-full.txt">llms-full.txt</a>, which is generated from <code>spec/ATEP-Specification-Draft-09.md</code> in the repository by a script and prefixed with a short note describing it.</p>
+<h1>Specification, Draft 10</h1>
+<p class="lead">Draft 10 of the Autonomy Trust Envelope Protocol specification, a trust layer built on hybrid classical and NIST post-quantum cryptography, is the current working draft. It splits the protocol into a core and profiles, and it describes the <code>ATEP-1</code> suite only (Drafts 00 to 06 were internal working drafts; Drafts 07, 08 and 09, the first three public drafts, are kept unchanged as <code>spec/ATEP-Specification-Draft-07.md</code>, <code>-08.md</code> and <code>-09.md</code> in the repository). The complete text is available as plain Markdown in one file, <a href="llms-full.txt">llms-full.txt</a>, which is generated from <code>spec/ATEP-Specification-Draft-10.md</code> in the repository by a script and prefixed with a short note describing it.</p>
 <div class="note"><p>Published drafts are never edited: a change is a new draft. A rendered, browsable version of the specification is not part of this site yet. Behavior that the text leaves ambiguous is decided by the <a href="vectors.html">test vectors</a>, and the text then follows the vectors.</p></div>
 <div class="tablewrap"><table>
-<caption>Sections of Draft 09</caption>
+<caption>Sections of Draft 10</caption>
 <thead><tr><th scope="col">Section</th><th scope="col">Topic</th></tr></thead>
 <tbody>
 <tr><th scope="row">1 to 3</th><td>Abstract and status, terminology, goals and scope</td></tr>
@@ -79,14 +79,14 @@
 <tr><th scope="row">11</th><td>Security considerations</td></tr>
 <tr><th scope="row">12, 13</th><td>Conformance and test vectors; implementation roadmap and status</td></tr>
 <tr><th scope="row">16</th><td>Design commitments against misuse (normative)</td></tr>
-<tr><th scope="row">17</th><td>ATEP-R, the robotics profile</td></tr>
+<tr><th scope="row">17</th><td>Profiles: what a profile is and the four places where it acts on verification (ATEP-R and ATEP-N are documents in <code>spec/profiles/</code>)</td></tr>
 <tr><th scope="row">18, 20, A</th><td>Related work; decisions taken during drafting; revision history</td></tr>
 </tbody></table></div>
 <h2>Related pages</h2>
 <ul>
 <li><a href="claims/">Claims</a>: the 7 core claim types that attestations name, and the 7 of the ATEP-R profile.</li>
 <li><a href="vectors.html">Test vectors</a>: the authoritative vectors every implementation runs.</li>
-<li><a href="profiles.html">Profiles</a>: robotics (ATEP-R) and a custody slot (ATEP-C), kept out of the core; working documents.</li>
+<li><a href="profiles.html">Profiles</a>: robotics (ATEP-R), group creation (ATEP-N) and a custody slot (ATEP-C), kept out of the core; working documents.</li>
 <li><a href="governance.html">Governance</a>: how the protocol is stewarded and changed.</li>
 <li><a href="security.html">Security</a>: the threat model, limits and how to report a vulnerability.</li>
 </ul>

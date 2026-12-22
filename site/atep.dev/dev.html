@@ -190,7 +190,7 @@ from atep_py.verify import verify_json
 n = '../vectors/verify-positive/signed-trust-doc-inline-bundle'
 v = json.load(open(n + '.expected.json'))
 print(verify_json(open(n + '.cbor', 'rb').read(), v['inputs']['policy']))"</code></pre>
-<p>Standard library only, Python 3.8 or later. <code>python3 -m atep_py.vectors check ../vectors</code> runs the 517 of the 538 vectors that apply (it skips by name the 21 for a log and a monitor, which it does not implement) and takes about 30 seconds.</p></section>
+<p>Standard library only, Python 3.8 or later. <code>python3 -m atep_py.vectors check ../vectors</code> runs the 570 of the 591 vectors that apply (it skips by name the 21 for a log and a monitor, which it does not implement) and takes about 30 seconds.</p></section>
 </div>
 <hr class="pillow">
 <h2>A rejection</h2>

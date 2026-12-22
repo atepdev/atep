@@ -17,8 +17,8 @@ Intended handling (a goal, not a service level agreement): acknowledge within 5 
 
 | Component | Version | Supported |
 | --- | --- | --- |
-| Specification | Draft 09, `spec/ATEP-Specification-Draft-09.md` (current, third public draft) | yes |
-| Specification | Drafts 07 and 08, `spec/ATEP-Specification-Draft-07.md` and `-08.md` (earlier public drafts, superseded) | no, see Draft 09 |
+| Specification | Draft 10, `spec/ATEP-Specification-Draft-10.md` (current working draft) | yes |
+| Specification | Drafts 07, 08 and 09, `spec/ATEP-Specification-Draft-07.md`, `-08.md` and `-09.md` (earlier public drafts, superseded) | no, see Draft 10 |
 | Rust crates, `@atep/core`, `@atep/mcp`, `atep` on PyPI (`atep_py`) | this repository's main branch | yes, as pre-release software |
 | The same packages, `0.1.0-alpha.x` (PyPI `0.1.0a6`) | published | yes, as an experimental alpha |
 

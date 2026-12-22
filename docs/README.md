@@ -2,7 +2,7 @@
 
 | What | Where |
 | --- | --- |
-| The specification (Draft 09, the third public draft; Drafts 07 and 08 are kept unchanged) | [`../spec/ATEP-Specification-Draft-09.md`](../spec/ATEP-Specification-Draft-09.md) |
+| The specification (Draft 10, the current working draft; Drafts 07, 08 and 09 are kept unchanged) | [`../spec/ATEP-Specification-Draft-10.md`](../spec/ATEP-Specification-Draft-10.md) |
 | CDDL schemas for the wire formats and the notes on them | [`../spec/schemas/atep.cddl`](../spec/schemas/atep.cddl), [`../spec/schemas/NOTES.md`](../spec/schemas/NOTES.md) |
 | Test vectors and their format | [`../vectors/README.md`](../vectors/README.md); reasoning for the newer categories in [`ANCHOR-DISCOVERY-NOTES.md`](../vectors/ANCHOR-DISCOVERY-NOTES.md) and [`RETIRED-SUCCESSOR-NOTES.md`](../vectors/RETIRED-SUCCESSOR-NOTES.md) |
 | Implementation findings (what implementing the spec revealed, and how the spec resolved it) | [`implementation-findings/`](implementation-findings/README.md): [Rust](implementation-findings/rust-findings.md), [Python](implementation-findings/python-findings.md) |

@@ -21,7 +21,7 @@ const check = process.argv.includes("--check");
 
 const data = JSON.parse(fs.readFileSync(path.join(repo, "rust/atep-log/data/claims.json"), "utf8"));
 const NS = data.namespace; // https://atep.dev/claims/
-const SPEC_GH = "https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-09.md";
+const SPEC_GH = "https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-10.md";
 const PROFILE_R_GH = "https://github.com/atepdev/atep/blob/main/spec/profiles/atep-r.md";
 const GH_VECTORS = "https://github.com/atepdev/atep/tree/main/vectors/";
 const OG_IMAGE = "https://atep.dev/assets/og-card.jpg";
@@ -208,7 +208,7 @@ function claimPage(c) {
   const crumbs = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/claims/">Claims</a> / ${profileR ? "R / " : ""}${esc(c.name.split("/").pop())}</nav>`;
   const rows = [
     ["Claim URI", `<code>${esc(c.uri)}</code>`],
-    ["Group", profileR ? "ATEP-R profile (a working document of the unpublished Draft 10)" : "Core"],
+    ["Group", profileR ? "ATEP-R profile (a working document of the working Draft 10)" : "Core"],
     ["Status", esc(c.status)],
     ["Issued by", esc(c["issued-by"])],
     ["Subject", esc(c.subject)],
@@ -244,7 +244,7 @@ ${lifetimeNotes(c)}
 <ul>
 ${c.spec.map((s) => `<li>${esc(specRef(s))}</li>`).join("\n")}
 </ul>
-${profileR ? `<p>This claim type belongs to the <a href="/profiles.html">ATEP-R profile</a>, a working document of the unpublished Draft 10: <a href="${PROFILE_R_GH}">spec/profiles/atep-r.md</a> on GitHub.</p>` : `<p>Read the specification in the <a href="/specification.html">section map</a>, as one Markdown file (<a href="/llms-full.txt">llms-full.txt</a>) or <a href="${SPEC_GH}">on GitHub</a>. Section numbers follow Draft 09.</p>`}
+${profileR ? `<p>This claim type belongs to the <a href="/profiles.html">ATEP-R profile</a>, a working document of the working Draft 10: <a href="${PROFILE_R_GH}">spec/profiles/atep-r.md</a> on GitHub.</p>` : `<p>Read the specification in the <a href="/specification.html">section map</a>, as one Markdown file (<a href="/llms-full.txt">llms-full.txt</a>) or <a href="${SPEC_GH}">on GitHub</a>. Section numbers follow Draft 10.</p>`}
 </section>
 <section class="blk" aria-labelledby="vec"><h2 id="vec">Test vectors</h2>
 ${cats.length

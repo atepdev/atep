@@ -9,8 +9,8 @@ ATEP is not limited to AI or bots. Any party that can hold keys can use it: soft
 "Quantum-safe" here means the algorithms are the finalized NIST standards (FIPS 203 and FIPS 204) in a hybrid construction. It does not mean audited: the reference code has had no independent security audit, and the post-quantum libraries it uses are young. ATEP rides on any carrier (MCP, A2A, MQTT, ROS 2, HTTP, files). It is a working draft, not an Internet-Draft or a standard.
 
 * In Practice, in plain language: https://atep.dev/in-practice.html (what ATEP changes for robot fleets and AI agents, and what it does not do)
-* Specification: [`spec/ATEP-Specification-Draft-09.md`](spec/ATEP-Specification-Draft-09.md) (Draft 09, the third public draft; Drafts 07 and 08 stay in `spec/` unchanged)
-* Test vectors: [`vectors/`](vectors/README.md), 538 vectors in 28 categories
+* Specification: [`spec/ATEP-Specification-Draft-10.md`](spec/ATEP-Specification-Draft-10.md) (Draft 10, the current working draft: the core, with the robotics profile ATEP-R and the group profile ATEP-N in `spec/profiles/`; Drafts 07, 08 and 09 stay in `spec/` unchanged)
+* Test vectors: [`vectors/`](vectors/README.md), 591 vectors in 30 categories
 * Browser tools: the Key Lab (make a test identity) and the Envelope Creator are a separate project outside this repository, to be offered as single downloadable HTML files with versions. The site has no demos.
 * Site: https://atep.dev (the site sources are in `site/`)
 
@@ -87,8 +87,8 @@ ATEP is a layer that composes with these, not a replacement for any of them. The
 | Rust core, ATEP-R profile and CLI | `rust/atep-core`, `rust/atep-profile-r`, `rust/atep-cli` | Passes all 591 vectors; 167 tests in the workspace. Keygen, sign, encrypt, verify (ten steps), attestations, revocation, retirement and succession, a profile interface with ATEP-R (command classes) on top, anchor and domain-binding checks. |
 | Transparency log and monitor | `rust/atep-log`, `rust/atep-monitor` | Merkle log, checkpoints, proofs, gossip, HTTP API, monitor; acceptance-tested against injected mis-issuance and forked history. |
 | npm package `@atep/core` | `js/` | Rust compiled to WASM with a TypeScript API; 597 tests, passing all 570 vectors that apply (21 need a log or monitor and are skipped by name). |
-| Python implementation | `python/` | Standard library only, written from the spec and vectors without the Rust code; 580 tests, all 517 vectors that apply (21 need a log or monitor and are skipped by name). |
-| MCP server | `mcp/` | Read-only tools: verify, inspect, log lookups; 69 tests. |
+| Python implementation | `python/` | Standard library only, written from the spec and vectors without the Rust code; 642 tests, all 570 vectors that apply (21 need a log or monitor and are skipped by name). |
+| MCP server | `mcp/` | Read-only tools: verify, inspect, log lookups; 73 tests. |
 | Carrier examples | `examples/` | MCP, A2A, files, HTTP and the wrapper used on the Dev page (35 tests), MQTT (5 tests, in-process broker), ROS 2 (not run on a ROS 2 install). |
 
 Honest limits:
@@ -103,7 +103,7 @@ Honest limits:
 ## Repository layout
 
 ```
-spec/                       the specification (Draft 09; Drafts 07 and 08 are kept) and CDDL schemas (spec/schemas/)
+spec/                       the specification (Draft 10; Drafts 07 to 09 are kept) and CDDL schemas (spec/schemas/)
 vectors/                    591 test vectors: the executable form of the spec
 docs/                       index, and implementation findings (docs/implementation-findings/)
 rust/                       atep-core, atep-cli, atep-log (atep-logd), atep-monitor, atep-wasm
