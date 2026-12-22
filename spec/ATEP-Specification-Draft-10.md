@@ -1,6 +1,6 @@
 # Agnostic Trust Envelope Protocol (ATEP): Specification, Draft 10 (working draft)
 
-Oct 5, 2026 · AIRAD LABS
+Oct 5, 2026 · Nathan Green
 
 ## 1. Abstract and status
 
