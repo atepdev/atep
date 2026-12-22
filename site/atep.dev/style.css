@@ -191,7 +191,7 @@ ol.alt { color: var(--muted); }
 /* A hero button with nothing to link to yet */
 .btn[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 
-.est { text-align: center; margin: -1rem 0 0.5rem; color: #a9abb3; font-size: 0.95rem; letter-spacing: 0.04em; }
+.est { text-align: center; margin: -1rem 0 1.25rem; color: #a9abb3; font-size: 0.95rem; letter-spacing: 0.04em; }
 .langs-label { text-align: center; margin: 1.25rem 0 0.4rem; color: #a9abb3; font-size: 0.9rem; }
 .langs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; list-style: none; margin: 1rem 0 0.5rem; padding: 0; }
 .langs a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 1rem; border: 1px solid #343840; border-radius: 0.45rem; background: #14161a; color: #e7e5ea; text-decoration: none; }
@@ -245,4 +245,3 @@ svg.hd-narrow { display: none; max-width: 22rem; }
 main:has(> .hero) { padding-bottom: clamp(1rem, 2vw, 3rem); }
 main:has(> .hero) > .hero { margin-bottom: 0; }
 main:has(> .hero) > .home-more { margin-top: 2rem; }
-.hero .slogan { text-align: center; margin: 0 0 1.25rem; color: #5fcaf6; font-size: 1.15rem; font-weight: 600; letter-spacing: 0.06em; }
