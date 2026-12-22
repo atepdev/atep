@@ -4,6 +4,8 @@
 
 **The rule.** *No agent may create a unimatrix on its own.* (Nate's Law.)
 
+**Terms.** A *unimatrix* is a group of agents that act together, with a name and a list of members. "Nate's Law" is the name this project uses for the rule above. This profile does not say what a unimatrix is for, what keys it has, who may join it or what it does after it exists; it only says who may create one and what a receiver checks before accepting the creation. The claim type `N/unimatrix-creator` is defined in this document only: atep.dev hosts no page for it.
+
 **What that means here.** A unimatrix is created only by an agent that holds a grant, a signed attestation from the fleet root or from a delegate the root authorized. A receiver that applies this profile accepts the creation of a unimatrix, and installs anything that comes with it (keys, a profile, a membership list), only from a message that verifies and shows a valid grant for that unimatrix.
 
 ## 1. Identity
