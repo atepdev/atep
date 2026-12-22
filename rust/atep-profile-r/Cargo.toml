@@ -19,5 +19,5 @@ name = "atep_profile_r"
 path = "src/lib.rs"
 
 [dependencies]
-atep-core = { version = "0.1.0-alpha.6", path = "../atep-core" }
+atep-core = { version = "0.1.0-alpha.7", path = "../atep-core" }
 serde_json = { version = "1", features = ["preserve_order"] }

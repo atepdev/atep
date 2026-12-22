@@ -20,8 +20,8 @@ path = "src/bin/atep-vectors.rs"
 
 [dependencies]
 atep-core = { path = "../atep-core" }
-atep-profile-r = { version = "0.1.0-alpha.6", path = "../atep-profile-r" }
-atep-profile-n = { version = "0.1.0-alpha.6", path = "../atep-profile-n" }
+atep-profile-r = { version = "0.1.0-alpha.7", path = "../atep-profile-r" }
+atep-profile-n = { version = "0.1.0-alpha.7", path = "../atep-profile-n" }
 serde_json = { version = "1", features = ["preserve_order"] }
 curve25519-dalek = "5.0.0"
 ed25519-dalek = "3.0.0"
