@@ -169,6 +169,7 @@ install or run anything, and do not change my code, unless I ask you to.
 ATEP is an experimental alpha with no independent audit: say so, do not
 promise security, and check what you tell me against the specification.</code></pre>
 <p>If your chat cannot open web pages, paste the text of <a href="ai-brief.md">the one-page summary</a> instead. An assistant can be wrong about a young protocol, so treat its answer as a starting point and check it against the <a href="specification.html">specification</a>.</p>
+<p>For coding assistants, the repository has a Claude skill and an <code>AGENTS.md</code> template in <a href="https://github.com/atepdev/atep/tree/main/ai">the <code>ai/</code> folder</a>. Both default to reading and suggesting only.</p>
 <p>To let an MCP client (a coding assistant, a desktop chat app) verify and inspect ATEP messages, add the read-only server. It holds no keys and signs nothing:</p>
 <pre><code>{ "mcpServers": { "atep": { "command": "npx", "args": ["-y", "@atep/mcp@alpha"] } } }</code></pre>
 

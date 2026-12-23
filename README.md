@@ -14,6 +14,7 @@ Any party that can hold keys can use it: software, services, devices, vehicles, 
 * Specification: [`spec/ATEP-Specification-Draft-10.md`](spec/ATEP-Specification-Draft-10.md) (Draft 10, the current working draft: the core, with the robotics profile ATEP-R and the group profile ATEP-N in `spec/profiles/`; Drafts 07, 08 and 09 stay in `spec/` unchanged)
 * Test vectors: [`vectors/`](vectors/README.md), 591 vectors in 30 categories
 * Browser tool: the Key Lab (make a test identity, seal and open an envelope on your own device) is a single downloadable HTML file with a published checksum, https://atep.dev/keylab.html. Its source is the separate repository https://github.com/atepdev/atep-keylab.
+* For AI assistants: [`ai/`](ai/README.md) has a Claude skill and an `AGENTS.md` template, and https://atep.dev/ai-brief.md is a one-page brief. They read and suggest by default.
 * Site: https://atep.dev (the site sources are in `site/`)
 
 ## Install (experimental alpha)

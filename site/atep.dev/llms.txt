@@ -6,6 +6,7 @@
 - [In Practice](https://atep.dev/in-practice.html): plain-language page for operators, makers, certifiers, insurers and agent developers: what ATEP changes, illustrative scenarios, what it does not do
 - [Specification](https://atep.dev/specification.html): Draft 10 section map and licence (CC BY 4.0)
 - [One-page brief for AI assistants](https://atep.dev/ai-brief.md): what ATEP is, when it may fit, when it does not, its status and limits
+- [Claude skill and AGENTS.md template](https://github.com/atepdev/atep/tree/main/ai): for coding assistants; read and suggest by default
 - [Full specification as one Markdown file](https://atep.dev/llms-full.txt): load the whole protocol in one fetch
 - [Dev](https://atep.dev/dev.html): install and quick start, verify a vector in Rust, JavaScript or Python
 - [Claim types](https://atep.dev/claims/): the 7 core claim URIs and the 7 of the ATEP-R profile, each with a definition, issuer, CDDL schema of data and lifetime (HTML or JSON)
