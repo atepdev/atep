@@ -1,12 +1,12 @@
 # Releasing
 
-How the packages of this repository are published, and exactly what the owner has to do. The current release is `0.1.0-alpha.6` (npm and crates.io) and `0.1.0a6` (PyPI, the PEP 440 spelling of the same version), published on 6 October 2026; `0.1.0-alpha.1` (crates.io and PyPI) and `0.1.0-alpha.2` to `0.1.0-alpha.5` (all three) came before it. Everything is experimental: there is no independent audit, the wire format may change, and the post-quantum crates are young. See [`VERSIONING.md`](VERSIONING.md). `0.1.0-alpha.6` is the first to carry the profile split of Draft 10 (and the first to include the crate `atep-profile-r`).
+How the packages of this repository are published, and exactly what the owner has to do. The current release is `0.1.0-alpha.7` (npm and crates.io) and `0.1.0a7` (PyPI, the PEP 440 spelling of the same version), published on 6 October 2026; `0.1.0-alpha.1` (crates.io and PyPI) and `0.1.0-alpha.2` to `0.1.0-alpha.5` (all three) came before it. Everything is experimental: there is no independent audit, the wire format may change, and the post-quantum crates are young. See [`VERSIONING.md`](VERSIONING.md). `0.1.0-alpha.6` is the first to carry the profile split of Draft 10 (and the first to include the crate `atep-profile-r`).
 
 | Registry | Package names | Version | Contents |
 | --- | --- | --- | --- |
-| crates.io | `atep-core`, `atep-profile-r` (the ATEP-R profile, on top of the core), `atep-cli` (binary `atep`), `atep` (re-exports `atep-core` and `atep-profile-r`) | `0.1.0-alpha.6` | `rust/atep-core`, `rust/atep-profile-r`, `rust/atep-cli`, `rust/atep` |
-| npm | `@atep/core`, `@atep/mcp` | `0.1.0-alpha.6`, dist-tag `alpha` | `js/`, `mcp/` |
-| PyPI | `atep` (import package `atep_py`) | `0.1.0a6` | `python/` |
+| crates.io | `atep-core`, `atep-profile-r` (the ATEP-R profile, on top of the core), `atep-cli` (binary `atep`), `atep` (re-exports `atep-core` and `atep-profile-r`) | `0.1.0-alpha.7` | `rust/atep-core`, `rust/atep-profile-r`, `rust/atep-cli`, `rust/atep` |
+| npm | `@atep/core`, `@atep/mcp` | `0.1.0-alpha.7`, dist-tag `alpha` | `js/`, `mcp/` |
+| PyPI | `atep` (import package `atep_py`) | `0.1.0a7` | `python/` |
 
 `atep-log`, `atep-monitor` and `atep-wasm` are `publish = false` and are not released yet. The unscoped npm name `atep` was refused by npm and is not used. The three crates, two npm packages and the PyPI project carry `0.0.1` placeholders that contain no code, and the `0.1.0-alpha` releases are published next to them.
 
@@ -90,13 +90,13 @@ In a clean directory, after the registries show the new version (the crates.io i
 
 ```
 # crates.io
-cargo install atep-cli --version 0.1.0-alpha.6 --root /tmp/atep-check
+cargo install atep-cli --version 0.1.0-alpha.7 --root /tmp/atep-check
 /tmp/atep-check/bin/atep --help
-cargo info atep-core@0.1.0-alpha.6       # or: cargo search atep-core
+cargo info atep-core@0.1.0-alpha.7       # or: cargo search atep-core
 
 # npm
-npm view @atep/core@0.1.0-alpha.6 version dist-tags
-npm view @atep/mcp@0.1.0-alpha.6 version dependencies
+npm view @atep/core@0.1.0-alpha.7 version dist-tags
+npm view @atep/mcp@0.1.0-alpha.7 version dependencies
 mkdir /tmp/npm-check && cd /tmp/npm-check && npm init -y && npm install @atep/core@alpha @atep/mcp@alpha
 npm audit signatures                       # provenance and registry signatures
 
@@ -105,7 +105,7 @@ python3 -m venv /tmp/py-check && /tmp/py-check/bin/pip install --pre atep
 /tmp/py-check/bin/python -c "import atep_py; print(atep_py.__version__)"
 ```
 
-Then run the vector smoke tests against a checkout of the same tag (`git clone --branch v0.1.0-alpha.6 https://github.com/atepdev/atep`):
+Then run the vector smoke tests against a checkout of the same tag (`git clone --branch v0.1.0-alpha.7 https://github.com/atepdev/atep`):
 
 ```
 /tmp/atep-check/bin/atep verify -i atep/vectors/verify-positive/signed-trust-doc-inline-bundle.cbor --now 1800000000   # OK

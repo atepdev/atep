@@ -1,6 +1,6 @@
 # ATEP reference implementation, Rust
 
-Workspace with nine crates (`atep-core`, `atep-profile-r`, `atep-cli` and `atep` are published, as `0.1.0-alpha.6`; the others are `publish = false`):
+Workspace with nine crates (`atep-core`, `atep-profile-r`, `atep-cli` and `atep` are published, as `0.1.0-alpha.7`; the others are `publish = false`):
 
 * `atep-core`: library. Key bundles, Agent IDs, hybrid signing, hybrid encryption, attestations (`attestation`), signed revocation lists and caches (`srl`), Merkle proofs and checkpoints (`log`), the trust policy engine and chain walking (`trust`), verification (spec section 10, all ten steps), the interface a profile plugs into (`profile`, spec section 17) and a JSON debug view. It knows no profile: nothing in it says what a command class is.
 * `atep-profile-r`: the ATEP-R profile (`spec/profiles/atep-r.md`) on top of `atep-core`: the seven command classes, the claims of each class under `https://atep.dev/claims/R/`, the e-stop rule and the fail-closed behavior. `atep_profile_r::PROFILE` is installed on a verifier (`Policy::profiles`, a list: several profiles can be installed and on at once, spec section 17) and switched on by the policy member `atep_r`.

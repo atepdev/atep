@@ -58,7 +58,7 @@ After touching `rust/atep-core`, rebuild `js` and re-run all three: Rust vectors
 * Spec section 12 table: known gaps no vector covers. Section 13: milestone status. Section 20: decisions taken during drafting, with the code follow-ups that remain (the Python code for an encrypted anchor, and the places where implementations differ and no vector decides).
 * `docs/implementation-findings/python-findings.md`: places the spec text and the vectors differ, found by the independent Python implementation (entries 1 to 54).
 * `spec/schemas/NOTES.md`: CDDL notes.
-* Packages: `0.1.0-alpha.6` (PyPI `0.1.0a6`) of `atep-core`, `atep-profile-r`, `atep-cli`, `atep` (crates.io), `@atep/core`, `@atep/mcp` (npm, dist-tag `alpha`) and `atep` (PyPI) are published as experimental alpha software; the `0.0.1` versions are code-free placeholders. Log, monitor and `atep-profile-n` crates are not published (the published `atep-cli` therefore installs ATEP-R only).
+* Packages: `0.1.0-alpha.7` (PyPI `0.1.0a7`) of `atep-core`, `atep-profile-r`, `atep-cli`, `atep` (crates.io), `@atep/core`, `@atep/mcp` (npm, dist-tag `alpha`) and `atep` (PyPI) are published as experimental alpha software; the `0.0.1` versions are code-free placeholders. Log, monitor and `atep-profile-n` crates are not published (the published `atep-cli` therefore installs ATEP-R only).
 
 ## Licensing
 

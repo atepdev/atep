@@ -9,7 +9,7 @@ ATEP is a quantum-safe protocol for protecting network communications. Every sig
 ## Install
 
 ```
-cargo install atep-cli --version 0.1.0-alpha.6
+cargo install atep-cli --version 0.1.0-alpha.7
 ```
 
 The crate is named `atep-cli`; the binary it installs is named `atep`. Needs Rust 1.89 or later and a C compiler or linker.

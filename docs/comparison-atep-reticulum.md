@@ -23,7 +23,7 @@ They sit at different layers and are not rivals. Reticulum is a networking stack
 | Smallest message | About 4.7 KB signed, about 8 KB signed, sealed and with the sender's keys | 500-byte physical MTU; an encrypted link costs 3 packets of 297 bytes in total; works at 5 bits per second |
 | Source of truth | A written specification and test vectors (591; Rust and an independent Python implementation pass them) | The Python reference implementation is the authority; no separate specification |
 | Other implementations | Rust, npm (wraps the Rust code), Python | Python reference, microReticulum (C++), Reticulum-Go |
-| Maturity as stated | `0.1.0-alpha.6`, published as experimental, not audited | README says the API and wire format are stable; audit status not checked |
+| Maturity as stated | `0.1.0-alpha.7`, published as experimental, not audited | README says the API and wire format are stable; audit status not checked |
 
 ## Where they overlap
 
