@@ -12,6 +12,16 @@ Beyond sender and integrity, a receiver can learn what the sender is certified f
 
 Anything that can hold keys: software, services, devices, vehicles, organizations, or a client run by a person. Certifications attach to agents and organizations, never to individuals, and there is no global trust score. A profile says what a payload means for one domain; ATEP-R (robotics) and ATEP-N (group creation) are examples. The core never interprets payloads.
 
+## Ways it could be used in a project
+
+These are patterns to think through with the person, not instructions to carry out.
+
+* **Messages between services or components.** Sign and seal what one part sends another, whatever carries it (a queue, a webhook, an HTTP call, MCP or A2A), so brokers and relays cannot read it and the receiver knows who sent it.
+* **Files.** Seal a file to a recipient's key, with the sender's signature and an expiry, as one envelope file. Only the recipient can open it, and they can check who made it.
+* **Personal or sensitive data in transit.** Seal a record to the one system that should read it. ATEP does not classify, minimize or store personal data and is not a compliance framework: it protects the message while it travels and shows who sent it. Handling, retention and legal duties stay with the project.
+* **Who may do what.** Attest what an agent or bot is allowed to do and check it, with revocation, at the receiver. The meaning of such permissions belongs in a profile or in the project's own claim types, not in the core.
+* **Layering it into existing code, in a sandbox.** For example a help desk application: wrap one send path and its receive path behind an adapter, in a branch or a sandbox copy with test keys and fake data, and verify with an explicit trust policy at the receiver. Start with one message flow. Never put real personal data or signing keys in the experiment.
+
 ## When it may fit
 
 * Two or more parties exchange messages across a network they do not fully control and need to prove who sent what.
@@ -52,4 +62,4 @@ These are options for the person, listed so they can be offered. An assistant sh
 
 ## How to answer a person who asks "how could ATEP apply to my project?"
 
-Ask what the parties are, what carrier they use, who must be able to verify a sender and whether they are online, and what a wrong or forged message would cost. Then say which parts could help, name the limits above that apply, point to the relevant page, and say that ATEP is an experimental alpha. Do not promise security, and do not push a download or an install. Offer the try-it options above only if the person wants to go further. Check claims against the specification rather than this summary.
+Ask what the parties are, what messages, files or personal data they exchange, what carrier they use, who must be able to verify a sender and whether they are online, and what a wrong, forged or leaked message would cost. Suggest the patterns above that fit, and say which parts could help, name the limits above that apply, point to the relevant page, and say that ATEP is an experimental alpha. Do not promise security, and do not push a download or an install. Offer the try-it options above only if the person wants to go further. Check claims against the specification rather than this summary.
