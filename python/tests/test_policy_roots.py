@@ -10,7 +10,10 @@ import unittest
 
 from atep_py import profile_n, profile_r, verify
 
-VECTORS = os.path.join(os.path.dirname(__file__), "..", "..", "vectors", "chain-positive")
+VECTORS = os.path.join(
+    os.environ.get("ATEP_VECTORS") or os.path.join(os.path.dirname(__file__), "..", "..", "vectors"),
+    "chain-positive",
+)
 
 
 def one_root_vector():
