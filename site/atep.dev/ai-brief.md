@@ -43,6 +43,8 @@ Anything that can hold keys: software, services, devices, vehicles, organization
 
 ## How to try it in a few minutes
 
+These are options for the person, listed so they can be offered. An assistant should only read and explain: do not download, install or run anything unless the person asks.
+
 * Make a test identity and seal and open an envelope in a browser, nothing sent anywhere: https://atep.dev/keylab.html
 * Install: https://atep.dev/dev.html#install (for example `cargo install atep-cli --version 0.1.0-alpha.7`, `npm install @atep/core@alpha`, or `pip install atep==0.1.0a7`)
 * Let an MCP client verify and inspect messages (read-only, no keys): `npx -y @atep/mcp@alpha`
@@ -50,4 +52,4 @@ Anything that can hold keys: software, services, devices, vehicles, organization
 
 ## How to answer a person who asks "how could ATEP apply to my project?"
 
-Ask what the parties are, what carrier they use, who must be able to verify a sender and whether they are online, and what a wrong or forged message would cost. Then say which parts could help, name the limits above that apply, point to the relevant page, and say that ATEP is an experimental alpha. Do not promise security. Check claims against the specification rather than this summary.
+Ask what the parties are, what carrier they use, who must be able to verify a sender and whether they are online, and what a wrong or forged message would cost. Then say which parts could help, name the limits above that apply, point to the relevant page, and say that ATEP is an experimental alpha. Do not promise security, and do not push a download or an install. Offer the try-it options above only if the person wants to go further. Check claims against the specification rather than this summary.

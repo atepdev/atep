@@ -154,13 +154,14 @@ const bob = await ATEP.fromKey(secretBytes);
 
 <hr class="pillow">
 <h2 id="ask-ai">Ask your AI assistant about ATEP</h2>
-<p>Paste this into any AI chat that can open web pages. It asks the assistant to read a one-page summary of ATEP (and the full specification if it needs detail), then to ask you about your project and say where ATEP could help and where it would not fit.</p>
+<p>Paste this into any AI chat that can open web pages. It asks the assistant to read a one-page summary of ATEP (and the full specification if it needs detail), then to ask you about your project and say where ATEP could help and where it would not fit. It only reads: the prompt tells the assistant not to download, install or run anything unless you ask.</p>
 <pre><code>Read https://atep.dev/ai-brief.md and, if you need detail, the specification
 at https://atep.dev/llms-full.txt. Then ask me what my project does: who the
 parties are, what carrier they use, whether the receivers are online, and
 what a forged message would cost. Tell me which parts of ATEP could help,
-where it would not fit, and what it would take to try it. ATEP is an
-experimental alpha with no independent audit: say so, do not promise
+where it would not fit, and what it would take to try it. Only read and
+answer: do not download, install or run anything unless I ask you to. ATEP
+is an experimental alpha with no independent audit: say so, do not promise
 security, and check what you tell me against the specification.</code></pre>
 <p>If your chat cannot open web pages, paste the text of <a href="ai-brief.md">the one-page summary</a> instead. An assistant can be wrong about a young protocol, so treat its answer as a starting point and check it against the <a href="specification.html">specification</a>.</p>
 <p>To let an MCP client (a coding assistant, a desktop chat app) verify and inspect ATEP messages, add the read-only server. It holds no keys and signs nothing:</p>
