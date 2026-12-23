@@ -15,7 +15,7 @@ Pre-releases are published under the `alpha` dist-tag. Node 20 or later.
 
 **Read-only. No signing, no key handling.** The server never signs anything, never generates or stores keys, and refuses any request that carries private keys or seeds. Because it holds no recipient key, it cannot open encrypted envelopes (tag 96); it verifies signed trust documents (attestations, revocation lists, checkpoints) and other plaintext-signed envelopes, and says so clearly when given an encrypted one.
 
-Keywords: autonomy, robot fleet, trust, attestation, post-quantum, COSE, MCP, A2A, ROS 2.
+Keywords: trust, attestation, post-quantum, COSE, MCP, A2A, ROS 2, network security.
 
 ## Build from the repository
 

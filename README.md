@@ -13,7 +13,7 @@ Any party that can hold keys can use it: software, services, devices, vehicles, 
 * In Practice, in plain language: https://atep.dev/in-practice.html (what ATEP changes for network communications, and what it does not do)
 * Specification: [`spec/ATEP-Specification-Draft-10.md`](spec/ATEP-Specification-Draft-10.md) (Draft 10, the current working draft: the core, with the robotics profile ATEP-R and the group profile ATEP-N in `spec/profiles/`; Drafts 07, 08 and 09 stay in `spec/` unchanged)
 * Test vectors: [`vectors/`](vectors/README.md), 591 vectors in 30 categories
-* Browser tools: the Key Lab (make a test identity) and the Envelope Creator are a separate project outside this repository, to be offered as single downloadable HTML files with versions. The site has no demos.
+* Browser tool: the Key Lab (make a test identity, seal and open an envelope on your own device) is a single downloadable HTML file with a published checksum, https://atep.dev/keylab.html. Its source is the separate repository https://github.com/atepdev/atep-keylab.
 * Site: https://atep.dev (the site sources are in `site/`)
 
 ## Install (experimental alpha)
