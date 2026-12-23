@@ -372,3 +372,17 @@ test("atep.dev: every path gets the strict Content-Security-Policy (no WebAssemb
     assert.ok(r.headers.get("strict-transport-security"));
   } finally { s.close(); }
 });
+
+test("atep.dev: downloads are served as binary, so nothing treats them as HTML, and the bytes match their checksum", async () => {
+  const { s, base } = await start("atep.dev");
+  try {
+    const r = await get(base, "/downloads/atep-keylab-0.1.0-alpha.7.html", plain);
+    assert.equal(r.status, 200);
+    assert.equal(r.headers.get("content-type"), "application/octet-stream");
+    assert.match(r.headers.get("content-disposition"), /^attachment/);
+    const body = Buffer.from(await r.arrayBuffer());
+    const sums = await (await get(base, "/downloads/SHA256SUMS", plain)).text();
+    const crypto = await import("node:crypto");
+    assert.ok(sums.startsWith(crypto.createHash("sha256").update(body).digest("hex")));
+  } finally { s.close(); }
+});

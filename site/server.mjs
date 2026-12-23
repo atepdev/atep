@@ -177,7 +177,9 @@ export function createServer(site, env = process.env) {
       return notFound();
     }
     const ext = path.extname(file).toLowerCase();
-    const type = TYPES[ext] || "application/octet-stream";
+    // Files under downloads/ are sent byte for byte as binary: a proxy that rewrites HTML (for example one that adds
+    // meta tags) must not touch a file whose published checksum people verify.
+    const type = rel.startsWith("downloads/") ? "application/octet-stream" : (TYPES[ext] || "application/octet-stream");
     const etag = `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
     const headers = { ...headersFor(`/${rel}`), "Content-Type": type, ETag: etag, "Last-Modified": stat.mtime.toUTCString(), Vary: negotiated ? "Accept, Accept-Encoding" : "Accept-Encoding" };
     if (req.headers["if-none-match"] === etag) return send(req, res, 304, headers);
