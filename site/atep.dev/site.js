@@ -65,3 +65,19 @@
   });
   if (location.hash === "#envelope") go();
 })();
+
+// Tables: on a narrow screen each row becomes a small card, with the column name above each value. Without
+// JavaScript the table scrolls sideways instead.
+(function () {
+  document.querySelectorAll(".tablewrap table").forEach(function (t) {
+    var heads = t.querySelectorAll("thead th");
+    if (!heads.length) return;
+    var names = Array.prototype.map.call(heads, function (h) { return h.textContent.trim(); });
+    t.querySelectorAll("tbody tr").forEach(function (tr) {
+      Array.prototype.forEach.call(tr.children, function (cell, i) {
+        if (i > 0 && names[i]) cell.setAttribute("data-label", names[i]);
+      });
+    });
+    t.classList.add("stackable");
+  });
+})();
