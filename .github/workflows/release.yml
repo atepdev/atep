@@ -198,6 +198,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
       - run: node site/build-claims.mjs --check
       - run: node site/build-sitemap.mjs --check
+      - run: node site/build-spec.mjs --check
       - run: node site/check.mjs
       - run: node --test site/server.test.mjs
       - run: scripts/ci/no-em-dashes.sh

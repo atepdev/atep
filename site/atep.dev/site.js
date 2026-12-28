@@ -121,3 +121,24 @@
     t.classList.add("stackable");
   });
 })();
+
+// Specification: mark the section being read in the contents list; on a narrow screen the list starts closed.
+(function () {
+  var toc = document.getElementById("toc");
+  if (!toc) return;
+  var narrow = matchMedia("(max-width: 62rem)");
+  if (narrow.matches) toc.open = false;
+  var links = Array.prototype.slice.call(toc.querySelectorAll("a"));
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  toc.addEventListener("click", function (e) { if (e.target.closest("a") && narrow.matches) toc.open = false; });
+  function mark() {
+    var at = -1;
+    heads.forEach(function (h, i) { if (h.getBoundingClientRect().top < innerHeight * 0.3) at = i; });
+    links.forEach(function (a, i) {
+      if (i === at) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  addEventListener("scroll", mark, { passive: true });
+  mark();
+})();
