@@ -97,6 +97,13 @@ function checkScenarios(html, rel) {
   }
 }
 
+// The home page's suite text: every variant set is complete, and ATEP-2 and ATEP-3 are said to be unreleased.
+function checkSuites(html, rel) {
+  for (const n of [1, 2, 3]) if (!new RegExp(`<dl class="suite-facts" data-s="${n}"`).test(html)) err(`${rel}: no facts for ATEP-${n}`);
+  if ((html.match(/Pending alpha release/g) || []).length < 3) err(`${rel}: ATEP-2 and ATEP-3 must be marked "Pending alpha release"`);
+  if (/CNSA|FIPS[- ]?140|compliant/i.test(html)) err(`${rel}: a compliance claim`);
+}
+
 function checkHtml(file, siteRoot) {
   const html = read(file);
   const rel = path.relative(here, file);
@@ -132,6 +139,7 @@ function checkHtml(file, siteRoot) {
   if (relInSite === "specification.html") for (const t of ["claims/", "vectors.html", "profiles.html", "governance.html", "security.html"]) if (!new RegExp(`<a [^>]*href="${t.replace(".", "\\.")}"`).test(html)) err(`${rel}: no link to ${t} (they are not in the main nav)`);
   if (relInSite === "in-practice.html") checkInPractice(html, rel);
   if (relInSite === "scenarios.html") checkScenarios(html, rel);
+  if (relInSite === "index.html") checkSuites(html, rel);
   for (const img of html.matchAll(/<img\b[^>]*>/g)) if (!/\salt=/.test(img[0])) err(`${rel}: img without alt`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     nLd++;

@@ -297,3 +297,19 @@ main > .cta { justify-content: flex-start; }
   .spec-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .toc details { position: static; max-height: none; border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.6rem 1rem; }
 }
+
+/* Cryptographic suite: elements marked data-s="1", "2 3" and so on show for those suites (ATEP-1 by default) */
+:root:not([data-suite="2"]):not([data-suite="3"]) [data-s]:not([data-s~="1"]),
+:root[data-suite="2"] [data-s]:not([data-s~="2"]),
+:root[data-suite="3"] [data-s]:not([data-s~="3"]) { display: none; }
+.suite-pick { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem; margin: 1.25rem 0 0.75rem; }
+.suite-pick span { font-weight: 600; }
+.suite-pick button { font: inherit; color: var(--text); background: var(--raised); border: 1px solid var(--border); border-radius: 999px; padding: 0.3rem 1rem; cursor: pointer; }
+.suite-pick button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.hero .suite-pick button:not([aria-pressed="true"]) { background: #14161a; color: #e7e5ea; border-color: #343840; }
+.hero .suite-pending { background: #111a22; border-color: #2b2e35; border-left-color: #17b5f1; max-width: 52rem; margin-inline: auto; }
+.suite-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.6rem; max-width: 62rem; margin: 0.75rem auto 1.5rem; text-align: center; }
+.suite-facts div { border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.45rem 0.6rem; }
+.hero .suite-facts div { border-color: #2b2e35; }
+.suite-facts dt { font-size: 0.82rem; color: var(--muted); }
+.suite-facts dd { margin: 0; font-weight: 600; }

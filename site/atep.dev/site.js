@@ -142,3 +142,36 @@
   addEventListener("scroll", mark, { passive: true });
   mark();
 })();
+
+// Suite selector (home page), and a notice on pages that describe ATEP-1 only.
+(function () {
+  var root = document.documentElement, box = document.getElementById("suites");
+  var buttons = box ? box.querySelectorAll("[data-pick]") : [];
+  function current() { return root.getAttribute("data-suite") || "1"; }
+  function choose(n) {
+    if (n === "1") root.removeAttribute("data-suite");
+    else root.setAttribute("data-suite", n);
+    try { localStorage.setItem("suite", n); } catch (e) {}
+    if (/[?&]suite=/i.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
+    mark();
+  }
+  function mark() {
+    Array.prototype.forEach.call(buttons, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-pick") === current())); });
+  }
+  Array.prototype.forEach.call(buttons, function (b) { b.addEventListener("click", function () { choose(b.getAttribute("data-pick")); }); });
+  if (box) { box.hidden = false; mark(); }
+  var main = document.querySelector("main[data-suite-note]");
+  if (!main || current() === "1") return;
+  var note = document.createElement("div");
+  note.className = "note";
+  var p = document.createElement("p");
+  p.textContent = "You chose ATEP-" + current() + ", which is pending alpha release. This page describes ATEP-1. ";
+  var back = document.createElement("button");
+  back.type = "button";
+  back.className = "chip";
+  back.textContent = "Switch to ATEP-1";
+  back.addEventListener("click", function () { choose("1"); note.remove(); });
+  p.appendChild(back);
+  note.appendChild(p);
+  main.insertBefore(note, main.firstChild);
+})();
