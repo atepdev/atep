@@ -55,6 +55,7 @@
   <nav aria-label="Main">
       <a href="index.html" aria-current="page">Overview</a>
       <a href="in-practice.html">In Practice</a>
+      <a href="scenarios.html">Scenarios</a>
       <a href="specification.html">Specification</a>
       <a href="dev.html">Dev</a>
       <a href="about.html">About</a>
@@ -182,7 +183,7 @@
 <div class="claim"><h2>Offline identification and verification</h2><p>A party can identify and verify another with no internet connection, registry or central server.</p></div>
 </div>
 </div>
-<p class="plain">New to this? <a href="in-practice.html">ATEP In Practice</a> explains in plain language what it changes for network communications, with eleven scenarios that illustrate how the protocol behaves.</p>
+<p class="plain">New to this? <a href="in-practice.html">ATEP In Practice</a> explains in plain language what it changes for network communications, with <a href="scenarios.html">eleven scenarios</a> that illustrate how the protocol behaves.</p>
 <p class="lead">ATEP is an open, quantum-safe protocol for protecting network communications. Every signature and key exchange pairs a classical algorithm with a NIST post-quantum standard (Ed25519 with ML-DSA-65 from FIPS 204, X25519 with ML-KEM-768 from FIPS 203) and both halves must hold, so protection is designed to hold against future quantum computers and against a flaw in either half. A signed and encrypted envelope lets one party prove to another who produced a piece of data, that it was not altered, and which third-party certifications the producer holds. It also works offline: a party can identify and verify another with no internet connection, registry or central server, because an identity is a hash of the sender's public keys and the receiver checks everything against keys, revocation lists and log checkpoints it has already cached, in milliseconds. It rides on any carrier (MCP, A2A, MQTT, ROS 2, HTTP, files) and replaces none of them. Quantum-safe here means finalized NIST standards in a hybrid construction.</p>
 <p><strong>Any party that holds keys.</strong> Software, services, devices, vehicles, vessels, stations, organizations, and clients operated by people can all use ATEP. &ldquo;Agent&rdquo; in the specification is a technical term for that key-holding party. Profiles say what a payload means for a domain: ATEP-R is one, for robotics. ATEP certifies agents and organizations, never individuals (<a href="specification.html">specification</a>, section 16).</p>
 <div class="note"><p><strong>Status.</strong> Working draft (Draft 10, the current draft), not an Internet-Draft or a standard; its media types and some labels are provisional. Drafts 07, 08 and 09 are the earlier public drafts, unchanged. Rust passes all 591 shared test vectors, and JavaScript and Python pass the 570 they can run (21 need a log or a monitor and are skipped by name). Experimental 0.1.0-alpha packages are on crates.io, npm and PyPI. The latest, 0.1.0-alpha.7, implements the working Draft 10 as it is in this repository. <a href="dev.html#install">Which release implements which draft</a>.</p></div>

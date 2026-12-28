@@ -30,7 +30,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "ATEP In Practice",
-  "description": "What the Agnostic Trust Envelope Protocol changes for network communications, explained in plain language with eleven illustrated scenarios.",
+  "description": "What the Agnostic Trust Envelope Protocol changes for network communications, explained in plain language with links to illustrated scenarios.",
   "url": "https://atep.dev/in-practice.html",
   "inLanguage": "en",
   "datePublished": "2026-10-02",
@@ -55,6 +55,7 @@
   <nav aria-label="Main">
       <a href="index.html">Overview</a>
       <a href="in-practice.html" aria-current="page">In Practice</a>
+      <a href="scenarios.html">Scenarios</a>
       <a href="specification.html">Specification</a>
       <a href="dev.html">Dev</a>
       <a href="about.html">About</a>
@@ -70,44 +71,9 @@
 <h2 id="problem">The problem</h2>
 <p>Systems from different makers have no shared, open way to prove three things: who sent a message, that it was not changed on the way, and that the sender is certified for what it is asking. In practice, each vendor tends to build its own closed version of this, these rarely work across vendors, and many assume a working internet connection. To our knowledge, no open, vendor-neutral standard combines these today (see the <a href="https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-10.md#18-related-work-and-positioning">related-work section of the specification</a>).</p>
 
-<h2 id="scenarios">Eleven scenarios</h2>
-<div id="scenarios-body">
-<p class="fine"><strong>Illustrations of how the protocol behaves, not case studies: no deployment is described.</strong> Each has a link to the section of the specification that defines the behavior.</p>
-<div class="grid scenarios">
-<section class="card"><h3>A site with its network down</h3>
-<p>Systems from three organizations share one site, such as a plant, a branch office or a ship. <strong>Without ATEP</strong>, a check that depends on a cloud service stops working when the network does, and the systems either stall or trust more than they should. <strong>With ATEP</strong>, they verify each other from keys and certificates saved earlier and keep working, even while the central service is unreachable. A message from a sender nobody holds a certificate for is refused. This holds while their revocation lists are fresh; once a list is past its update time, a check that needs a fresh list fails until a new one arrives.</p>
-<p class="spec"><a href="https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-10.md#10-verification-algorithm">Spec: sections 3, 8 and 10</a></p></section>
-<section class="card"><h3>A device is offered an update</h3>
-<p>A device receives a software update from a sender it has never seen. <strong>Without ATEP</strong>, whether it accepts depends on how well that vendor's own update channel is guarded. <strong>With ATEP</strong>, a receiver can require that the sender holds a maintenance certificate from a certifier the receiver trusts. This sender holds none, so the device declines the update and carries on as it was. A profile can fix such rules for a domain: ATEP-R does it for robot commands.</p>
-<p class="spec"><a href="https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-10.md#17-profiles">Spec: section 17</a></p></section>
-<section class="card"><h3>A remote site with patchy connectivity</h3>
-<p>A machine at a remote site is online for a few minutes a day. <strong>Without ATEP</strong>, proving that a sender holds a certification usually means asking someone over the internet. <strong>With ATEP</strong>, the certificate travels with the message and is checked on the machine against issuer keys saved earlier. It works with the last revocation list it has. If that list is too old, it fails closed for anything that depends on a fresh one.</p>
-<p class="spec"><a href="https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-10.md#8-revocation">Spec: sections 7, 8 and 10</a></p></section>
-<section class="card"><h3>A compromised key</h3>
-<p>The keys of one device or service are stolen. <strong>Without ATEP</strong>, each vendor system has its own way to cut it off, if any. <strong>With ATEP</strong>, the issuer publishes one signed revocation list, and receivers that get it reject that identity's messages from the revocation time on. Receivers that have not yet received it do not know.</p>
-<p class="spec"><a href="https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-10.md#8-revocation">Spec: section 8</a></p></section>
-<section class="card"><h3>AI agents handing work to each other</h3>
-<p>An agent passes a result to another agent. <strong>Without ATEP</strong>, the receiver knows little beyond the channel the text arrived on. <strong>With ATEP</strong>, the receiving agent can tell which agent produced the result and that it was not altered on the way. The protocol treats the content as data, never as instructions. ATEP does not make the content true or safe; it makes its origin checkable, so the receiver can handle it accordingly.</p>
-<p class="spec"><a href="https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-10.md#11-security-considerations">Spec: section 11</a></p></section>
-<section class="card"><h3>Satellites from different operators sharing a relay network</h3>
-<p>Operators of different satellites want to relay each other's traffic. <strong>Without ATEP</strong>, each pair of operators arranges its own trust, and a relay has little to check beyond the link a message arrived on. <strong>With ATEP</strong>, messages are signed and encrypted end to end: a relay carries them but cannot read or change them, and the receiving satellite checks, from keys it holds already, who sent one and whether a certifier it trusts allows that sender to give it. A compromised operator is cut off by a revocation list once satellites receive it. ATEP does not stop jamming or delay. This is a sketch, not a deployed system, and no space engineer has reviewed it (see the <a href="https://github.com/atepdev/atep/blob/main/docs/space-links.md">design note</a>).</p>
-<p class="spec"><a href="https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-10.md#7-attestations">Spec: sections 7, 8 and 10</a></p></section>
-<section class="card"><h3>One message, three kinds of link</h3>
-<p>A message has to get from an operator to a machine, and on the way it crosses the internet, then a radio link, then a technician carries the rest on a memory stick. <strong>Without ATEP</strong>, each hop has its own protection, and the trust ends wherever one link hands over to the next. <strong>With ATEP</strong>, the message is one sealed package of bytes. It checks out the same way at the far end whichever links it crossed, because nothing in it depends on how it travelled.</p>
-<p class="spec"><a href="https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-10.md#5-message-and-envelope-format">Spec: section 5</a></p></section>
-<section class="card"><h3>Readings, photos and plain text from one sender</h3>
-<p>A single sender sends a sensor reading, a camera image and a short text note. <strong>Without ATEP</strong>, each kind of message needs its own way of proving where it came from, and many have none. <strong>With ATEP</strong>, all three are wrapped the same way. The receiver learns who sent each one and that it was not changed, without ATEP needing to understand what is inside. What the content means, and what to do about it, is left to the receiver.</p>
-<p class="spec"><a href="https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-10.md#5-message-and-envelope-format">Spec: section 5</a></p></section>
-<section class="card"><h3>A relay that passes messages along without opening them</h3>
-<p>A satellite, a gateway or a radio mast carries traffic for several parties. <strong>Without ATEP</strong>, it either cannot tell which traffic is for its own parties, or it has to open everything to find out. <strong>With ATEP</strong>, an encrypted message shows who it is addressed to on the outside. The host sends its own parties' messages to them, and forwards everything else untouched. It never sees who sent a message or what is in it. This is a design note, not yet part of the specification, and has not been built or tested.</p>
-<p class="spec"><a href="https://github.com/atepdev/atep/blob/main/docs/hosts-and-relays.md">Design note: hosts and relays</a></p></section>
-<section class="card"><h3>A two-floor business separating its traffic</h3>
-<p>A company on two floors, say finance upstairs and operations downstairs, already has switches, VLANs and a firewall, and wants the two floors to share just what they should. <strong>Without ATEP</strong>, separation depends on the network: whoever gets onto a floor's network, or a misconfigured rule, can reach the other floor's systems, and a message inside the building carries no proof of who sent it. <strong>With ATEP</strong>, the company layers it over what it has. Each system on each floor gets its own identity, and the company acts as its own certifier, issuing a certificate that names the floor. A system that accepts requests from the other floor requires that certificate, and messages between floors are signed and encrypted, so a device that merely joins the network can neither read them nor pass for a sender. When someone leaves or a machine is lost, the company revokes that identity once. The existing network stays in place, ATEP does not replace it, and the company chooses which keys and certifiers each receiver trusts; no outside service is needed.</p>
-<p class="spec"><a href="https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-10.md#7-attestations">Spec: sections 7, 8 and 10</a></p></section>
-<section class="card"><h3>Writing to someone when you have just their ID</h3>
-<p>You have the ID of another agent and want to send it a private message. <strong>Without ATEP</strong>, you would look it up in someone's directory and have to trust the directory. <strong>With ATEP</strong>, the ID is a fingerprint of the agent's public keys, so it is not enough to write to them: you also need the keys themselves. You can get them from the agent, from an earlier message or from a service they point to, from anyone at all, and check them against the ID. If they match, they are the right keys, and no directory has to be trusted.</p>
-<p class="spec"><a href="https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-10.md#4-identity">Spec: section 4</a></p></section>
-</div>
+<h2 id="scenarios">Scenarios</h2>
+<p>The table sums up eleven situations. Each is described, with a link to the specification, on the <a href="scenarios.html">Scenarios page</a>.</p>
+<p class="fine"><strong>Illustrations of how the protocol behaves, not case studies: no deployment is described.</strong></p>
 
 <div class="tablewrap"><table class="compare">
 <caption>Without ATEP and with ATEP</caption>
@@ -125,7 +91,6 @@
 <tr><th scope="row">A business separates its floors</th><td>Separation rests on the network; a message inside the building proves nothing about its sender</td><td>Each system has its own identity, the company certifies the floor, receivers require it, and one revocation cuts off a lost machine; the existing network stays</td></tr>
 <tr><th scope="row">Writing to someone known by ID alone</th><td>Trust a directory to supply their keys</td><td>Get the keys from anyone and check them against the ID</td></tr>
 </tbody></table></div>
-</div>
 
 <div class="note words">
 <h2 id="words">Words used here</h2>

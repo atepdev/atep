@@ -57,7 +57,7 @@ const idsOf = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((x) =>
 // The plain-language page: nav order, wording rules, the illustration disclaimer, diagram accessibility, no inline style or script.
 function checkInPractice(html, rel) {
   const nav = [...(/<nav aria-label="Main">([\s\S]*?)<\/nav>/.exec(html)?.[1] || "").matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1].replace(/<span class="sr-only">[^<]*<\/span>/g, "").replace(/<[^>]+>/g, "").trim()).join("|");
-  const want = "Overview|In Practice|Specification|Dev|About|Key Lab";
+  const want = "Overview|In Practice|Scenarios|Specification|Dev|About|Key Lab";
   if (nav !== want) err(`${rel}: nav order is ${nav}, expected ${want}`);
   if (!/<a [^>]*href="in-practice\.html" aria-current="page"/.test(html)) err(`${rel}: nav lacks aria-current on In Practice`);
   const main = (/<main[\s\S]*<\/main>/.exec(html) || [""])[0];
@@ -70,15 +70,31 @@ function checkInPractice(html, rel) {
   if (!/To our knowledge, no open, vendor-neutral standard combines these today/.test(text)) err(`${rel}: missing the hedged positioning sentence`);
   if (!/#18-related-work-and-positioning/.test(html)) err(`${rel}: no link to the related-work section`);
   for (const w of ["Envelope", "Attestation", "Certifier", "Revocation list", "Offline verification"]) if (!new RegExp(`<dt>${w}</dt>`).test(html)) err(`${rel}: Words box lacks ${w}`);
-  if ((html.match(/<section class="card"><h3>/g) || []).length < 11) err(`${rel}: expected 6 point cards and 5 scenario cards`);
-  if ((html.match(/class="spec"/g) || []).length !== 11) err(`${rel}: each of the eleven scenarios needs a Spec link`);
   const svgs = [...html.matchAll(/<svg\b[\s\S]*?<\/svg>/g)].map((m) => m[0]);
   if (svgs.length < 1) err(`${rel}: no diagram`);
   for (const v of svgs) if (!/role="img"/.test(v) || !/<title\b/.test(v) || !/<desc\b/.test(v)) err(`${rel}: an svg lacks role=img, title or desc`);
   if (!/<ol class="alt"/.test(html)) err(`${rel}: no text alternative list under the diagram`);
   if (!/<th scope="row">/.test((/<table class="compare">[\s\S]*?<\/table>/.exec(html) || [""])[0])) err(`${rel}: Without/With table missing`);
   const words = text.replace(/\s+/g, " ").trim().split(" ").length;
-  if (words < 900 || words > 2600) err(`${rel}: ${words} words (expected about 900 to 1400 of prose plus tables)`);
+  if (words < 600 || words > 2600) err(`${rel}: ${words} words (expected at least 600 of prose plus tables)`);
+}
+
+// The scenarios page: disclaimer, wording rules, and every scenario with a unique id, a self link, tags and a Spec link.
+function checkScenarios(html, rel) {
+  const main = (/<main[\s\S]*<\/main>/.exec(html) || [""])[0];
+  const text = main.replace(/<[^>]+>/g, " ");
+  if (!/<a [^>]*href="scenarios\.html" aria-current="page"/.test(html)) err(`${rel}: nav lacks aria-current on Scenarios`);
+  if (!/Illustrations of how the protocol behaves, not case studies: no deployment is described\./.test(text)) err(`${rel}: missing the scenarios disclaimer`);
+  if (/\b(first|only)\b/i.test(text)) err(`${rel}: uses "first" or "only" (needs the related-work hedge; reword)`);
+  if (/quantum-proof|unbreakable|revolutionary/i.test(text)) err(`${rel}: overclaiming wording`);
+  const cards = [...html.matchAll(/<section class="card scenario"[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
+  if (cards.length < 11) err(`${rel}: expected at least 11 scenarios, found ${cards.length}`);
+  for (const c of cards) {
+    const id = /^<section class="card scenario" id="([a-z0-9-]+)">/.exec(c)?.[1];
+    if (!id || !c.includes(`<h3><a href="#${id}">`)) err(`${rel}: a scenario lacks an id or a self link`);
+    if (!/<ul class="tags" aria-label="Tags">(<li>[^<]+<\/li>)+<\/ul>/.test(c)) err(`${rel}: scenario ${id} has no tags`);
+    if (!/class="spec"/.test(c)) err(`${rel}: scenario ${id} has no Spec link`);
+  }
 }
 
 function checkHtml(file, siteRoot) {
@@ -115,6 +131,7 @@ function checkHtml(file, siteRoot) {
   if (relInSite === "404.html" && !/<a [^>]*href="\/in-practice\.html"[^>]*>In Practice<\/a>/.test(html)) err(`${rel}: no In Practice link in the nav`);
   if (relInSite === "specification.html") for (const t of ["claims/", "vectors.html", "profiles.html", "governance.html", "security.html"]) if (!new RegExp(`<a [^>]*href="${t.replace(".", "\\.")}"`).test(html)) err(`${rel}: no link to ${t} (they are not in the main nav)`);
   if (relInSite === "in-practice.html") checkInPractice(html, rel);
+  if (relInSite === "scenarios.html") checkScenarios(html, rel);
   for (const img of html.matchAll(/<img\b[^>]*>/g)) if (!/\salt=/.test(img[0])) err(`${rel}: img without alt`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     nLd++;

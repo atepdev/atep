@@ -33,23 +33,63 @@
   });
 })();
 
-// In Practice: the scenarios stay hidden behind a "Show Scenarios" button. Without script they all show.
+// Scenarios: search box and tag filter. Every word typed must appear in the title, text or tags. ?q= and ?tag=
+// make a search linkable. Without script all scenarios show.
 (function () {
-  var h = document.getElementById("scenarios"), body = document.getElementById("scenarios-body");
-  if (!h || !body) return;
-  var btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "scen-btn";
-  btn.setAttribute("aria-controls", "scenarios-body");
-  function set(open) {
-    body.hidden = !open;
-    btn.setAttribute("aria-expanded", String(open));
-    btn.textContent = open ? "Hide Scenarios" : "Show Scenarios";
+  var finder = document.getElementById("finder"), q = document.getElementById("scen-q");
+  if (!finder || !q) return;
+  var chips = document.getElementById("scen-chips"), count = document.getElementById("scen-count");
+  var cards = Array.prototype.map.call(document.querySelectorAll(".card.scenario"), function (el) {
+    var tags = Array.prototype.map.call(el.querySelectorAll(".tags li"), function (li) { return li.textContent; });
+    var text = Array.prototype.map.call(el.querySelectorAll("h3, p:not(.spec), .tags li"), function (n) { return n.textContent; }).join(" ").toLowerCase();
+    return { el: el, tags: tags, text: text };
+  });
+  var all = [];
+  cards.forEach(function (c) { c.tags.forEach(function (t) { if (all.indexOf(t) < 0) all.push(t); }); });
+  all.sort(function (a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; });
+  var tag = "";
+  function button(label, value, parent) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = label;
+    b.setAttribute("data-tag", value);
+    b.addEventListener("click", function () {
+      tag = tag === value ? "" : value;
+      apply();
+      if (parent !== chips) finder.scrollIntoView({ block: "start" });
+    });
+    parent.appendChild(b);
   }
-  h.textContent = "";
-  h.appendChild(btn);
-  btn.addEventListener("click", function () { set(body.hidden); });
-  set(location.hash === "#scenarios");
+  all.forEach(function (t) { button(t, t, chips); });
+  cards.forEach(function (c) {
+    c.el.querySelectorAll(".tags li").forEach(function (li) {
+      var t = li.textContent;
+      li.textContent = "";
+      button(t, t, li);
+    });
+  });
+  function apply() {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+    cards.forEach(function (c) {
+      var ok = (!tag || c.tags.indexOf(tag) >= 0) && words.every(function (w) { return c.text.indexOf(w) >= 0; });
+      c.el.hidden = !ok;
+      if (ok) shown++;
+    });
+    document.querySelectorAll(".chip").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-tag") === tag)); });
+    count.textContent = shown ? "Showing " + shown + " of " + cards.length : "No scenario matches. Clear the search or the tag.";
+    var p = new URLSearchParams();
+    if (q.value) p.set("q", q.value);
+    if (tag) p.set("tag", tag);
+    var qs = p.toString();
+    history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+  }
+  var start = new URLSearchParams(location.search);
+  q.value = start.get("q") || "";
+  if (all.indexOf(start.get("tag")) >= 0) tag = start.get("tag");
+  q.addEventListener("input", apply);
+  finder.hidden = false;
+  apply();
 })();
 
 // Home page: the envelope in the hero diagram opens the extended info and scrolls to the envelope picture.
