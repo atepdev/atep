@@ -196,6 +196,7 @@ const run = (script, label) => {
 if (exists(path.join(here, "..", "rust/atep-log/data/claims.json"))) run("build-claims.mjs", "claim pages");
 else err("rust/atep-log/data/claims.json not found (claim pages cannot be checked)");
 run("build-sitemap.mjs", "sitemap.xml");
+run("build-assets.mjs", "asset versions in the pages");
 run("build-spec.mjs", "specification.html");
 
 // The site-wide CSP stays strict: no 'wasm-unsafe-eval' anywhere (the site has no WebAssembly page).

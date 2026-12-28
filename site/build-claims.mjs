@@ -10,6 +10,7 @@
 // claims/<name>.html and claims/<name>.json. The JSON mirrors what the reference log returns for GET /v1/claims/<claim>
 // (rust/docs/log-api.md); the only difference is `links`: the log's `api` member is left out because this host has no
 // /v1 routes, `directory` is /claims/ here, and a `json` member is added (clients ignore unknown members).
+import { stamp } from "./asset-version.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -287,10 +288,10 @@ ${groups.map(table).join("\n")}`;
 
 // ---------------------------------------------------------------- write or check
 const out = new Map();
-out.set("index.html", indexPage());
+out.set("index.html", stamp(indexPage()));
 out.set("index.json", JSON.stringify(indexJson(), null, 2) + "\n");
 for (const c of claims) {
-  out.set(`${c.name}.html`, claimPage(c));
+  out.set(`${c.name}.html`, stamp(claimPage(c)));
   out.set(`${c.name}.json`, JSON.stringify(definitionJson(c), null, 2) + "\n");
 }
 const BAD = [String.fromCharCode(0x2014), String.fromCharCode(0x2013)];
