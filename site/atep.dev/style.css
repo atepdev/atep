@@ -327,3 +327,9 @@ main > .cta { justify-content: flex-start; }
   :root.js header.site nav.open a { padding: 0.65rem 0.25rem; border-bottom: 1px solid #23262c; }
   :root.js header.site nav.open a[aria-current="page"] { border-bottom-color: #17b5f1; }
 }
+@media (max-width: 640px) {
+  .suite-pick { flex-wrap: nowrap; gap: 0.3rem; }
+  .suite-pick span { font-size: 0.9rem; }
+  .suite-pick button { font-size: 0.9rem; padding: 0.3rem 0.6rem; white-space: nowrap; }
+}
+@media (max-width: 360px) { .suite-pick span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
