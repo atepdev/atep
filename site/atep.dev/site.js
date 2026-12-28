@@ -175,3 +175,27 @@
   note.appendChild(p);
   main.insertBefore(note, main.firstChild);
 })();
+
+// Narrow screens: the navigation folds behind a "Menu" button. Without script the links always show.
+(function () {
+  var header = document.querySelector("header.site"), nav = header && header.querySelector("nav"), theme = document.getElementById("theme");
+  if (!nav || !theme) return;
+  nav.id = "site-nav";
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "menu-btn";
+  btn.textContent = "Menu";
+  btn.setAttribute("aria-controls", "site-nav");
+  function set(open) {
+    nav.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    header.classList.toggle("menu-open", open);
+  }
+  set(false);
+  header.insertBefore(btn, theme);
+  btn.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("open")) { set(false); btn.focus(); }
+  });
+})();

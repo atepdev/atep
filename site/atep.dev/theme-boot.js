@@ -7,3 +7,5 @@ try {
   var n = (u && u[1]) || localStorage.getItem("suite");
   if (n === "2" || n === "3") document.documentElement.setAttribute("data-suite", n);
 } catch (e) {}
+// Marks that script runs, so a narrow screen can fold the navigation away before first paint (site.js adds the button).
+document.documentElement.classList.add("js");

@@ -314,3 +314,16 @@ main > .cta { justify-content: flex-start; }
 .suite-facts dt { font-size: 0.82rem; color: var(--muted); }
 .suite-facts dd { margin: 0; font-weight: 600; }
 .video-slot { aspect-ratio: 16 / 9; background: #000; border-radius: 0.4rem; margin: 0 0 0.9rem; display: flex; align-items: center; justify-content: center; color: #a9abb3; font-size: 0.85rem; }
+/* Narrow screens: a Menu button beside the theme button opens the links as a list */
+.menu-btn { display: none; }
+@media (max-width: 640px) {
+  header.site { gap: 0.5rem; }
+  .menu-btn { display: inline-block; margin-left: auto; font: inherit; font-size: 0.92rem; background: #14161a; color: #e7e5ea; border: 1px solid #343840; border-radius: 0.4rem; padding: 0.35rem 0.8rem; cursor: pointer; }
+  .menu-btn[aria-expanded="true"] { border-color: #17b5f1; }
+  :root.js header.site #theme { display: none; }
+  :root.js header.site.menu-open #theme { display: block; order: 4; width: 100%; margin: 0.25rem 0; padding: 0.55rem; }
+  :root.js header.site nav { display: none; }
+  :root.js header.site nav.open { display: flex; flex-direction: column; gap: 0; order: 3; flex: 1 1 100%; text-align: left; }
+  :root.js header.site nav.open a { padding: 0.65rem 0.25rem; border-bottom: 1px solid #23262c; }
+  :root.js header.site nav.open a[aria-current="page"] { border-bottom-color: #17b5f1; }
+}
