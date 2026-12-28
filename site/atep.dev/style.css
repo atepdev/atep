@@ -313,3 +313,4 @@ main > .cta { justify-content: flex-start; }
 .hero .suite-facts div { border-color: #2b2e35; }
 .suite-facts dt { font-size: 0.82rem; color: var(--muted); }
 .suite-facts dd { margin: 0; font-weight: 600; }
+.video-slot { aspect-ratio: 16 / 9; background: #000; border-radius: 0.4rem; margin: 0 0 0.9rem; display: flex; align-items: center; justify-content: center; color: #a9abb3; font-size: 0.85rem; }
