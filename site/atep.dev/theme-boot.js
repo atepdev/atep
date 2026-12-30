@@ -1,5 +1,5 @@
-// Runs in <head> before first paint: apply the stored theme choice. Without one, the theme is light.
-try { var t = localStorage.getItem("theme"); document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light"); } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+// Runs in <head> before first paint: apply the stored theme choice. Without one, the theme is dark.
+try { var t = localStorage.getItem("theme"); document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark"); } catch (e) { document.documentElement.setAttribute("data-theme", "dark"); }
 // The chosen cryptographic suite (ATEP-1 when none): ?suite=ATEP-2 wins and is remembered. Without script, ATEP-1 shows.
 try {
   var u = /[?&]suite=ATEP-([123])(?:&|#|$)/i.exec(location.search);
