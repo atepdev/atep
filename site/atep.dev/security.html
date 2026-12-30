@@ -6,7 +6,7 @@
 <title>ATEP Security policy</title>
 <meta name="description" content="How to report a vulnerability in the ATEP specification or reference implementations, supported versions and scope.">
 <link rel="canonical" href="https://atep.dev/security.html">
-<link rel="stylesheet" href="style.css?v=b0c8fb5397">
+<link rel="stylesheet" href="style.css?v=bf96e6ed11">
 <script src="theme-boot.js?v=7c14192ce3"></script>
 <meta name="theme-color" content="#0c0d0f">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -69,10 +69,10 @@
 <p class="lead">Reports of weaknesses in the specification or the reference implementations are welcome. Use GitHub private vulnerability reporting on the repository (<a href="https://github.com/atepdev/atep/security/advisories/new">report a vulnerability</a>) or email <strong>nathan@airadlabs.com</strong>, with the affected component and version, what you found, and a way to reproduce it. Please do not open a public issue for a vulnerability.</p>
 <div class="note"><p>GitHub private vulnerability reporting is enabled on the repository and is the preferred channel. No PGP key is published yet.</p></div>
 <div class="grid two">
-<section class="card"><h2>Supported</h2><p>Specification Draft 10, the experimental 0.1.0-alpha releases and the reference code on the main branch. Earlier drafts, including Draft 07, are superseded. There is no stable release and no bug bounty.</p></section>
-<section class="card"><h2>In scope</h2><p>Protocol flaws (forgery, replay, downgrade, confusion of envelopes, attestations, revocation lists or log proofs); reference implementations that accept what the vectors reject or the reverse; key or memory handling in the Rust, JavaScript and Python code; log or monitor flaws that hide a forked history.</p></section>
-<section class="card"><h2>Out of scope</h2><p>Examples, denial of service on the plain HTTP reference log daemon, secrets in JavaScript or Python process memory, third party dependency bugs (report upstream), social engineering of issuers.</p></section>
-<section class="card"><h2>Audit status</h2><p>The project has had no external security audit. The post-quantum crates it uses are young. Treat the code as pre-release.</p></section>
+<section class="card"><h2><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg>Supported</h2><p>Specification Draft 10, the experimental 0.1.0-alpha releases and the reference code on the main branch. Earlier drafts, including Draft 07, are superseded. There is no stable release and no bug bounty.</p></section>
+<section class="card"><h2><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 11 2 2 4-4" /> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></svg>In scope</h2><p>Protocol flaws (forgery, replay, downgrade, confusion of envelopes, attestations, revocation lists or log proofs); reference implementations that accept what the vectors reject or the reverse; key or memory handling in the Rust, JavaScript and Python code; log or monitor flaws that hide a forked history.</p></section>
+<section class="card"><h2><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <line x1="9" x2="15" y1="15" y2="9" /></svg>Out of scope</h2><p>Examples, denial of service on the plain HTTP reference log daemon, secrets in JavaScript or Python process memory, third party dependency bugs (report upstream), social engineering of issuers.</p></section>
+<section class="card"><h2><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg>Audit status</h2><p>The project has had no external security audit. The post-quantum crates it uses are young. Treat the code as pre-release.</p></section>
 </div>
 
 </main>

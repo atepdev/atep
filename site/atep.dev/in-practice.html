@@ -6,7 +6,7 @@
 <title>ATEP In Practice</title>
 <meta name="description" content="What ATEP changes for network communications, in plain language: who sent a message, whether it was altered, whether the sender is certified, and how it works offline.">
 <link rel="canonical" href="https://atep.dev/in-practice.html">
-<link rel="stylesheet" href="style.css?v=b0c8fb5397">
+<link rel="stylesheet" href="style.css?v=bf96e6ed11">
 <script src="theme-boot.js?v=7c14192ce3"></script>
 <meta name="theme-color" content="#0c0d0f">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -68,10 +68,10 @@
 <h1>ATEP In Practice</h1>
 <p class="lead">This page explains, without protocol jargon, what ATEP changes for the people who run, build, certify, insure or fund systems that exchange messages over networks, whether the parties are services, devices, organizations, robots or AI agents. The technical detail lives in the <a href="specification.html">specification</a>.</p>
 
-<h2 id="problem">The problem</h2>
+<h2 id="problem"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="M12 8v4" /> <path d="M12 16h.01" /></svg>The problem</h2>
 <p>Systems from different makers have no shared, open way to prove three things: who sent a message, that it was not changed on the way, and that the sender is certified for what it is asking. In practice, each vendor tends to build its own closed version of this, these rarely work across vendors, and many assume a working internet connection. To our knowledge, no open, vendor-neutral standard combines these today (see the <a href="https://github.com/atepdev/atep/blob/main/spec/ATEP-Specification-Draft-10.md#18-related-work-and-positioning">related-work section of the specification</a>).</p>
 
-<h2 id="scenarios">Scenarios</h2>
+<h2 id="scenarios"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg>Scenarios</h2>
 <p>The table sums up eleven situations. Each is described, with a link to the specification, on the <a href="scenarios.html">Scenarios page</a>.</p>
 <p class="fine"><strong>Illustrations of how the protocol behaves, not case studies: no deployment is described.</strong></p>
 
@@ -93,7 +93,7 @@
 </tbody></table></div>
 
 <div class="note words">
-<h2 id="words">Words used here</h2>
+<h2 id="words"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>Words used here</h2>
 <dl>
 <dt>Envelope</dt><dd>A message wrapped so that it is signed, and between agents also encrypted, which lets the receiver check who made it and that it is unchanged.</dd>
 <dt>Attestation</dt><dd>A signed statement by a third party, for example that a named device passed a security review or that a service belongs to a named organization.</dd>
@@ -103,14 +103,14 @@
 </dl>
 </div>
 
-<h2 id="gives">What ATEP gives you</h2>
+<h2 id="gives"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg>What ATEP gives you</h2>
 <div class="grid points">
-<section class="card"><h3>Who sent it</h3><p>Every sender has an identity that is a fingerprint of its own public keys. A receiver can recognize a known sender without looking anything up, and nobody without the matching private keys can sign as that identity.</p></section>
-<section class="card"><h3>Was it altered</h3><p>The sender signs the message, so a change after signing makes the check fail. Messages between agents are also encrypted from sender to receiver, so relays, brokers and base stations carry them without being able to read them.</p></section>
-<section class="card"><h3>Is the sender certified for this</h3><p>Certificates travel with the message, and a receiver can require that the sender holds particular ones. A profile can fix those rules for a domain. In the robotics profile, ATEP-R, every command belongs to one of seven classes and each class needs certificates the sender must hold: see the table below.</p></section>
-<section class="card"><h3>Works offline</h3><p>The checks run on the receiving machine itself. Nothing needs to be fetched at the moment of use, as long as the keys and revocation lists were saved earlier and have not gone stale.</p></section>
-<section class="card"><h3>Cutting off a compromised key</h3><p>An issuer publishes a signed revocation list naming the identity. A receiver learns of a revocation when it next receives the updated list. A receiver whose list is too old fails the checks that depend on a fresh one.</p></section>
-<section class="card"><h3>Quantum-safe</h3><p>Every signature and key exchange pairs a classical algorithm with a NIST post-quantum standard (FIPS 204 and FIPS 203), and both halves must hold. That is why we say quantum-safe, not more.</p></section>
+<section class="card"><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 21a8 8 0 0 1 13.292-6" /> <circle cx="10" cy="8" r="5" /> <path d="m16 19 2 2 4-4" /></svg>Who sent it</h3><p>Every sender has an identity that is a fingerprint of its own public keys. A receiver can recognize a known sender without looking anything up, and nobody without the matching private keys can sign as that identity.</p></section>
+<section class="card"><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="m9 15 2 2 4-4" /></svg>Was it altered</h3><p>The sender signs the message, so a change after signing makes the check fail. Messages between agents are also encrypted from sender to receiver, so relays, brokers and base stations carry them without being able to read them.</p></section>
+<section class="card"><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></svg>Is the sender certified for this</h3><p>Certificates travel with the message, and a receiver can require that the sender holds particular ones. A profile can fix those rules for a domain. In the robotics profile, ATEP-R, every command belongs to one of seven classes and each class needs certificates the sender must hold: see the table below.</p></section>
+<section class="card"><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" /></svg>Works offline</h3><p>The checks run on the receiving machine itself. Nothing needs to be fetched at the moment of use, as long as the keys and revocation lists were saved earlier and have not gone stale.</p></section>
+<section class="card"><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg>Cutting off a compromised key</h3><p>An issuer publishes a signed revocation list naming the identity. A receiver learns of a revocation when it next receives the updated list. A receiver whose list is too old fails the checks that depend on a fresh one.</p></section>
+<section class="card"><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="1" /> <path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5" /> <path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5" /></svg>Quantum-safe</h3><p>Every signature and key exchange pairs a classical algorithm with a NIST post-quantum standard (FIPS 204 and FIPS 203), and both halves must hold. That is why we say quantum-safe, not more.</p></section>
 </div>
 <p>Two further properties. ATEP is carrier-agnostic: an envelope is a string of bytes that is checked the same way whether it travelled over MQTT, ROS 2, HTTP, MCP, A2A or as a file. It is also vendor-neutral: each receiver chooses which certifiers it trusts, and there is no mandatory root authority.</p>
 
@@ -127,7 +127,7 @@
 <tr><th scope="row">maintenance</th><td>firmware, configuration, key rotation</td><td>maintenance authority</td></tr>
 </tbody></table></div>
 
-<h2 id="how">How it fits together</h2>
+<h2 id="how"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <path d="M13 6h3a2 2 0 0 1 2 2v7" /> <path d="M11 18H8a2 2 0 0 1-2-2V9" /></svg>How it fits together</h2>
 <figure class="diagram">
 <svg class="dg dg-wide" viewBox="0 0 960 330" role="img" aria-labelledby="dgw-t dgw-d" xmlns="http://www.w3.org/2000/svg">
 <title id="dgw-t">How an ATEP envelope travels from sender to receiver</title>
@@ -192,7 +192,7 @@
 <li><strong>Cached keys and revocation lists, filled earlier:</strong> the receiver reads these during the check. They must have been saved before the connection was lost.</li>
 </ol>
 
-<h2 id="not">What ATEP does not do</h2>
+<h2 id="not"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <line x1="9" x2="15" y1="15" y2="9" /></svg>What ATEP does not do</h2>
 <ul>
 <li>It does not make a system safe, and it does not decide whether a message is wise. It shows who sent it and what that sender is certified for.</li>
 <li>Certifications are as good as the certifier. ATEP shows that a certificate exists and who issued it; each receiver decides whether that issuer deserves trust.</li>
@@ -202,7 +202,7 @@
 <li>It is a working draft (Draft 10), not a standard.</li>
 </ul>
 
-<h2 id="who">Who it is for</h2>
+<h2 id="who"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 22v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1" /> <path d="M22 16v-1a3 3 0 0 0-3-3h-4" /> <circle cx="16" cy="5" r="3" /> <circle cx="8" cy="11" r="3" /></svg>Who it is for</h2>
 <ul class="who">
 <li><strong>Operators</strong> choose which certifiers to trust, issue certificates for their own parties, and publish revocation lists.</li>
 <li><strong>Software and device makers</strong> add verification to the software they already ship, over whatever carrier it uses. Start with the <a href="dev.html">Dev page</a>.</li>

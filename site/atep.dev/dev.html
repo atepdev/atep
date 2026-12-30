@@ -6,7 +6,7 @@
 <title>ATEP Dev</title>
 <meta name="description" content="Verify an ATEP envelope in thirty seconds with the Rust CLI, the JavaScript package or the Python implementation, using a shared test vector.">
 <link rel="canonical" href="https://atep.dev/dev.html">
-<link rel="stylesheet" href="style.css?v=b0c8fb5397">
+<link rel="stylesheet" href="style.css?v=bf96e6ed11">
 <script src="theme-boot.js?v=7c14192ce3"></script>
 <meta name="theme-color" content="#0c0d0f">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -101,7 +101,7 @@
 <p class="lead">Two ways to try ATEP: install an experimental alpha from a package registry, or build from the repository. Either way, the examples verify the same test vector, <code>vectors/verify-positive/signed-trust-doc-inline-bundle.cbor</code>, at the reference time <code>1800000000</code>.</p>
 
 <hr class="pillow">
-<h2 id="js-first">JavaScript: send and verify a message</h2>
+<h2 id="js-first"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6" /> <path d="m8 6-6 6 6 6" /></svg>JavaScript: send and verify a message</h2>
 <p>The shortest way in, with the npm package and no build step. <code>atep.mjs</code> is a small example wrapper (about 100 lines, in <a href="https://github.com/atepdev/atep/tree/main/examples/quickstart"><code>examples/quickstart/</code></a> of the repository) that does the file handling for you. It is not part of <code>@atep/core</code> at this time: it only calls the package, and the files it writes are ordinary ATEP envelopes. We intend to fold it into the package in a later release; when that happens the import and the details of the API may change. Experimental, like the rest of the alpha (not independently audited; details under Install from a registry below).</p>
 <pre><code class="language-bash"># Run these from your project directory, the folder where you keep your code
 
@@ -154,7 +154,7 @@ const bob = await ATEP.fromKey(secretBytes);
 // also loads those keys instead of creating new ones: ATEP.open("./alice")</code></pre>
 
 <hr class="pillow">
-<h2 id="ask-ai">Ask your AI assistant about ATEP</h2>
+<h2 id="ask-ai"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>Ask your AI assistant about ATEP</h2>
 <p>Paste this into any AI chat that can open web pages. It asks the assistant to read a one-page summary of ATEP (and the full specification if it needs detail), then to learn about your project from a link, a file or your own description and suggest ways ATEP could be used in it, such as securing messages, files or personal data, or layering it into existing code in a sandbox. It only reads and suggests: the prompt tells the assistant not to download, install, run or change anything unless you ask.</p>
 <pre><code>Read https://atep.dev/ai-brief.md and, if you need detail, the specification
 at https://atep.dev/llms-full.txt. Then learn about my project from what I
@@ -175,7 +175,7 @@ promise security, and check what you tell me against the specification.</code></
 <pre><code>{ "mcpServers": { "atep": { "command": "npx", "args": ["-y", "@atep/mcp@alpha"] } } }</code></pre>
 
 <hr class="pillow">
-<h2 id="install">Install from a registry</h2>
+<h2 id="install"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>Install from a registry</h2>
 <p>These are experimental <code>0.1.0-alpha</code> releases: the wire format may change in any 0.x release, and the post-quantum libraries they build on are young. The npm packages are published under the <code>alpha</code> tag and pip needs <code>--pre</code>, so a plain install does not pick them up by accident. The earlier <code>0.0.1</code> versions are placeholders with no code.</p>
 <pre><code class="language-bash">cargo install atep-cli --version 0.1.0-alpha.7   # the atep command line tool
 cargo add atep-core@0.1.0-alpha.7                # the Rust library
@@ -186,17 +186,17 @@ pip install --pre atep                           # Python, import atep_py (pure 
 <p>Registry pages: <a href="https://crates.io/crates/atep-cli/0.1.0-alpha.7">atep-cli</a> and <a href="https://crates.io/crates/atep-core/0.1.0-alpha.7">atep-core</a> on crates.io, <a href="https://www.npmjs.com/package/@atep/core/v/0.1.0-alpha.7">@atep/core</a> and <a href="https://www.npmjs.com/package/@atep/mcp/v/0.1.0-alpha.7">@atep/mcp</a> on npm, <a href="https://pypi.org/project/atep/0.1.0a7/">atep</a> on PyPI. The test vectors are in the repository, not in the packages: clone it (<code>git clone https://github.com/atepdev/atep</code>) and run the verification from its root, for example <code>atep verify -i vectors/verify-positive/signed-trust-doc-inline-bundle.cbor --now 1800000000</code>.</p>
 
 <hr class="pillow">
-<h2 id="build">Build from the repository</h2>
+<h2 id="build"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg>Build from the repository</h2>
 <p>Run from the root of the ATEP repository.</p>
 <div class="grid stack">
-<section class="card" id="rust"><h2>Rust CLI</h2>
+<section class="card" id="rust"><h2><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19h8" /> <path d="m4 17 6-6-6-6" /></svg>Rust CLI</h2>
 <pre><code class="language-bash">cd rust
 cargo build --release -p atep-cli
 ./target/release/atep verify \
   -i ../vectors/verify-positive/signed-trust-doc-inline-bundle.cbor \
   --now 1800000000</code></pre>
 <p>Prints <code>OK</code>, the signer Agent ID and the envelope fields. Building needs a C compiler or linker.</p><p class="fine">Source: <a href="https://github.com/atepdev/atep/tree/main/rust"><code>rust/</code></a> in the repository.</p></section>
-<section class="card"><h2>JavaScript</h2>
+<section class="card"><h2><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" /> <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg>JavaScript</h2>
 <pre><code class="language-bash">cd js
 npm install
 npm run build        # needs wasm-bindgen-cli 0.2.129 and the wasm32 target, see js/README.md
@@ -205,7 +205,7 @@ node -e 'import("./dist/index.js").then(async m =&gt; { await m.init();
     "../vectors/verify-positive/signed-trust-doc-inline-bundle.cbor");
   console.log(m.verify(new Uint8Array(b), {}, { now: 1800000000 })); })'</code></pre>
 <p>Prints <code>{ ok: true, signer: 'atep:...' }</code>. The package is the Rust core compiled to WebAssembly. The vector suite also passes under Deno and Bun (in CI on every push) and passed in headless Chromium in a manual run when it had 437 vectors (details in the package README); Firefox, Safari and constrained devices have not been tested.</p><p class="fine">Source: <a href="https://github.com/atepdev/atep/tree/main/js"><code>js/</code></a> in the repository.</p></section>
-<section class="card" id="python"><h2>Python</h2>
+<section class="card" id="python"><h2><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6" /> <path d="m8 6-6 6 6 6" /></svg>Python</h2>
 <pre><code class="language-bash">cd python
 python3 -c "
 import json
@@ -216,7 +216,7 @@ print(verify_json(open(n + '.cbor', 'rb').read(), v['inputs']['policy']))"</code
 <p>Standard library only, Python 3.8 or later. <code>python3 -m atep_py.vectors check ../vectors</code> runs the 570 of the 591 vectors that apply (it skips by name the 21 for a log and a monitor, which it does not implement) and takes about 30 seconds.</p><p class="fine">Source: <a href="https://github.com/atepdev/atep/tree/main/python"><code>python/</code></a> in the repository.</p></section>
 </div>
 <hr class="pillow">
-<h2>A rejection</h2>
+<h2><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m14.5 9.5-5 5" /> <path d="m9.5 9.5 5 5" /></svg>A rejection</h2>
 <pre><code class="language-bash">./target/release/atep verify -i ../vectors/verify-negative/bad-eddsa-signature.cbor --now 1800000000
 REJECTED at step 4 (eddsa_signature_invalid): signature does not verify</code></pre>
 <p>Rejections name the step of the ten step algorithm and a stable error code. Data envelopes must be encrypted, so the verification of data vectors also needs the recipient keys that each vector lists. See <a href="vectors.html">test vectors</a>.</p>

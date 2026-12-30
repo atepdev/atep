@@ -70,7 +70,8 @@ function checkInPractice(html, rel) {
   if (!/To our knowledge, no open, vendor-neutral standard combines these today/.test(text)) err(`${rel}: missing the hedged positioning sentence`);
   if (!/#18-related-work-and-positioning/.test(html)) err(`${rel}: no link to the related-work section`);
   for (const w of ["Envelope", "Attestation", "Certifier", "Revocation list", "Offline verification"]) if (!new RegExp(`<dt>${w}</dt>`).test(html)) err(`${rel}: Words box lacks ${w}`);
-  const svgs = [...html.matchAll(/<svg\b[\s\S]*?<\/svg>/g)].map((m) => m[0]);
+  // Decorative heading icons (class "i", hidden from screen readers) are not diagrams.
+  const svgs = [...html.matchAll(/<svg\b[\s\S]*?<\/svg>/g)].map((m) => m[0]).filter((v) => !/^<svg class="i" [^>]*aria-hidden="true"/.test(v));
   if (svgs.length < 1) err(`${rel}: no diagram`);
   for (const v of svgs) if (!/role="img"/.test(v) || !/<title\b/.test(v) || !/<desc\b/.test(v)) err(`${rel}: an svg lacks role=img, title or desc`);
   if (!/<ol class="alt"/.test(html)) err(`${rel}: no text alternative list under the diagram`);
