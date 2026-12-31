@@ -4,6 +4,10 @@ All notable changes to the packages of this repository are recorded here. The fo
 
 ## [Unreleased]
 
+### Security
+
+* Dependency security fixes (2026-12-31), in the lock file: `hono` 4.13.23 to 4.13.28 (GHSA-fchq-xxfc-3c5m, low, indirect through `@modelcontextprotocol/sdk`) and `ws` (GHSA-8862-65x6-997w and GHSA-25qv-j4h4-x525, high, indirect). `npm audit` reports 0 vulnerabilities.
+
 ## [0.1.0-alpha.7] - 2026-12-22
 
 ### Changed
