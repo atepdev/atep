@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://atep.dev/about.html</loc></url>
-  <url><loc>https://atep.dev/dev.html</loc></url>
-  <url><loc>https://atep.dev/governance.html</loc></url>
-  <url><loc>https://atep.dev/in-practice.html</loc></url>
+  <url><loc>https://atep.dev/about</loc></url>
+  <url><loc>https://atep.dev/dev</loc></url>
+  <url><loc>https://atep.dev/governance</loc></url>
+  <url><loc>https://atep.dev/in-practice</loc></url>
   <url><loc>https://atep.dev/</loc></url>
-  <url><loc>https://atep.dev/keylab.html</loc></url>
-  <url><loc>https://atep.dev/profiles.html</loc></url>
-  <url><loc>https://atep.dev/scenarios.html</loc></url>
-  <url><loc>https://atep.dev/security.html</loc></url>
-  <url><loc>https://atep.dev/specification.html</loc></url>
-  <url><loc>https://atep.dev/vectors.html</loc></url>
+  <url><loc>https://atep.dev/keylab</loc></url>
+  <url><loc>https://atep.dev/profiles</loc></url>
+  <url><loc>https://atep.dev/scenarios</loc></url>
+  <url><loc>https://atep.dev/security</loc></url>
+  <url><loc>https://atep.dev/specification</loc></url>
+  <url><loc>https://atep.dev/vectors</loc></url>
   <url><loc>https://atep.dev/claims/R/fleet-controller</loc></url>
   <url><loc>https://atep.dev/claims/R/fleet-member</loc></url>
   <url><loc>https://atep.dev/claims/R/maintenance-authority</loc></url>

@@ -4,7 +4,7 @@ Material for people who want an AI assistant to learn about ATEP and judge how i
 
 | Your tool | Use | How |
 | --- | --- | --- |
-| Any AI chat that can open web pages | The prompt and the one-page brief | Paste the prompt from https://atep.dev/dev.html#ask-ai into the chat. It reads https://atep.dev/ai-brief.md. No install. |
+| Any AI chat that can open web pages | The prompt and the one-page brief | Paste the prompt from https://atep.dev/dev#ask-ai into the chat. It reads https://atep.dev/ai-brief.md. No install. |
 | A coding agent that supports skills (Claude Code, OpenAI Codex, Cursor, GitHub Copilot and others) | [`skills/atep/SKILL.md`](skills/atep/SKILL.md) | The skill follows the open Agent Skills format: a folder holding a `SKILL.md` file. Copy the folder `skills/atep/` to the place your tool reads skills from. That place differs by tool, so check its documentation. For Claude Code it is `~/.claude/skills/` (all projects) or `.claude/skills/` (one project). |
 | A coding agent that reads `AGENTS.md` (Codex, Cursor, the GitHub Copilot coding agent and others) | [`AGENTS.md`](AGENTS.md), a template | Copy it into the root of your project as `AGENTS.md`, or merge it into the one you have. Claude Code reads `CLAUDE.md`, so if you use it, add a line `@AGENTS.md` to your `CLAUDE.md` to import it. |
 

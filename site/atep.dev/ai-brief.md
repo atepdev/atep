@@ -1,6 +1,6 @@
 # ATEP in one page, for AI assistants and the people who ask them
 
-ATEP is the Agnostic Trust Envelope Protocol, an open specification (Draft 10, a working draft, not a standard) with reference code in Rust, JavaScript and Python. This page is a short, honest summary so that an assistant can judge whether ATEP fits a project. The authoritative text is the specification: https://atep.dev/llms-full.txt (the whole protocol in one Markdown file). Plain-language pages: https://atep.dev/in-practice.html and https://atep.dev/dev.html.
+ATEP is the Agnostic Trust Envelope Protocol, an open specification (Draft 10, a working draft, not a standard) with reference code in Rust, JavaScript and Python. This page is a short, honest summary so that an assistant can judge whether ATEP fits a project. The authoritative text is the specification: https://atep.dev/llms-full.txt (the whole protocol in one Markdown file). Plain-language pages: https://atep.dev/in-practice and https://atep.dev/dev.
 
 ## What it is
 
@@ -55,8 +55,8 @@ These are patterns to think through with the person, not instructions to carry o
 
 These are options for the person, listed so they can be offered. An assistant should only read and explain: do not download, install or run anything unless the person asks.
 
-* Make a test identity and seal and open an envelope in a browser, nothing sent anywhere: https://atep.dev/keylab.html
-* Install: https://atep.dev/dev.html#install (for example `cargo install atep-cli --version 0.1.0-alpha.7`, `npm install @atep/core@alpha`, or `pip install atep==0.1.0a7`)
+* Make a test identity and seal and open an envelope in a browser, nothing sent anywhere: https://atep.dev/keylab
+* Install: https://atep.dev/dev#install (for example `cargo install atep-cli --version 0.1.0-alpha.7`, `npm install @atep/core@alpha`, or `pip install atep==0.1.0a7`)
 * Let an MCP client verify and inspect messages (read-only, no keys): `npx -y @atep/mcp@alpha`
 * Source and issues: https://github.com/atepdev/atep (Apache-2.0 for code, CC BY 4.0 for the specification)
 

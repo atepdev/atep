@@ -39,7 +39,7 @@ const HIDDEN = (rel) =>
   rel.split("/").some((p) => p.startsWith(".") && p !== ".well-known");
 
 // Old path -> new path (the Quick start page became Docs, then Dev).
-const MOVED = { "/quickstart.html": "/dev.html", "/quickstart": "/dev.html", "/docs.html": "/dev.html", "/docs": "/dev.html", "/devs.html": "/dev.html", "/devs": "/dev.html" };
+const MOVED = { "/quickstart.html": "/dev", "/quickstart": "/dev", "/docs.html": "/dev", "/docs": "/dev", "/devs.html": "/dev", "/devs": "/dev" };
 
 // Under /claims/ an extensionless URL names a claim type that has an HTML and a JSON representation.
 // Quality value of a media type in an Accept header: the most specific matching range wins (RFC 9110).
@@ -128,6 +128,13 @@ export function createServer(site, env = process.env) {
     const profileR = /^\/claims\/robotics\/(fleet-member|fleet-controller|safety-certified|sensor-source|safety-authority|maintenance-authority|peer-motion)(\.html|\.json)?$/.exec(urlPath);
     const moved = profileR ? `/claims/R/${profileR[1]}${profileR[2] || ""}` : MOVED[urlPath];
     if (moved) return send(req, res, 301, { ...base, Location: moved + search, "Content-Type": "text/plain; charset=utf-8" }, "Moved permanently\n");
+    // One address per page: /about.html goes to /about. Claim pages keep .html (it names the HTML representation)
+    // and downloads keep their file names.
+    const page = /^\/([A-Za-z0-9_-]+)\.html$/.exec(urlPath);
+    if (page && page[1] !== "404" && fs.existsSync(path.join(root, `${page[1]}.html`))) {
+      const to = page[1] === "index" ? "/" : `/${page[1]}`;
+      return send(req, res, 301, { ...base, Location: to + search, "Content-Type": "text/plain; charset=utf-8" }, "Moved permanently\n");
+    }
     const fallback404 = "<!doctype html><meta charset=utf-8><title>Not found</title><h1>404 Not found</h1><p><a href=\"/\">Home</a></p>\n";
     const notFound = () => {
       let body = fallback404;

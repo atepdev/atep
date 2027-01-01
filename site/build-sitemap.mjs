@@ -18,7 +18,7 @@ export function pageUrls() {
   const urls = [];
   for (const f of fs.readdirSync(root).sort()) {
     if (!f.endsWith(".html") || f === "404.html") continue;
-    urls.push(f === "index.html" ? `${ORIGIN}/` : `${ORIGIN}/${f}`);
+    urls.push(f === "index.html" ? `${ORIGIN}/` : `${ORIGIN}/${f.slice(0, -5)}`);
   }
   const walk = (dir, rel) => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {

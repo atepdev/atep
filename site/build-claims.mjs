@@ -108,7 +108,7 @@ const hasHex = (v) => JSON.stringify(v).includes('"$hex"');
 const SET_ID = NS; // https://atep.dev/claims/
 
 const NAV = [
-  ["/", "Overview"], ["/in-practice.html", "In Practice"], ["/scenarios.html", "Scenarios"], ["/specification.html", "Specification"], ["/dev.html", "Dev"], ["/about.html", "About"], ["/keylab.html", "Key Lab"],
+  ["/", "Overview"], ["/in-practice", "In Practice"], ["/scenarios", "Scenarios"], ["/specification", "Specification"], ["/dev", "Dev"], ["/about", "About"], ["/keylab", "Key Lab"],
 ];
 
 function page({ title, description, canonical, jsonld, body, current, alternate }) {
@@ -157,7 +157,7 @@ ${nav}
 ${body}
 </main>
 <footer class="site">
-  <p>ATEP is an open protocol. The specification is licensed CC BY 4.0 and the reference code Apache-2.0.<br>Stewarded by Nathan Green (<a href="mailto:nathan@airadlabs.com">nathan@airadlabs.com</a>, <a href="/about.html">about</a>). Source: <a href="https://github.com/atepdev/atep">github.com/atepdev/atep</a>. For language models: <a href="/llms.txt">llms.txt</a>, <a href="/ai-brief.md">one-page brief</a>, <a href="/llms-full.txt">full specification</a>.</p>
+  <p>ATEP is an open protocol. The specification is licensed CC BY 4.0 and the reference code Apache-2.0.<br>Stewarded by Nathan Green (<a href="mailto:nathan@airadlabs.com">nathan@airadlabs.com</a>, <a href="/about">about</a>). Source: <a href="https://github.com/atepdev/atep">github.com/atepdev/atep</a>. For language models: <a href="/llms.txt">llms.txt</a>, <a href="/ai-brief.md">one-page brief</a>, <a href="/llms-full.txt">full specification</a>.</p>
 </footer>
 <script src="/site.js"></script>
 </body>
@@ -245,12 +245,12 @@ ${lifetimeNotes(c)}
 <ul>
 ${c.spec.map((s) => `<li>${esc(specRef(s))}</li>`).join("\n")}
 </ul>
-${profileR ? `<p>This claim type belongs to the <a href="/profiles.html">ATEP-R profile</a>, a working document of the working Draft 10: <a href="${PROFILE_R_GH}">spec/profiles/atep-r.md</a> on GitHub. The claim types of a profile hosted on atep.dev are an example of what a profile defines, not a registry: a profile may host its own claim types anywhere, and nothing here is required of one.</p>` : `<p>Read the specification in the <a href="/specification.html">section map</a>, as one Markdown file (<a href="/llms-full.txt">llms-full.txt</a>) or <a href="${SPEC_GH}">on GitHub</a>. Section numbers follow Draft 10.</p>`}
+${profileR ? `<p>This claim type belongs to the <a href="/profiles">ATEP-R profile</a>, a working document of the working Draft 10: <a href="${PROFILE_R_GH}">spec/profiles/atep-r.md</a> on GitHub. The claim types of a profile hosted on atep.dev are an example of what a profile defines, not a registry: a profile may host its own claim types anywhere, and nothing here is required of one.</p>` : `<p>Read the specification in the <a href="/specification">section map</a>, as one Markdown file (<a href="/llms-full.txt">llms-full.txt</a>) or <a href="${SPEC_GH}">on GitHub</a>. Section numbers follow Draft 10.</p>`}
 </section>
 <section class="blk" aria-labelledby="vec"><h2 id="vec">Test vectors</h2>
 ${cats.length
-    ? `<p>Vector categories that exercise this claim: ${cats.map((d) => `<a href="${GH_VECTORS}${d}"><code>${d}</code></a>`).join(", ")}. See <a href="/vectors.html">test vectors</a>.</p>`
-    : `<p>No vector category exercises this claim type on its own. See <a href="/vectors.html">test vectors</a> for the suite as a whole.</p>`}
+    ? `<p>Vector categories that exercise this claim: ${cats.map((d) => `<a href="${GH_VECTORS}${d}"><code>${d}</code></a>`).join(", ")}. See <a href="/vectors">test vectors</a>.</p>`
+    : `<p>No vector category exercises this claim type on its own. See <a href="/vectors">test vectors</a> for the suite as a whole.</p>`}
 </section>
 <section class="blk" aria-labelledby="mr"><h2 id="mr">Machine-readable</h2>
 <p>This definition as JSON: <a href="${urlOf(c)}.json"><code>${urlOf(c)}.json</code></a>, or request <code>${esc(c.uri)}</code> with <code>Accept: application/json</code>. The reference transparency log serves the same document at <code>/v1/claims/&lt;claim&gt;</code>. <a href="/claims/">All claim types</a>.</p>
@@ -277,7 +277,7 @@ ${list.map((c) => `<tr><th scope="row"><a href="${urlOf(c)}"><code>${esc(c.name)
   const body = `<h1>Claim types</h1>
 <p class="uri"><code>${NS}</code></p>
 <p class="lead">An ATEP attestation names what it asserts with a claim type, a URI. ATEP reserves <code>${NS}</code> for a closed core set of ${claims.filter((c) => !isProfileR(c)).length} claim types, listed here. The claim types of a profile live one level down, under <code>${NS}&lt;code&gt;/</code>: the ${claims.filter(isProfileR).length} of the ATEP-R profile (robotics) are listed here too, under <code>${NS}R/</code>. Each URI resolves to a definition, who issues it, the CDDL schema of <code>data</code>, and the evidence and lifetime rules. Anyone may use their own namespace for other claim types.</p>
-<div class="note"><p>Fetch a claim URI with a browser for the page, with <code>Accept: application/json</code> for the JSON document, or add <code>.json</code> or <code>.html</code> to the path. The directory itself is also available as <a href="/claims/index.json"><code>/claims/index.json</code></a>. The claim types of the ATEP-R profile live under <code>/claims/R/</code> (they were under <code>/claims/robotics/</code> in Draft 09, which still redirects). Section 7 of the <a href="/specification.html">specification</a> defines the core vocabulary and the <a href="/profiles.html">profile</a> documents define the rest. <strong>The profile claim types hosted here, under <code>/claims/R/</code>, are examples only</strong>: they show what a profile defines and how it can publish it. There is no registry of profile claim types, a profile may host its own anywhere, and being listed here is not required of one.</p></div>
+<div class="note"><p>Fetch a claim URI with a browser for the page, with <code>Accept: application/json</code> for the JSON document, or add <code>.json</code> or <code>.html</code> to the path. The directory itself is also available as <a href="/claims/index.json"><code>/claims/index.json</code></a>. The claim types of the ATEP-R profile live under <code>/claims/R/</code> (they were under <code>/claims/robotics/</code> in Draft 09, which still redirects). Section 7 of the <a href="/specification">specification</a> defines the core vocabulary and the <a href="/profiles">profile</a> documents define the rest. <strong>The profile claim types hosted here, under <code>/claims/R/</code>, are examples only</strong>: they show what a profile defines and how it can publish it. There is no registry of profile claim types, a profile may host its own anywhere, and being listed here is not required of one.</p></div>
 ${groups.map(table).join("\n")}`;
   return page({
     title: "ATEP claim types", description: `The ${claims.filter((c) => !isProfileR(c)).length} core claim types of ATEP under ${NS} and the ${claims.filter(isProfileR).length} of the ATEP-R profile under ${NS}R/: definitions, who issues them, the CDDL schema of data, and lifetimes.`,

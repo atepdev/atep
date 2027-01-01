@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATEP Dev</title>
 <meta name="description" content="Verify an ATEP envelope in thirty seconds with the Rust CLI, the JavaScript package or the Python implementation, using a shared test vector.">
-<link rel="canonical" href="https://atep.dev/dev.html">
+<link rel="canonical" href="https://atep.dev/dev">
 <link rel="stylesheet" href="style.css?v=cf94de4ad8">
 <script src="theme-boot.js?v=7c14192ce3"></script>
 <meta name="theme-color" content="#0c0d0f">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="ATEP">
 <meta property="og:title" content="ATEP Dev">
 <meta property="og:description" content="Verify an ATEP envelope in thirty seconds with the Rust CLI, the JavaScript package or the Python implementation, using a shared test vector.">
-<meta property="og:url" content="https://atep.dev/dev.html">
+<meta property="og:url" content="https://atep.dev/dev">
 <meta property="og:image" content="https://atep.dev/assets/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -83,15 +83,15 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
-  <a class="brand" href="index.html"><img src="assets/atep-wordmark.jpg" alt="ATEP" width="970" height="340"></a>
+  <a class="brand" href="/"><img src="assets/atep-wordmark.jpg" alt="ATEP" width="970" height="340"></a>
   <nav aria-label="Main">
-      <a href="index.html">Overview</a>
-      <a href="in-practice.html">In Practice</a>
-      <a href="scenarios.html">Scenarios</a>
-      <a href="specification.html">Specification</a>
-      <a href="dev.html" aria-current="page">Dev</a>
-      <a href="about.html">About</a>
-      <a href="keylab.html">Key Lab</a>
+      <a href="/">Overview</a>
+      <a href="in-practice">In Practice</a>
+      <a href="scenarios">Scenarios</a>
+      <a href="specification">Specification</a>
+      <a href="dev" aria-current="page">Dev</a>
+      <a href="about">About</a>
+      <a href="keylab">Key Lab</a>
   </nav>
   <button id="theme" type="button">Use dark theme</button>
 </header>
@@ -169,7 +169,7 @@ copy. Say where it would not fit. Only read and answer: do not download,
 install or run anything, and do not change my code, unless I ask you to.
 ATEP is an experimental alpha with no independent audit: say so, do not
 promise security, and check what you tell me against the specification.</code></pre>
-<p>If your chat cannot open web pages, paste the text of <a href="ai-brief.md">the one-page summary</a> instead. An assistant can be wrong about a young protocol, so treat its answer as a starting point and check it against the <a href="specification.html">specification</a>.</p>
+<p>If your chat cannot open web pages, paste the text of <a href="ai-brief.md">the one-page summary</a> instead. An assistant can be wrong about a young protocol, so treat its answer as a starting point and check it against the <a href="specification">specification</a>.</p>
 <p>For coding assistants, the repository has a Claude skill and an <code>AGENTS.md</code> template in <a href="https://github.com/atepdev/atep/tree/main/ai">the <code>ai/</code> folder</a>. Both default to reading and suggesting only.</p>
 <p>To let an MCP client (a coding assistant, a desktop chat app) verify and inspect ATEP messages, add the read-only server. It holds no keys and signs nothing:</p>
 <pre><code>{ "mcpServers": { "atep": { "command": "npx", "args": ["-y", "@atep/mcp@alpha"] } } }</code></pre>
@@ -182,7 +182,7 @@ cargo add atep-core@0.1.0-alpha.7                # the Rust library
 npm install @atep/core@alpha                     # JavaScript and TypeScript (WebAssembly)
 npx -y @atep/mcp@alpha                           # read-only MCP server
 pip install --pre atep                           # Python, import atep_py (pure Python, slow)</code></pre>
-<p><code>0.1.0-alpha.7</code> implements the working Draft 10 as it is in this repository (591 vectors). <code>0.1.0-alpha.6</code> implements an earlier state of Draft 10 (564 vectors). <code>0.1.0-alpha.5</code> implements Draft 09, <code>0.1.0-alpha.3</code> and <code>0.1.0-alpha.4</code> implement Draft 08, and <code>0.1.0-alpha.1</code> and <code>0.1.0-alpha.2</code> implement Draft 07. In it the protocol is split into a core and profiles (see <a href="profiles.html">Profiles</a>), and the seven claim types of the robotics profile are under <code>https://atep.dev/claims/R/</code>, written <code>R/fleet-member</code> and so on. Attestations of those claims made with <code>0.1.0-alpha.5</code> do not satisfy it, and the old <code>robotics/</code> names are refused with a pointer to the new ones.</p>
+<p><code>0.1.0-alpha.7</code> implements the working Draft 10 as it is in this repository (591 vectors). <code>0.1.0-alpha.6</code> implements an earlier state of Draft 10 (564 vectors). <code>0.1.0-alpha.5</code> implements Draft 09, <code>0.1.0-alpha.3</code> and <code>0.1.0-alpha.4</code> implement Draft 08, and <code>0.1.0-alpha.1</code> and <code>0.1.0-alpha.2</code> implement Draft 07. In it the protocol is split into a core and profiles (see <a href="profiles">Profiles</a>), and the seven claim types of the robotics profile are under <code>https://atep.dev/claims/R/</code>, written <code>R/fleet-member</code> and so on. Attestations of those claims made with <code>0.1.0-alpha.5</code> do not satisfy it, and the old <code>robotics/</code> names are refused with a pointer to the new ones.</p>
 <p>Registry pages: <a href="https://crates.io/crates/atep-cli/0.1.0-alpha.7">atep-cli</a> and <a href="https://crates.io/crates/atep-core/0.1.0-alpha.7">atep-core</a> on crates.io, <a href="https://www.npmjs.com/package/@atep/core/v/0.1.0-alpha.7">@atep/core</a> and <a href="https://www.npmjs.com/package/@atep/mcp/v/0.1.0-alpha.7">@atep/mcp</a> on npm, <a href="https://pypi.org/project/atep/0.1.0a7/">atep</a> on PyPI. The test vectors are in the repository, not in the packages: clone it (<code>git clone https://github.com/atepdev/atep</code>) and run the verification from its root, for example <code>atep verify -i vectors/verify-positive/signed-trust-doc-inline-bundle.cbor --now 1800000000</code>.</p>
 
 <hr class="pillow">
@@ -219,11 +219,11 @@ print(verify_json(open(n + '.cbor', 'rb').read(), v['inputs']['policy']))"</code
 <h2><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m14.5 9.5-5 5" /> <path d="m9.5 9.5 5 5" /></svg>A rejection</h2>
 <pre><code class="language-bash">./target/release/atep verify -i ../vectors/verify-negative/bad-eddsa-signature.cbor --now 1800000000
 REJECTED at step 4 (eddsa_signature_invalid): signature does not verify</code></pre>
-<p>Rejections name the step of the ten step algorithm and a stable error code. Data envelopes must be encrypted, so the verification of data vectors also needs the recipient keys that each vector lists. See <a href="vectors.html">test vectors</a>.</p>
+<p>Rejections name the step of the ten step algorithm and a stable error code. Data envelopes must be encrypted, so the verification of data vectors also needs the recipient keys that each vector lists. See <a href="vectors">test vectors</a>.</p>
 
 </main>
 <footer class="site">
-  <p>ATEP is an open protocol. The specification is licensed CC BY 4.0 and the reference code Apache-2.0.<br>Stewarded by Nathan Green (<a href="mailto:nathan@airadlabs.com">nathan@airadlabs.com</a>, <a href="about.html">about</a>). Source: <a href="https://github.com/atepdev/atep">github.com/atepdev/atep</a>. For language models: <a href="llms.txt">llms.txt</a>, <a href="ai-brief.md">one-page brief</a>, <a href="llms-full.txt">full specification</a>.</p>
+  <p>ATEP is an open protocol. The specification is licensed CC BY 4.0 and the reference code Apache-2.0.<br>Stewarded by Nathan Green (<a href="mailto:nathan@airadlabs.com">nathan@airadlabs.com</a>, <a href="about">about</a>). Source: <a href="https://github.com/atepdev/atep">github.com/atepdev/atep</a>. For language models: <a href="llms.txt">llms.txt</a>, <a href="ai-brief.md">one-page brief</a>, <a href="llms-full.txt">full specification</a>.</p>
 </footer>
 <script src="site.js?v=8a3c1e014b"></script>
 <script src="highlight.js?v=ab3adc6396"></script>

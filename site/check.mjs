@@ -41,7 +41,7 @@ function canonicalOf(rel) {
   if (rel === "index.html") return `${ATEP}/`;
   if (rel === "claims/index.html") return `${ATEP}/claims/`;
   if (rel.startsWith("claims/")) return `${ATEP}/${rel.slice(0, -5)}`;
-  return `${ATEP}/${rel}`;
+  return `${ATEP}/${rel.replace(/\.html$/, "")}`;
 }
 
 function finalFile(t) {
@@ -59,7 +59,7 @@ function checkInPractice(html, rel) {
   const nav = [...(/<nav aria-label="Main">([\s\S]*?)<\/nav>/.exec(html)?.[1] || "").matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1].replace(/<span class="sr-only">[^<]*<\/span>/g, "").replace(/<[^>]+>/g, "").trim()).join("|");
   const want = "Overview|In Practice|Scenarios|Specification|Dev|About|Key Lab";
   if (nav !== want) err(`${rel}: nav order is ${nav}, expected ${want}`);
-  if (!/<a [^>]*href="in-practice\.html" aria-current="page"/.test(html)) err(`${rel}: nav lacks aria-current on In Practice`);
+  if (!/<a [^>]*href="in-practice" aria-current="page"/.test(html)) err(`${rel}: nav lacks aria-current on In Practice`);
   const main = (/<main[\s\S]*<\/main>/.exec(html) || [""])[0];
   const text = main.replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ");
   if (/<script(?![^>]*\b(src=|type="application\/ld\+json"))/.test(html) || /\son[a-z]+=/.test(html)) err(`${rel}: inline script or event handler (CSP)`);
@@ -84,7 +84,7 @@ function checkInPractice(html, rel) {
 function checkScenarios(html, rel) {
   const main = (/<main[\s\S]*<\/main>/.exec(html) || [""])[0];
   const text = main.replace(/<[^>]+>/g, " ");
-  if (!/<a [^>]*href="scenarios\.html" aria-current="page"/.test(html)) err(`${rel}: nav lacks aria-current on Scenarios`);
+  if (!/<a [^>]*href="scenarios" aria-current="page"/.test(html)) err(`${rel}: nav lacks aria-current on Scenarios`);
   if (!/Illustrations of how the protocol behaves, not case studies: no deployment is described\./.test(text)) err(`${rel}: missing the scenarios disclaimer`);
   if (/\b(first|only)\b/i.test(text)) err(`${rel}: uses "first" or "only" (needs the related-work hedge; reword)`);
   if (/quantum-proof|unbreakable|revolutionary/i.test(text)) err(`${rel}: overclaiming wording`);
@@ -132,12 +132,12 @@ function checkHtml(file, siteRoot) {
     const ou = /<meta property="og:url" content="([^"]*)"/.exec(html);
     if (!ou) err(`${rel}: missing og:url`);
     else if (ou[1] !== (can[0] || want)) err(`${rel}: og:url ${ou[1]} differs from canonical`);
-    if (!/<a [^>]*href="(\/|)in-practice\.html"[^>]*>In Practice<\/a>/.test(html)) err(`${rel}: no In Practice link in the nav`);
+    if (!/<a [^>]*href="(\/|)in-practice"[^>]*>In Practice<\/a>/.test(html)) err(`${rel}: no In Practice link in the nav`);
     if (/href="(\/|)demo\//.test(html)) err(`${rel}: a link to /demo/ (the site has no demos; the tools are separate downloads)`);
     if (/\sstyle=|<style/.test(html)) err(`${rel}: inline style (CSP)`);
   }
-  if (relInSite === "404.html" && !/<a [^>]*href="\/in-practice\.html"[^>]*>In Practice<\/a>/.test(html)) err(`${rel}: no In Practice link in the nav`);
-  if (relInSite === "specification.html") for (const t of ["claims/", "vectors.html", "profiles.html", "governance.html", "security.html"]) if (!new RegExp(`<a [^>]*href="${t.replace(".", "\\.")}"`).test(html)) err(`${rel}: no link to ${t} (they are not in the main nav)`);
+  if (relInSite === "404.html" && !/<a [^>]*href="\/in-practice"[^>]*>In Practice<\/a>/.test(html)) err(`${rel}: no In Practice link in the nav`);
+  if (relInSite === "specification.html") for (const t of ["claims/", "vectors", "profiles", "governance", "security"]) if (!new RegExp(`<a [^>]*href="${t.replace(".", "\\.")}"`).test(html)) err(`${rel}: no link to ${t} (they are not in the main nav)`);
   if (relInSite === "in-practice.html") checkInPractice(html, rel);
   if (relInSite === "scenarios.html") checkScenarios(html, rel);
   if (relInSite === "index.html") checkSuites(html, rel);

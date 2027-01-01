@@ -62,13 +62,13 @@ for (const site of ["atep.dev"]) {
   test(`${site}: etag, gzip and https redirect`, async () => {
     const { s, base } = await start(site);
     try {
-      let r = await get(base, "/index.html", plain);
+      let r = await get(base, "/", plain);
       const etag = r.headers.get("etag");
       assert.ok(etag);
-      r = await get(base, "/index.html", { headers: { ...plain.headers, "if-none-match": etag } });
+      r = await get(base, "/", { headers: { ...plain.headers, "if-none-match": etag } });
       assert.equal(r.status, 304);
 
-      r = await get(base, "/index.html", { headers: { "x-forwarded-proto": "https", "accept-encoding": "gzip" } });
+      r = await get(base, "/", { headers: { "x-forwarded-proto": "https", "accept-encoding": "gzip" } });
       assert.equal(r.status, 200);
       assert.match(await r.text(), /<title>/);
 
@@ -116,7 +116,7 @@ for (const site of ["atep.dev"]) {
       if (site === "atep.dev") {
         assert.match(body, /Page not found/);
         assert.match(body, /href="\/claims\/"/);
-        assert.match(body, /href="\/specification\.html"/);
+        assert.match(body, /href="\/specification"/);
       }
     } finally { s.close(); }
   });
@@ -127,7 +127,7 @@ for (const site of ["atep.dev"]) {
     try {
       const hdr = { ...H, host: "www.example.test" };
       // unset: no effect (www is served like any host)
-      let r = await raw(off.base, "/index.html", hdr);
+      let r = await raw(off.base, "/", hdr);
       assert.equal(r.status, 200);
       // set: www redirects, path and query kept, one hop to https
       r = await raw(on.base, "/index.html?a=1&b=%20x", hdr);
@@ -144,7 +144,7 @@ for (const site of ["atep.dev"]) {
       assert.equal(r.headers.location, "https://example.test/evil.test/x");
       // the canonical host and unrelated hosts are served; plain http still goes to https
       for (const h of ["example.test", "other.herokuapp.com", "www.other.test", "wwwexample.test"]) {
-        r = await raw(on.base, "/index.html", { ...H, host: h });
+        r = await raw(on.base, "/", { ...H, host: h });
         assert.equal(r.status, 200, h);
       }
       r = await raw(on.base, "/index.html", { host: "example.test", "x-forwarded-proto": "http" });
@@ -337,9 +337,9 @@ test("atep.dev: the old Quick start and Docs URLs redirect to the Dev page and k
     for (const p of ["/quickstart.html", "/quickstart", "/docs.html", "/docs", "/devs.html", "/devs"]) {
       const r = await fetch(`${base}${p}?x=1`, { redirect: "manual" });
       assert.equal(r.status, 301, p);
-      assert.equal(r.headers.get("location"), "/dev.html?x=1", p);
+      assert.equal(r.headers.get("location"), "/dev?x=1", p);
     }
-    const ok = await fetch(`${base}/dev.html`);
+    const ok = await fetch(`${base}/dev`);
     assert.equal(ok.status, 200);
   } finally { s.close(); }
 });
@@ -385,4 +385,24 @@ test("atep.dev: downloads are served as binary, so nothing treats them as HTML, 
     const crypto = await import("node:crypto");
     assert.ok(sums.startsWith(crypto.createHash("sha256").update(body).digest("hex")));
   } finally { s.close(); }
+});
+
+test("atep.dev: one address per page, the .html form redirects", async () => {
+  const server = createServer("atep.dev", { ATEP_SITE_ALLOW_HTTP: "1" });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const get = (p) => fetch(base + p, { redirect: "manual" });
+  try {
+    for (const [from, to] of [["/about.html", "/about"], ["/specification.html?x=1", "/specification?x=1"], ["/index.html", "/"]]) {
+      const r = await get(from);
+      assert.equal(r.status, 301, from);
+      assert.equal(r.headers.get("location"), to);
+      assert.equal((await get(to)).status, 200, to);
+    }
+    // claim pages keep .html (the HTML representation), and an unknown page is not redirected
+    assert.equal((await get("/claims/audited.html")).status, 200);
+    assert.equal((await get("/nope.html")).status, 404);
+  } finally {
+    server.close();
+  }
 });
