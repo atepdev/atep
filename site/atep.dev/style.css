@@ -373,5 +373,5 @@ h2 > .i, h3 > .i { color: var(--accent); }
   header.site #theme { margin-left: auto; }
 }
 @media (min-width: 641px) {
-  :root.js header.site nav a::before { width: 1.35rem; height: 1.35rem; margin: 0; color: #35d6ff; background: #35d6ff; }
+  :root.js header.site nav a[href]::before { width: 1.35rem; height: 1.35rem; margin: 0; color: #35d6ff; background: #35d6ff; }
 }
