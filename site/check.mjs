@@ -242,6 +242,15 @@ run("build-spec.mjs", "specification.html");
   if (!exists(path.join(cdir, "index.html"))) err("claims/index.html missing");
 }
 
+// Every link in the menu has an icon: the style sheet picks it by the link's address, so the two must agree.
+{
+  const css = read(path.join(atepRoot, "style.css"));
+  const rules = [...css.matchAll(/header\.site nav a\[href(\$?)="([^"]+)"\]::before/g)];
+  const nav = /<nav aria-label="Main">([\s\S]*?)<\/nav>/.exec(read(path.join(atepRoot, "index.html")))?.[1] || "";
+  for (const [, href] of nav.matchAll(/<a [^>]*href="([^"]+)"/g))
+    if (!rules.some(([, ends, v]) => (ends ? href.endsWith(v) : href === v))) err(`style.css: no menu icon for ${href}`);
+}
+
 // Sitemap lists exactly the pages that exist (index and 404 handled), every canonical is in it.
 {
   const sp = path.join(atepRoot, "sitemap.xml");
